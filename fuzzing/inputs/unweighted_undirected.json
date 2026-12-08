@@ -1,0 +1,83 @@
+{
+    "graph": {
+        "edges": [
+            {
+                "from": 5,
+                "id": 0,
+                "to": 1,
+                "weight": 1
+            },
+            {
+                "from": 1,
+                "id": 1,
+                "to": 2,
+                "weight": 1
+            },
+            {
+                "from": 2,
+                "id": 2,
+                "to": 5,
+                "weight": 1
+            },
+            {
+                "from": 0,
+                "id": 3,
+                "to": 5,
+                "weight": 1
+            },
+            {
+                "from": 1,
+                "id": 4,
+                "to": 4,
+                "weight": 1
+            },
+            {
+                "from": 4,
+                "id": 5,
+                "to": 3,
+                "weight": 1
+            }
+        ],
+        "nodes": [
+            {
+                "id": 0,
+                "name": "0",
+                "x": 1463,
+                "y": 1405
+            },
+            {
+                "id": 1,
+                "name": "1",
+                "x": 1789,
+                "y": 1377
+            },
+            {
+                "id": 2,
+                "name": "2",
+                "x": 1956,
+                "y": 1300
+            },
+            {
+                "id": 3,
+                "name": "3",
+                "x": 1955,
+                "y": 1498
+            },
+            {
+                "id": 4,
+                "name": "4",
+                "x": 1822,
+                "y": 1528
+            },
+            {
+                "id": 5,
+                "name": "5",
+                "x": 1771,
+                "y": 1230
+            }
+        ]
+    },
+    "isDirected": false,
+    "isWeighted": false,
+    "schemaVersion": 1
+}
