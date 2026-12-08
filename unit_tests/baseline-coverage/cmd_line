@@ -1,0 +1,1 @@
+genhtml --rc branch_coverage=1 --legend unit_tests/baseline.info -o unit_tests/baseline-coverage
