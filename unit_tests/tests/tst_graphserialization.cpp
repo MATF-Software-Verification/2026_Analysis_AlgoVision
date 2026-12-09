@@ -1,25 +1,8 @@
 #include <QtTest>
 #include <limits>
-#include <memory>
-#include "UnweightedDirectedGraph.h"
-#include "UnweightedUndirectedGraph.h"
-#include "WeightedDirectedGraph.h"
-#include "WeightedUndirectedGraph.h"
+#include "test_helpers.h"
 
 namespace {
-
-std::unique_ptr<Graph> makeGraph(bool directed, bool weighted) {
-    if(directed && weighted) {
-        return std::make_unique<WeightedDirectedGraph>();
-    }
-    if(directed) {
-        return std::make_unique<UnweightedDirectedGraph>();
-    }
-    if(weighted) {
-        return std::make_unique<WeightedUndirectedGraph>();
-    }
-    return std::make_unique<UnweightedUndirectedGraph>();
-}
 
 QVariantMap nodeData(unsigned id) {
     return {{"id", id}, {"x", 0.0}, {"y", 0.0}};
@@ -41,23 +24,20 @@ class TestGraphSerialization : public QObject {
 private slots:
     void roundTripKeepsNodesAndEdges_data();
     void roundTripKeepsNodesAndEdges();
+    void toVariantOfEmptyGraphHasEmptyLists();
     void fromVariantWithEmptyVariantKeepsGraph();
     void fromVariantReplacesExistingGraph();
     void fromVariantSkipsEdgeWithMissingNode();
     void fromVariantUsesWeightOneWhenMissing();
-    void fromVariantContinuesNodeIdsAfterLoadedOnes();
+    void fromVariantAddsUndirectedEdgeInBothDirections();
+    void fromVariantContinuesIdsAfterLoadedOnes();
+    void fromVariantWithoutNodesOrEdgesStartsIdsFromZero();
     void fromVariantWithDuplicateEdgeIdKeepsGraphConsistent();
     void fromVariantWithMaxNodeIdDoesNotReuseIds();
 };
 
 void TestGraphSerialization::roundTripKeepsNodesAndEdges_data() {
-    QTest::addColumn<bool>("directed");
-    QTest::addColumn<bool>("weighted");
-
-    QTest::newRow("unweighted undirected") << false << false;
-    QTest::newRow("unweighted directed") << true << false;
-    QTest::newRow("weighted undirected") << false << true;
-    QTest::newRow("weighted directed") << true << true;
+    addGraphTypeRows();
 }
 
 void TestGraphSerialization::roundTripKeepsNodesAndEdges() {
@@ -79,8 +59,20 @@ void TestGraphSerialization::roundTripKeepsNodesAndEdges() {
     QCOMPARE(copy->getEdges().size(), std::size_t {2});
     QCOMPARE(copy->getNode(1)->getName(), QString("B"));
     QCOMPARE(copy->getNode(2)->getPosition().first, 50.0);
+    QCOMPARE(copy->getNode(2)->getPosition().second, 60.0);
     QVERIFY(copy->getEdge(0, 1) != nullptr);
     QCOMPARE(copy->getEdge(1, 2)->getWeight(), 7);
+}
+
+void TestGraphSerialization::toVariantOfEmptyGraphHasEmptyLists() {
+    WeightedDirectedGraph graph;
+
+    const QVariantMap data = graph.toVariant().toMap();
+
+    QVERIFY(data.contains("nodes"));
+    QVERIFY(data.contains("edges"));
+    QVERIFY(data.value("nodes").toList().isEmpty());
+    QVERIFY(data.value("edges").toList().isEmpty());
 }
 
 void TestGraphSerialization::fromVariantWithEmptyVariantKeepsGraph() {
@@ -105,7 +97,7 @@ void TestGraphSerialization::fromVariantReplacesExistingGraph() {
 void TestGraphSerialization::fromVariantSkipsEdgeWithMissingNode() {
     WeightedDirectedGraph graph;
 
-    graph.fromVariant(graphData({nodeData(0)}, {edgeData(0, 0, 5)}));
+    graph.fromVariant(graphData({nodeData(0)}, {edgeData(0, 0, 5), edgeData(1, 5, 0)}));
 
     QCOMPARE(graph.getEdges().size(), std::size_t {0});
 }
@@ -118,13 +110,36 @@ void TestGraphSerialization::fromVariantUsesWeightOneWhenMissing() {
     QCOMPARE(graph.getEdge(0, 1)->getWeight(), 1);
 }
 
-void TestGraphSerialization::fromVariantContinuesNodeIdsAfterLoadedOnes() {
+void TestGraphSerialization::fromVariantAddsUndirectedEdgeInBothDirections() {
+    WeightedUndirectedGraph graph;
+
+    graph.fromVariant(graphData({nodeData(0), nodeData(1)}, {edgeData(0, 0, 1)}));
+
+    const auto adjacency = graph.getAdjacencyList();
+    QCOMPARE(adjacency.at(0).at(0), 1u);
+    QCOMPARE(adjacency.at(1).at(0), 0u);
+}
+
+void TestGraphSerialization::fromVariantContinuesIdsAfterLoadedOnes() {
     WeightedDirectedGraph graph;
-    graph.fromVariant(graphData({nodeData(0), nodeData(5)}, {}));
+    graph.fromVariant(graphData({nodeData(0), nodeData(5)}, {edgeData(3, 0, 5)}));
 
-    Node* added = graph.addNode(1.0, 1.0);
+    Node* addedNode = graph.addNode(1.0, 1.0);
+    graph.addEdge(5, 0, 2);
 
-    QCOMPARE(added->getId(), 6u);
+    QCOMPARE(addedNode->getId(), 6u);
+    QVERIFY(graph.getEdge(4) != nullptr);
+    QCOMPARE(graph.getEdge(4)->startNode(), 5u);
+}
+
+void TestGraphSerialization::fromVariantWithoutNodesOrEdgesStartsIdsFromZero() {
+    WeightedDirectedGraph graph;
+    graph.addNode(3u);
+    graph.fromVariant(graphData({}, {}));
+
+    Node* addedNode = graph.addNode(1.0, 1.0);
+
+    QCOMPARE(addedNode->getId(), 0u);
 }
 
 void TestGraphSerialization::fromVariantWithDuplicateEdgeIdKeepsGraphConsistent() {
@@ -134,6 +149,7 @@ void TestGraphSerialization::fromVariantWithDuplicateEdgeIdKeepsGraphConsistent(
 
     graph.fromVariant(graphData(nodes, edges));
 
+    QCOMPARE(graph.getEdges().size(), std::size_t {1});
     QCOMPARE(graph.getEdge(0)->endNode(), 1u);
     QEXPECT_FAIL("", "BUG-1: adjacency list is overwritten by the duplicate edge (0->2), "
                      "edge list keeps 0->1", Continue);
