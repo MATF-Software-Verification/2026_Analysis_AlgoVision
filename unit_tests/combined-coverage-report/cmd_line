@@ -1,0 +1,1 @@
+genhtml --rc branch_coverage=1 --legend combined.info -o combined-coverage-report

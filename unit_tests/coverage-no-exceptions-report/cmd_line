@@ -1,0 +1,1 @@
+genhtml --rc branch_coverage=1 --legend coverage-no-exceptions.info -o coverage-no-exceptions-report

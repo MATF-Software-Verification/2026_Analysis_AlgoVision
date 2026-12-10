@@ -1,0 +1,1 @@
+genhtml --rc branch_coverage=1 --legend combined-no-exceptions.info -o combined-no-exceptions-report
