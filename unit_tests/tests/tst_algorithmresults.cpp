@@ -1,6 +1,7 @@
 #include <QtTest>
 #include "AStar.h"
 #include "BFS.h"
+#include "BellmanFord.h"
 #include "DFS.h"
 #include "Dijkstra.h"
 #include "FloydWarshall.h"
@@ -19,6 +20,10 @@ std::shared_ptr<Graph> makeGraphWithNodes(bool directed, bool weighted, unsigned
     return graph;
 }
 
+bool hasNegativeCycleError(const std::optional<AlgorithmError>& error) {
+    return error.has_value() && error->m_type == AlgorithmErrorType::GraphHasNegativeCycle;
+}
+
 }
 
 class TestAlgorithmResults : public QObject {
@@ -28,7 +33,13 @@ private slots:
     void bfsResultListsVisitOrder();
     void dfsResultListsVisitOrder();
     void dijkstraResultMarksUnreachableNode();
+    void bellmanFordHandlesNegativeEdge();
+    void bellmanFordReportsNegativeCycleWithoutError();
+    void bellmanFordUsesCheaperParallelEdge();
     void floydWarshallResultListsAllPairs();
+    void floydWarshallUsesShorterPathThroughIntermediateNode();
+    void floydWarshallDetectsNegativeCycle();
+    void floydWarshallUsesCheaperParallelEdge();
     void kahnResultShowsTopologicalOrder();
     void primResultShowsMinimumSpanningTreeWeight();
     void tarjanResultCountsComponents();
@@ -72,6 +83,46 @@ void TestAlgorithmResults::dijkstraResultMarksUnreachableNode() {
                                               "Node 2: unreachable\n"));
 }
 
+void TestAlgorithmResults::bellmanFordHandlesNegativeEdge() {
+    auto graph = makeGraphWithNodes(true, true, 3);
+    graph->addEdge(0, 1, 4);
+    graph->addEdge(0, 2, 1);
+    graph->addEdge(2, 1, -2);
+    BellmanFord bellmanFord(graph);
+
+    QVERIFY(!bellmanFord.execute(0).has_value());
+
+    QVERIFY(!bellmanFord.hasNegativeCycle());
+    QCOMPARE(bellmanFord.resultString(), QString("Shortest distances from node 0:\n"
+                                                 "Node 0 : 0\n"
+                                                 "Node 1 : -1\n"
+                                                 "Node 2 : 1\n"));
+}
+
+void TestAlgorithmResults::bellmanFordReportsNegativeCycleWithoutError() {
+    auto graph = makeGraphWithNodes(true, true, 2);
+    graph->addEdge(0, 1, 1);
+    graph->addEdge(1, 0, -3);
+    BellmanFord bellmanFord(graph);
+
+    const auto error = bellmanFord.execute(0);
+
+    QVERIFY(!error.has_value());
+    QVERIFY(bellmanFord.hasNegativeCycle());
+    QVERIFY(bellmanFord.resultString().endsWith("Graph contains a negative cycle!"));
+}
+
+void TestAlgorithmResults::bellmanFordUsesCheaperParallelEdge() {
+    auto graph = makeGraphWithNodes(true, true, 2);
+    graph->addEdge(0, 1, 2);
+    graph->addEdge(0, 1, 9);
+    BellmanFord bellmanFord(graph);
+
+    QVERIFY(!bellmanFord.execute(0).has_value());
+
+    QVERIFY(bellmanFord.resultString().contains("Node 1 : 2\n"));
+}
+
 void TestAlgorithmResults::floydWarshallResultListsAllPairs() {
     auto graph = makeGraphWithNodes(true, true, 2);
     graph->addEdge(0, 1, 3);
@@ -83,6 +134,42 @@ void TestAlgorithmResults::floydWarshallResultListsAllPairs() {
     QVERIFY(result.contains("(0 -> 0): 0"));
     QVERIFY(result.contains("(0 -> 1): 3"));
     QVERIFY(result.contains("(1 -> 0): unreachable"));
+}
+
+void TestAlgorithmResults::floydWarshallUsesShorterPathThroughIntermediateNode() {
+    auto graph = makeGraphWithNodes(true, true, 3);
+    graph->addEdge(0, 1, 1);
+    graph->addEdge(1, 2, 1);
+    graph->addEdge(0, 2, 5);
+    FloydWarshall floydWarshall(graph);
+
+    QVERIFY(!floydWarshall.execute().has_value());
+
+    QVERIFY(floydWarshall.resultString().contains("(0 -> 2): 2\n"));
+}
+
+void TestAlgorithmResults::floydWarshallDetectsNegativeCycle() {
+    auto graph = makeGraphWithNodes(true, true, 2);
+    graph->addEdge(0, 1, 1);
+    graph->addEdge(1, 0, -3);
+    FloydWarshall floydWarshall(graph);
+
+    const auto error = floydWarshall.execute();
+
+    QVERIFY(hasNegativeCycleError(error));
+}
+
+void TestAlgorithmResults::floydWarshallUsesCheaperParallelEdge() {
+    auto graph = makeGraphWithNodes(true, true, 2);
+    graph->addEdge(0, 1, 2);
+    graph->addEdge(0, 1, 9);
+    FloydWarshall floydWarshall(graph);
+
+    QVERIFY(!floydWarshall.execute().has_value());
+
+    QEXPECT_FAIL("", "BUG-3: initial distance is overwritten by the last parallel edge (9) "
+                     "instead of keeping the cheaper one (2)", Continue);
+    QVERIFY(floydWarshall.resultString().contains("(0 -> 1): 2\n"));
 }
 
 void TestAlgorithmResults::kahnResultShowsTopologicalOrder() {
