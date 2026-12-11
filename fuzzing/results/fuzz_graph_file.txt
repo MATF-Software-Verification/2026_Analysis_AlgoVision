@@ -1,0 +1,60 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2893808021
+INFO: Loaded 1 modules   (9075 inline 8-bit counters): 9075 [0xc5f5ae8245b8, 0xc5f5ae82692b), 
+INFO: Loaded 1 PC tables (9075 PCs): 9075 [0xc5f5ae826930,0xc5f5ae84a060), 
+INFO:        0 files found in ../build-fuzzing/corpus/fuzz_graph_file
+INFO:        4 files found in inputs
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 4 min: 1776b max: 2720b total: 8721b rss: 38Mb
+#5	INITED cov: 1673 ft: 2337 corp: 4/8721b exec/s: 0 rss: 43Mb
+#6	NEW    cov: 1676 ft: 2363 corp: 5/10497b lim: 2720 exec/s: 0 rss: 44Mb L: 1776/2720 MS: 1 ChangeBit-
+#7	NEW    cov: 1681 ft: 2368 corp: 6/12676b lim: 2720 exec/s: 0 rss: 44Mb L: 2179/2720 MS: 1 ShuffleBytes-
+#13	NEW    cov: 1683 ft: 2423 corp: 7/14381b lim: 2720 exec/s: 0 rss: 45Mb L: 1705/2720 MS: 1 EraseBytes-
+#21	REDUCE cov: 1683 ft: 2423 corp: 7/14088b lim: 2720 exec/s: 0 rss: 45Mb L: 1483/2720 MS: 3 ChangeASCIIInt-ChangeASCIIInt-EraseBytes-
+#27	NEW    cov: 1685 ft: 2425 corp: 8/15864b lim: 2720 exec/s: 0 rss: 45Mb L: 1776/2720 MS: 1 ChangeASCIIInt-
+#33	NEW    cov: 1692 ft: 2434 corp: 9/17Kb lim: 2720 exec/s: 0 rss: 46Mb L: 2046/2720 MS: 1 ChangeByte-
+#89	REDUCE cov: 1692 ft: 2434 corp: 9/17Kb lim: 2720 exec/s: 0 rss: 47Mb L: 1087/2720 MS: 1 EraseBytes-
+#115	NEW    cov: 1694 ft: 2436 corp: 10/19Kb lim: 2720 exec/s: 0 rss: 48Mb L: 2720/2720 MS: 1 ChangeASCIIInt-
+#121	NEW    cov: 1694 ft: 2440 corp: 11/22Kb lim: 2720 exec/s: 0 rss: 48Mb L: 2720/2720 MS: 1 ChangeASCIIInt-
+#133	NEW    cov: 1700 ft: 2892 corp: 12/23Kb lim: 2720 exec/s: 0 rss: 49Mb L: 1075/2720 MS: 2 ChangeASCIIInt-EraseBytes-
+#135	REDUCE cov: 1700 ft: 2892 corp: 12/23Kb lim: 2720 exec/s: 0 rss: 49Mb L: 677/2720 MS: 2 ChangeBinInt-EraseBytes-
+#199	REDUCE cov: 1700 ft: 2892 corp: 12/23Kb lim: 2720 exec/s: 0 rss: 51Mb L: 651/2720 MS: 4 ChangeByte-ChangeBit-ChangeASCIIInt-EraseBytes-
+#226	NEW    cov: 1701 ft: 2893 corp: 13/24Kb lim: 2720 exec/s: 0 rss: 51Mb L: 1719/2720 MS: 2 ChangeASCIIInt-InsertRepeatedBytes-
+#247	NEW    cov: 1701 ft: 3338 corp: 14/26Kb lim: 2720 exec/s: 0 rss: 52Mb L: 1652/2720 MS: 1 EraseBytes-
+	NEW_FUNC[1/5]: 0xc5f5ae6888d8 in std::_Rb_tree_iterator<std::pair<unsigned int const, Node>>::operator*() const /usr/lib/gcc/aarch64-linux-gnu/15/../../../../include/c++/15/bits/stl_tree.h:393
+	NEW_FUNC[2/5]: 0xc5f5ae6b1bc4 in std::_Rb_tree_iterator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>>>>::operator--() /usr/lib/gcc/aarch64-linux-gnu/15/../../../../include/c++/15/bits/stl_tree.h:416
+#253	NEW    cov: 1721 ft: 3382 corp: 15/28Kb lim: 2720 exec/s: 25 rss: 52Mb L: 2282/2720 MS: 1 CopyPart-
+#256	pulse  cov: 1721 ft: 3382 corp: 15/28Kb lim: 2720 exec/s: 25 rss: 52Mb
+#299	NEW    cov: 1721 ft: 3401 corp: 16/30Kb lim: 2720 exec/s: 29 rss: 53Mb L: 2322/2720 MS: 1 EraseBytes-
+#328	NEW    cov: 1721 ft: 3410 corp: 17/32Kb lim: 2720 exec/s: 32 rss: 54Mb L: 1720/2720 MS: 4 InsertByte-ShuffleBytes-ShuffleBytes-CrossOver-
+#390	NEW    cov: 1721 ft: 3666 corp: 18/34Kb lim: 2720 exec/s: 39 rss: 55Mb L: 2481/2720 MS: 2 CMP-EraseBytes- DE: "\011\000"-
+#471	NEW    cov: 1721 ft: 3669 corp: 19/37Kb lim: 2720 exec/s: 47 rss: 57Mb L: 2720/2720 MS: 1 CrossOver-
+#472	NEW    cov: 1721 ft: 3679 corp: 20/40Kb lim: 2720 exec/s: 47 rss: 57Mb L: 2567/2720 MS: 1 EraseBytes-
+FUZZ CHECK FAILED: adjacency list and edge list disagree about the endpoints of an edge
+==7193== ERROR: libFuzzer: deadly signal
+/usr/bin/llvm-symbolizer-20: error: 'linux-vdso.so.1': No such file or directory
+    #0 0xc5f5ae5f8ad4 in __sanitizer_print_stack_trace (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x1e8ad4) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #1 0xc5f5ae547530 in fuzzer::PrintStackTrace() (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x137530) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #2 0xc5f5ae52da7c in fuzzer::Fuzzer::CrashCallback() (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x11da7c) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #3 0xed90a97f3a7c  (linux-vdso.so.1+0xa7c) (BuildId: 50bf9e211cecbca61b002b9ed0e133e3367568dd)
+    #4 0xed90a8c0d878 in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0xed90a8bb7e38 in raise signal/../sysdeps/posix/raise.c:26:13
+    #6 0xed90a8ba1d84 in abort stdlib/abort.c:77:3
+    #7 0xc5f5ae635bf8 in (anonymous namespace)::fail(char const*) /home/david/vs-algovision/fuzzing/targets/fuzz_graph_file.cpp:30:5
+    #8 0xc5f5ae634f3c in (anonymous namespace)::checkConsistency(Graph const&) /home/david/vs-algovision/fuzzing/targets/fuzz_graph_file.cpp:48:17
+    #9 0xc5f5ae631524 in LLVMFuzzerTestOneInput /home/david/vs-algovision/fuzzing/targets/fuzz_graph_file.cpp:77:5
+    #10 0xc5f5ae52f140 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x11f140) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #11 0xc5f5ae52e83c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x11e83c) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #12 0xc5f5ae530288 in fuzzer::Fuzzer::MutateAndTestOne() (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x120288) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #13 0xc5f5ae530f38 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x120f38) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #14 0xc5f5ae51ebcc in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x10ebcc) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #15 0xc5f5ae548060 in main (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x138060) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+    #16 0xed90a8ba2598 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #17 0xed90a8ba2678 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #18 0xc5f5ae51452c in _start (/home/david/vs-algovision/build-fuzzing/fuzz_graph_file+0x10452c) (BuildId: 2e53ec3d5633eb2b3a720dd8e09b02ebbe593ce9)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 EraseBytes-; base unit: 338703e3ccbd30d1ab335c93f997653f36239b86
+artifact_prefix='crashes/fuzz_graph_file-'; Test unit written to crashes/fuzz_graph_file-crash-c705db7ff14e4d60b4efacbc12019cbd8140e4e4

@@ -1,0 +1,71 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 226519812
+INFO: Loaded 1 modules   (12880 inline 8-bit counters): 12880 [0xb05544bb5520, 0xb05544bb8770), 
+INFO: Loaded 1 PC tables (12880 PCs): 12880 [0xb05544bb8770,0xb05544beac70), 
+INFO:        0 files found in ../build-fuzzing/corpus/fuzz_shortest_paths
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 1991 ft: 1992 corp: 1/1b exec/s: 0 rss: 43Mb
+#3	NEW    cov: 1999 ft: 2707 corp: 2/3b lim: 4 exec/s: 0 rss: 44Mb L: 2/2 MS: 1 InsertByte-
+#5	NEW    cov: 2003 ft: 3692 corp: 3/5b lim: 4 exec/s: 0 rss: 46Mb L: 2/2 MS: 2 ChangeByte-CMP- DE: "\377\377"-
+	NEW_FUNC[1/145]: 0xb0554495bca4 in std::map<unsigned int, Edge, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge>>>::size() const /usr/lib/gcc/aarch64-linux-gnu/15/../../../../include/c++/15/bits/stl_map.h:506
+	NEW_FUNC[2/145]: 0xb0554495ea0c in std::_Rb_tree<unsigned int, std::pair<unsigned int const, Edge>, std::_Select1st<std::pair<unsigned int const, Edge>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge>>>::_S_right(std::_Rb_tree_node<std::pair<unsigned int const, Edge>>*) /usr/lib/gcc/aarch64-linux-gnu/15/../../../../include/c++/15/bits/stl_tree.h:1441
+#7	NEW    cov: 2372 ft: 4110 corp: 4/9b lim: 4 exec/s: 0 rss: 47Mb L: 4/4 MS: 2 InsertByte-CopyPart-
+#8	pulse  cov: 2372 ft: 4111 corp: 4/9b lim: 4 exec/s: 0 rss: 48Mb
+#8	NEW    cov: 2372 ft: 4111 corp: 5/10b lim: 4 exec/s: 0 rss: 48Mb L: 1/4 MS: 1 ChangeBit-
+#12	NEW    cov: 2372 ft: 4163 corp: 6/12b lim: 4 exec/s: 0 rss: 49Mb L: 2/4 MS: 4 InsertByte-InsertByte-CrossOver-EraseBytes-
+#16	pulse  cov: 2372 ft: 4163 corp: 6/12b lim: 4 exec/s: 0 rss: 50Mb
+#19	NEW    cov: 2372 ft: 4207 corp: 7/14b lim: 4 exec/s: 1 rss: 51Mb L: 2/4 MS: 2 InsertByte-ChangeByte-
+#20	NEW    cov: 2372 ft: 4213 corp: 8/16b lim: 4 exec/s: 1 rss: 52Mb L: 2/4 MS: 1 ChangeBit-
+#30	NEW    cov: 2372 ft: 4976 corp: 9/19b lim: 4 exec/s: 1 rss: 55Mb L: 3/4 MS: 5 ShuffleBytes-CrossOver-CrossOver-ChangeByte-ShuffleBytes-
+#32	pulse  cov: 2372 ft: 5037 corp: 9/19b lim: 4 exec/s: 1 rss: 55Mb
+#32	NEW    cov: 2372 ft: 5037 corp: 10/23b lim: 4 exec/s: 1 rss: 55Mb L: 4/4 MS: 2 PersAutoDict-InsertByte- DE: "\377\377"-
+#34	NEW    cov: 2372 ft: 5053 corp: 11/27b lim: 4 exec/s: 2 rss: 56Mb L: 4/4 MS: 2 ChangeBinInt-CopyPart-
+	NEW_FUNC[1/13]: 0xb055449b3fb8 in std::tuple_element<0ul, std::pair<unsigned int const, unsigned int>>::type const& std::get<0ul, unsigned int const, unsigned int>(std::pair<unsigned int const, unsigned int> const&) /usr/lib/gcc/aarch64-linux-gnu/15/../../../../include/c++/15/bits/stl_pair.h:1294
+	NEW_FUNC[2/13]: 0xb055449b411c in std::tuple_element<1ul, std::pair<unsigned int const, unsigned int>>::type const& std::get<1ul, unsigned int const, unsigned int>(std::pair<unsigned int const, unsigned int> const&) /usr/lib/gcc/aarch64-linux-gnu/15/../../../../include/c++/15/bits/stl_pair.h:1294
+#35	NEW    cov: 2428 ft: 5224 corp: 12/31b lim: 4 exec/s: 2 rss: 56Mb L: 4/4 MS: 1 InsertByte-
+#37	NEW    cov: 2428 ft: 5230 corp: 13/35b lim: 4 exec/s: 2 rss: 57Mb L: 4/4 MS: 2 ChangeBit-CrossOver-
+#38	REDUCE cov: 2428 ft: 5230 corp: 13/34b lim: 4 exec/s: 2 rss: 57Mb L: 1/4 MS: 1 EraseBytes-
+#43	NEW    cov: 2428 ft: 5237 corp: 14/38b lim: 4 exec/s: 2 rss: 59Mb L: 4/4 MS: 5 CopyPart-PersAutoDict-ChangeByte-ChangeBit-ChangeBinInt- DE: "\377\377"-
+#50	REDUCE cov: 2428 ft: 5237 corp: 14/37b lim: 4 exec/s: 2 rss: 61Mb L: 1/4 MS: 2 ChangeBit-EraseBytes-
+#64	pulse  cov: 2428 ft: 5237 corp: 14/37b lim: 4 exec/s: 3 rss: 63Mb
+#80	NEW    cov: 2428 ft: 5245 corp: 15/41b lim: 4 exec/s: 4 rss: 67Mb L: 4/4 MS: 5 PersAutoDict-CrossOver-EraseBytes-ChangeBinInt-InsertByte- DE: "\377\377"-
+FUZZ CHECK FAILED: shortest distances from node 0 differ between algorithms
+Shortest distances from node 0:
+Node 0: 0
+
+Shortest distances from node 0:
+Node 0 : 0
+
+All-pairs shortest distances:
+(0 -> 0): 90
+
+==7201== ERROR: libFuzzer: deadly signal
+/usr/bin/llvm-symbolizer-20: error: 'linux-vdso.so.1': No such file or directory
+    #0 0xb055449213d4 in __sanitizer_print_stack_trace (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x2013d4) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #1 0xb0554486fe30 in fuzzer::PrintStackTrace() (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x14fe30) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #2 0xb0554485637c in fuzzer::Fuzzer::CrashCallback() (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x13637c) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #3 0xe66f65feca7c  (linux-vdso.so.1+0xa7c) (BuildId: 50bf9e211cecbca61b002b9ed0e133e3367568dd)
+    #4 0xe66f6540d878 in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0xe66f653b7e38 in raise signal/../sysdeps/posix/raise.c:26:13
+    #6 0xe66f653a1d84 in abort stdlib/abort.c:77:3
+    #7 0xb0554495c6fc in (anonymous namespace)::fail(char const*, QString const&) /home/david/vs-algovision/fuzzing/targets/fuzz_shortest_paths.cpp:20:5
+    #8 0xb0554495b284 in LLVMFuzzerTestOneInput /home/david/vs-algovision/fuzzing/targets/fuzz_shortest_paths.cpp:69:9
+    #9 0xb05544857a40 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x137a40) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #10 0xb0554485713c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x13713c) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #11 0xb05544858b88 in fuzzer::Fuzzer::MutateAndTestOne() (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x138b88) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #12 0xb05544859838 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x139838) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #13 0xb055448474cc in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x1274cc) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #14 0xb05544870960 in main (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x150960) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+    #15 0xe66f653a2598 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0xe66f653a2678 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0xb0554483ce2c in _start (/home/david/vs-algovision/build-fuzzing/fuzz_shortest_paths+0x11ce2c) (BuildId: 01f1692c7de13b5d62eec9749beb45ab5d1cfb38)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 3 ChangeBit-ChangeBit-ChangeBinInt-; base unit: d59ac8c3622e9a49a085ddcbd4f7c13da488d3d0
+0xb0,0x4a,0xbb,0x5a,
+\260J\273Z
+artifact_prefix='crashes/fuzz_shortest_paths-'; Test unit written to crashes/fuzz_shortest_paths-crash-ac9b6d2c3c07d7db5290a22e1474f51cbedba21c
+Base64: sEq7Wg==
