@@ -1,0 +1,27 @@
+********* Start testing of TestAlgorithmStepApplier *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestAlgorithmStepApplier::initTestCase()
+PASS   : TestAlgorithmStepApplier::applySetsNodeState(visit)
+PASS   : TestAlgorithmStepApplier::applySetsNodeState(process)
+PASS   : TestAlgorithmStepApplier::applySetsNodeState(update distance)
+PASS   : TestAlgorithmStepApplier::applySetsNodeState(add to path)
+PASS   : TestAlgorithmStepApplier::applySetsNodeState(topological order)
+PASS   : TestAlgorithmStepApplier::applySetsNodeState(assign component)
+PASS   : TestAlgorithmStepApplier::applySetsEdgeState(examine)
+PASS   : TestAlgorithmStepApplier::applySetsEdgeState(relax)
+PASS   : TestAlgorithmStepApplier::applySetsEdgeState(select)
+PASS   : TestAlgorithmStepApplier::applyFindsUndirectedEdgeInReverse()
+PASS   : TestAlgorithmStepApplier::applyRemembersPreviousState()
+PASS   : TestAlgorithmStepApplier::undoRestoresNodeState()
+PASS   : TestAlgorithmStepApplier::undoRestoresEdgeState()
+PASS   : TestAlgorithmStepApplier::undoWithoutPreviousStateDoesNothing()
+PASS   : TestAlgorithmStepApplier::defaultStepChangesNothing()
+PASS   : TestAlgorithmStepApplier::applyThrowsWhenNodeIsMissing()
+PASS   : TestAlgorithmStepApplier::applyThrowsWhenEdgeEndpointsAreMissing()
+PASS   : TestAlgorithmStepApplier::applyUsesGraphFromSetGraph()
+PASS   : TestAlgorithmStepApplier::resetGraphStateSetsEverythingToDefault()
+PASS   : TestAlgorithmStepApplier::resetGraphStateWithoutGraphDoesNothing()
+PASS   : TestAlgorithmStepApplier::stateMappingForOtherKindIsDefault()
+PASS   : TestAlgorithmStepApplier::cleanupTestCase()
+Totals: 23 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+********* Finished testing of TestAlgorithmStepApplier *********

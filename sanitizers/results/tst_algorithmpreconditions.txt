@@ -1,0 +1,22 @@
+********* Start testing of TestAlgorithmPreconditions *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestAlgorithmPreconditions::initTestCase()
+PASS   : TestAlgorithmPreconditions::bfsOnEmptyGraphFails()
+PASS   : TestAlgorithmPreconditions::dfsOnEmptyGraphFails()
+PASS   : TestAlgorithmPreconditions::dijkstraOnEmptyGraphFails()
+PASS   : TestAlgorithmPreconditions::bellmanFordOnEmptyGraphFails()
+PASS   : TestAlgorithmPreconditions::bellmanFordOnUndirectedGraphFails()
+PASS   : TestAlgorithmPreconditions::bellmanFordMarksUnreachableNode()
+PASS   : TestAlgorithmPreconditions::aStarOnEmptyGraphFails()
+PASS   : TestAlgorithmPreconditions::aStarOnUnweightedGraphFails()
+PASS   : TestAlgorithmPreconditions::aStarWithMissingStartFails()
+PASS   : TestAlgorithmPreconditions::aStarWithMissingGoalFails()
+PASS   : TestAlgorithmPreconditions::floydWarshallOnUnweightedGraphFails()
+PASS   : TestAlgorithmPreconditions::kahnOnEmptyGraphFails()
+PASS   : TestAlgorithmPreconditions::kahnOnUndirectedGraphFails()
+PASS   : TestAlgorithmPreconditions::tarjanOnSingleNodeSucceeds()
+PASS   : TestAlgorithmPreconditions::primOnUnweightedGraphFails()
+PASS   : TestAlgorithmPreconditions::primOnSingleNodeSucceeds()
+PASS   : TestAlgorithmPreconditions::cleanupTestCase()
+Totals: 18 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+********* Finished testing of TestAlgorithmPreconditions *********

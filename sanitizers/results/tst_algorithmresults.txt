@@ -1,0 +1,22 @@
+********* Start testing of TestAlgorithmResults *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestAlgorithmResults::initTestCase()
+PASS   : TestAlgorithmResults::bfsResultListsVisitOrder()
+PASS   : TestAlgorithmResults::dfsResultListsVisitOrder()
+PASS   : TestAlgorithmResults::dijkstraResultMarksUnreachableNode()
+PASS   : TestAlgorithmResults::bellmanFordHandlesNegativeEdge()
+PASS   : TestAlgorithmResults::bellmanFordReportsNegativeCycleWithoutError()
+PASS   : TestAlgorithmResults::bellmanFordUsesCheaperParallelEdge()
+PASS   : TestAlgorithmResults::floydWarshallResultListsAllPairs()
+PASS   : TestAlgorithmResults::floydWarshallUsesShorterPathThroughIntermediateNode()
+PASS   : TestAlgorithmResults::floydWarshallDetectsNegativeCycle()
+XFAIL  : TestAlgorithmResults::floydWarshallUsesCheaperParallelEdge() BUG-3: initial distance is overwritten by the last parallel edge (9) instead of keeping the cheaper one (2)
+   Loc: [/home/david/vs-algovision/unit_tests/tests/tst_algorithmresults.cpp(172)]
+PASS   : TestAlgorithmResults::floydWarshallUsesCheaperParallelEdge()
+PASS   : TestAlgorithmResults::kahnResultShowsTopologicalOrder()
+PASS   : TestAlgorithmResults::primResultShowsMinimumSpanningTreeWeight()
+PASS   : TestAlgorithmResults::tarjanResultCountsComponents()
+PASS   : TestAlgorithmResults::aStarFindsCheaperPathThroughDetour()
+PASS   : TestAlgorithmResults::cleanupTestCase()
+Totals: 16 passed, 0 failed, 0 skipped, 0 blacklisted, 6ms
+********* Finished testing of TestAlgorithmResults *********

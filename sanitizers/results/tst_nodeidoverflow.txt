@@ -1,0 +1,11 @@
+********* Start testing of TestNodeIdOverflow *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestNodeIdOverflow::initTestCase()
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:17:23: runtime error: unsigned integer overflow: 4294967295 + 1 cannot be represented in type 'unsigned int'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:17:23 
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:160:48: runtime error: unsigned integer overflow: 4294967295 + 1 cannot be represented in type 'unsigned int'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:160:48 
+PASS   : TestNodeIdOverflow::loadNodeWithLargestIdThenAddNode()
+PASS   : TestNodeIdOverflow::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 2ms
+********* Finished testing of TestNodeIdOverflow *********

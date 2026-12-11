@@ -1,0 +1,16 @@
+********* Start testing of TestSerializer *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestSerializer::initTestCase()
+PASS   : TestSerializer::saveWritesGraphWithMetadata()
+PASS   : TestSerializer::saveWritesGraphTypeFlags()
+PASS   : TestSerializer::saveWithEmptyPathCreatesNoFile()
+PASS   : TestSerializer::saveIntoMissingDirectoryCreatesNoFile()
+PASS   : TestSerializer::loadWithEmptyVariantKeepsGraph()
+PASS   : TestSerializer::loadReadsGraphPart()
+PASS   : TestSerializer::savedGraphPartCanBeLoaded()
+XFAIL  : TestSerializer::loadAcceptsDocumentWrittenBySave() FINDING-3: save() wraps the graph in metadata, load() expects only the "graph" part, so the saved document produces an empty graph
+   Loc: [/home/david/vs-algovision/unit_tests/tests/tst_serializer.cpp(159)]
+PASS   : TestSerializer::loadAcceptsDocumentWrittenBySave()
+PASS   : TestSerializer::cleanupTestCase()
+Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 5ms
+********* Finished testing of TestSerializer *********

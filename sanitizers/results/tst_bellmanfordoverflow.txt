@@ -1,0 +1,5 @@
+********* Start testing of TestBellmanFordOverflow *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestBellmanFordOverflow::initTestCase()
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:86:33: runtime error: signed integer overflow: 2000000000 + 2000000000 cannot be represented in type 'int'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:86:33 

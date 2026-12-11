@@ -1,0 +1,24 @@
+********* Start testing of TestGraphSerialization *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestGraphSerialization::initTestCase()
+PASS   : TestGraphSerialization::roundTripKeepsNodesAndEdges(unweighted undirected)
+PASS   : TestGraphSerialization::roundTripKeepsNodesAndEdges(unweighted directed)
+PASS   : TestGraphSerialization::roundTripKeepsNodesAndEdges(weighted undirected)
+PASS   : TestGraphSerialization::roundTripKeepsNodesAndEdges(weighted directed)
+PASS   : TestGraphSerialization::toVariantOfEmptyGraphHasEmptyLists()
+PASS   : TestGraphSerialization::fromVariantWithEmptyVariantKeepsGraph()
+PASS   : TestGraphSerialization::fromVariantReplacesExistingGraph()
+PASS   : TestGraphSerialization::fromVariantSkipsEdgeWithMissingNode()
+PASS   : TestGraphSerialization::fromVariantUsesWeightOneWhenMissing()
+PASS   : TestGraphSerialization::fromVariantAddsUndirectedEdgeInBothDirections()
+PASS   : TestGraphSerialization::fromVariantContinuesIdsAfterLoadedOnes()
+PASS   : TestGraphSerialization::fromVariantWithoutNodesOrEdgesStartsIdsFromZero()
+XFAIL  : TestGraphSerialization::fromVariantWithDuplicateEdgeIdKeepsGraphConsistent() BUG-1: adjacency list is overwritten by the duplicate edge (0->2), edge list keeps 0->1
+   Loc: [/home/david/vs-algovision/unit_tests/tests/tst_graphserialization.cpp(156)]
+PASS   : TestGraphSerialization::fromVariantWithDuplicateEdgeIdKeepsGraphConsistent()
+XFAIL  : TestGraphSerialization::fromVariantWithMaxNodeIdDoesNotReuseIds() BUG-2: next id overflows to 0, addNode returns existing node 0 instead of creating a new one
+   Loc: [/home/david/vs-algovision/unit_tests/tests/tst_graphserialization.cpp(168)]
+PASS   : TestGraphSerialization::fromVariantWithMaxNodeIdDoesNotReuseIds()
+PASS   : TestGraphSerialization::cleanupTestCase()
+Totals: 16 passed, 0 failed, 0 skipped, 0 blacklisted, 8ms
+********* Finished testing of TestGraphSerialization *********

@@ -1,0 +1,13 @@
+********* Start testing of TestNode *********
+Config: Using QtTest library 6.9.2, Qt 6.9.2 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 25.10
+PASS   : TestNode::initTestCase()
+PASS   : TestNode::constructorSetsIdPositionAndDefaults()
+PASS   : TestNode::constructorWithoutPositionUsesOrigin()
+PASS   : TestNode::setPositionChangesPosition()
+PASS   : TestNode::setNameChangesName()
+PASS   : TestNode::setComponentColorChangesColor()
+PASS   : TestNode::setStateChangesState()
+PASS   : TestNode::setSameStateKeepsState()
+PASS   : TestNode::cleanupTestCase()
+Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestNode *********
