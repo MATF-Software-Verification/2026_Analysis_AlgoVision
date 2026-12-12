@@ -1,0 +1,50 @@
+scan-build: Using '/usr/lib/llvm-20/bin/clang' for static analysis
+[1/2] Cleaning additional files...
+[2/2] Cleaning all built files...
+Cleaning... 0 files.
+[1/43] Automatic MOC and UIC for target AlgoVision
+[2/43] Generating qrc_resources.cpp
+[3/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/Edge.cpp.o
+[4/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/Node.cpp.o
+[5/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/UnweightedUndirectedGraph.cpp.o
+[6/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/main.cpp.o
+[7/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/UnweightedDirectedGraph.cpp.o
+[8/43] Building CXX object CMakeFiles/AlgoVision.dir/AlgoVision_autogen/mocs_compilation.cpp.o
+[9/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/MainWindow.cpp.o
+[10/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/Graph.cpp.o
+[11/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/WeightedUndirectedGraph.cpp.o
+[12/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/AlgorithmStepApplier.cpp.o
+[13/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/WeightedDirectedGraph.cpp.o
+[14/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Algorithm.cpp.o
+[15/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/BFS.cpp.o
+[16/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Kahn.cpp.o
+[17/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/AStar.cpp.o
+[18/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/DFS.cpp.o
+[19/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Tarjan.cpp.o
+[20/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Dijkstra.cpp.o
+[21/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/BellmanFord.cpp.o
+[22/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Serialization/Serializer.cpp.o
+[23/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Prim.cpp.o
+[24/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/MenuToolBar.cpp.o
+[25/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/ThemeManager.cpp.o
+[26/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/FloydWarshall.cpp.o
+[27/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/GraphEditTab.cpp.o
+[28/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/NodeItem.cpp.o
+[29/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/EdgeItem.cpp.o
+[30/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/UndirectedEdgeItem.cpp.o
+[31/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/GraphEditor.cpp.o
+[32/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/DirectedEdgeItem.cpp.o
+[33/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/EditableTextItem.cpp.o
+[34/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/GraphScene.cpp.o
+[35/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/GraphView.cpp.o
+[36/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Controllers/AlgorithmController.cpp.o
+[37/43] Building CXX object CMakeFiles/AlgoVision.dir/qrc_resources.cpp.o
+[38/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/AlgorithmTab.cpp.o
+[39/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Threads/LoadFileWorker.cpp.o
+[40/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Threads/SaveFileWorker.cpp.o
+[41/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Controllers/GraphController.cpp.o
+[42/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Threads/AlgorithmWorker.cpp.o
+[43/43] Linking CXX executable AlgoVision
+scan-build: Analysis run complete.
+scan-build: Removing directory '/home/david/vs-algovision/static_analysis/reports/default/2026-12-11-185507-9943-1' because it contains no reports.
+scan-build: No bugs found.

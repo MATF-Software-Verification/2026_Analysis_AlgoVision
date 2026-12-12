@@ -1,0 +1,863 @@
+scan-build: Using '/usr/lib/llvm-20/bin/clang' for static analysis
+[1/2] Cleaning additional files...
+[2/2] Cleaning all built files...
+Cleaning... 42 files.
+[1/43] Automatic MOC and UIC for target AlgoVision
+[2/43] Generating qrc_resources.cpp
+[3/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/Edge.cpp.o
+[4/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/Node.cpp.o
+[5/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/UnweightedUndirectedGraph.cpp.o
+[6/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/main.cpp.o
+[7/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/UnweightedDirectedGraph.cpp.o
+[8/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/WeightedUndirectedGraph.cpp.o
+[9/43] Building CXX object CMakeFiles/AlgoVision.dir/AlgoVision_autogen/mocs_compilation.cpp.o
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:2:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/2JVNRCKA75/moc_AlgorithmController.cpp:100:16: warning: Unsafe cast from base type 'QObject' to derived type 'AlgorithmController' [alpha.webkit.MemoryUnsafeCastChecker]
+  100 |     auto *_t = static_cast<AlgorithmController *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:3:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/2JVNRCKA75/moc_GraphController.cpp:201:16: warning: Unsafe cast from base type 'QObject' to derived type 'GraphController' [alpha.webkit.MemoryUnsafeCastChecker]
+  201 |     auto *_t = static_cast<GraphController *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/2JVNRCKA75/moc_GraphController.cpp:238:9: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  238 |         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  239 |         case 3:
+      |         ~~~~~~~
+  240 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  241 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  242 |             case 1:
+      |             ~~~~~~~
+  243 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  244 |             }
+      |             ~
+  245 |             break;
+      |             ~~~~~~
+  246 |         case 4:
+      |         ~~~~~~~
+  247 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  248 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  249 |             case 1:
+      |             ~~~~~~~
+  250 |             case 0:
+      |             ~~~~~~~
+  251 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  252 |             }
+      |             ~
+  253 |             break;
+      |             ~~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:151:9: note: Similar code here
+  151 |         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  152 |         case 1:
+      |         ~~~~~~~
+  153 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  154 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  155 |             case 1:
+      |             ~~~~~~~
+  156 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  157 |             }
+      |             ~
+  158 |             break;
+      |             ~~~~~~
+  159 |         case 2:
+      |         ~~~~~~~
+  160 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  161 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  162 |             case 1:
+      |             ~~~~~~~
+  163 |             case 0:
+      |             ~~~~~~~
+  164 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  165 |             }
+      |             ~
+  166 |             break;
+      |             ~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:3:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/2JVNRCKA75/moc_GraphController.cpp:238:71: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  238 |         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |                                                                       ^~~~~~
+  239 |         case 3:
+      |         ~~~~~~~
+  240 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  241 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  242 |             case 1:
+      |             ~~~~~~~
+  243 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  244 |             }
+      |             ~
+  245 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/2JVNRCKA75/moc_GraphController.cpp:253:13: note: Similar code here
+  253 |             break;
+      |             ^~~~~~
+  254 |         case 5:
+      |         ~~~~~~~
+  255 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  256 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  257 |             case 0:
+      |             ~~~~~~~
+  258 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  259 |             }
+      |             ~
+  260 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:151:71: note: Similar code here
+  151 |         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |                                                                       ^~~~~~
+  152 |         case 1:
+      |         ~~~~~~~
+  153 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  154 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  155 |             case 1:
+      |             ~~~~~~~
+  156 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  157 |             }
+      |             ~
+  158 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:166:13: note: Similar code here
+  166 |             break;
+      |             ^~~~~~
+  167 |         case 3:
+      |         ~~~~~~~
+  168 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  169 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  170 |             case 0:
+      |             ~~~~~~~
+  171 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  172 |             }
+      |             ~
+  173 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:180:13: note: Similar code here
+  180 |             break;
+      |             ^~~~~~
+  181 |         case 8:
+      |         ~~~~~~~
+  182 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  183 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  184 |             case 0:
+      |             ~~~~~~~
+  185 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  186 |             }
+      |             ~
+  187 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_NodeItem.cpp:101:71: note: Similar code here
+  101 |         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |                                                                       ^~~~~~
+  102 |         case 0:
+      |         ~~~~~~~
+  103 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  104 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  105 |             case 0:
+      |             ~~~~~~~
+  106 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  107 |             }
+      |             ~
+  108 |             break;
+      |             ~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:3:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/2JVNRCKA75/moc_GraphController.cpp:253:13: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  253 |             break;
+      |             ^~~~~~
+  254 |         case 5:
+      |         ~~~~~~~
+  255 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  256 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  257 |             case 0:
+      |             ~~~~~~~
+  258 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  259 |             }
+      |             ~
+  260 |             break;
+      |             ~~~~~~
+  261 |         case 6:
+      |         ~~~~~~~
+  262 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  263 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  264 |             case 0:
+      |             ~~~~~~~
+  265 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EdgeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  266 |             }
+      |             ~
+  267 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:166:13: note: Similar code here
+  166 |             break;
+      |             ^~~~~~
+  167 |         case 3:
+      |         ~~~~~~~
+  168 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  169 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  170 |             case 0:
+      |             ~~~~~~~
+  171 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  172 |             }
+      |             ~
+  173 |             break;
+      |             ~~~~~~
+  174 |         case 4:
+      |         ~~~~~~~
+  175 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  176 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  177 |             case 0:
+      |             ~~~~~~~
+  178 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EdgeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  179 |             }
+      |             ~
+  180 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:180:13: note: Similar code here
+  180 |             break;
+      |             ^~~~~~
+  181 |         case 8:
+      |         ~~~~~~~
+  182 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  183 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  184 |             case 0:
+      |             ~~~~~~~
+  185 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< NodeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  186 |             }
+      |             ~
+  187 |             break;
+      |             ~~~~~~
+  188 |         case 9:
+      |         ~~~~~~~
+  189 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  190 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  191 |             case 0:
+      |             ~~~~~~~
+  192 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EdgeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  193 |             }
+      |             ~
+  194 |             break;
+      |             ~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:3:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/2JVNRCKA75/moc_GraphController.cpp:260:13: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  260 |             break;
+      |             ^~~~~~
+  261 |         case 6:
+      |         ~~~~~~~
+  262 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  263 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  264 |             case 0:
+      |             ~~~~~~~
+  265 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EdgeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  266 |             }
+      |             ~
+  267 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_EdgeItem.cpp:95:71: note: Similar code here
+   95 |         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |                                                                       ^~~~~~
+   96 |         case 0:
+      |         ~~~~~~~
+   97 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   98 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   99 |             case 0:
+      |             ~~~~~~~
+  100 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EdgeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  101 |             }
+      |             ~
+  102 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:173:13: note: Similar code here
+  173 |             break;
+      |             ^~~~~~
+  174 |         case 4:
+      |         ~~~~~~~
+  175 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  176 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  177 |             case 0:
+      |             ~~~~~~~
+  178 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EdgeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  179 |             }
+      |             ~
+  180 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:187:13: note: Similar code here
+  187 |             break;
+      |             ^~~~~~
+  188 |         case 9:
+      |         ~~~~~~~
+  189 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  190 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  191 |             case 0:
+      |             ~~~~~~~
+  192 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EdgeItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  193 |             }
+      |             ~
+  194 |             break;
+      |             ~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:4:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/D2MWKIZDYH/moc_MainWindow.cpp:102:16: warning: Unsafe cast from base type 'QObject' to derived type 'MainWindow' [alpha.webkit.MemoryUnsafeCastChecker]
+  102 |     auto *_t = static_cast<MainWindow *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:5:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/XJQBVTPMZZ/moc_AlgorithmWorker.cpp:83:16: warning: Unsafe cast from base type 'QObject' to derived type 'AlgorithmWorker' [alpha.webkit.MemoryUnsafeCastChecker]
+   83 |     auto *_t = static_cast<AlgorithmWorker *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:6:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/XJQBVTPMZZ/moc_LoadFileWorker.cpp:77:16: warning: Unsafe cast from base type 'QObject' to derived type 'LoadFileWorker' [alpha.webkit.MemoryUnsafeCastChecker]
+   77 |     auto *_t = static_cast<LoadFileWorker *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:7:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/XJQBVTPMZZ/moc_SaveFileWorker.cpp:74:16: warning: Unsafe cast from base type 'QObject' to derived type 'SaveFileWorker' [alpha.webkit.MemoryUnsafeCastChecker]
+   74 |     auto *_t = static_cast<SaveFileWorker *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:8:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/P53SG64TOB/moc_AlgorithmTab.cpp:78:16: warning: Unsafe cast from base type 'QObject' to derived type 'AlgorithmTab' [alpha.webkit.MemoryUnsafeCastChecker]
+   78 |     auto *_t = static_cast<AlgorithmTab *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:9:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/P53SG64TOB/moc_GraphEditTab.cpp:106:16: warning: Unsafe cast from base type 'QObject' to derived type 'GraphEditTab' [alpha.webkit.MemoryUnsafeCastChecker]
+  106 |     auto *_t = static_cast<GraphEditTab *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/P53SG64TOB/moc_GraphEditTab.cpp:124:9: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  124 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::undoRequested, 0))
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  125 |             return;
+      |             ~~~~~~~
+  126 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::redoRequested, 1))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  127 |             return;
+      |             ~~~~~~~
+  128 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::addRequested, 2))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  129 |             return;
+      |             ~~~~~~~
+  130 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::removeRequested, 3))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  131 |             return;
+      |             ~~~~~~~
+  132 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::clearRequested, 4))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  133 |             return;
+      |             ~~~~~~~
+  134 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::panRequested, 5))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  135 |             return;
+      |             ~~~~~~~
+  136 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::zoomInRequested, 6))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  137 |             return;
+      |             ~~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/P53SG64TOB/moc_GraphEditTab.cpp:126:9: note: Similar code here
+  126 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::redoRequested, 1))
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  127 |             return;
+      |             ~~~~~~~
+  128 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::addRequested, 2))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  129 |             return;
+      |             ~~~~~~~
+  130 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::removeRequested, 3))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  131 |             return;
+      |             ~~~~~~~
+  132 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::clearRequested, 4))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  133 |             return;
+      |             ~~~~~~~
+  134 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::panRequested, 5))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  135 |             return;
+      |             ~~~~~~~
+  136 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::zoomInRequested, 6))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  137 |             return;
+      |             ~~~~~~~
+  138 |         if (QtMocHelpers::indexOfMethod<void (GraphEditTab::*)()>(_a, &GraphEditTab::zoomOutRequested, 7))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  139 |             return;
+      |             ~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:10:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/P53SG64TOB/moc_GraphEditor.cpp:97:16: warning: Unsafe cast from base type 'QObject' to derived type 'GraphEditor' [alpha.webkit.MemoryUnsafeCastChecker]
+   97 |     auto *_t = static_cast<GraphEditor *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:11:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/P53SG64TOB/moc_MenuToolBar.cpp:65:16: warning: Unsafe cast from base type 'QObject' to derived type 'MenuToolBar' [alpha.webkit.MemoryUnsafeCastChecker]
+   65 |     auto *_t = static_cast<MenuToolBar *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:12:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_EdgeItem.cpp:84:16: warning: Unsafe cast from base type 'QObject' to derived type 'EdgeItem' [alpha.webkit.MemoryUnsafeCastChecker]
+   84 |     auto *_t = static_cast<EdgeItem *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:13:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_EditableTextItem.cpp:83:16: warning: Unsafe cast from base type 'QObject' to derived type 'EditableTextItem' [alpha.webkit.MemoryUnsafeCastChecker]
+   83 |     auto *_t = static_cast<EditableTextItem *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_EditableTextItem.cpp:94:71: warning: Duplicate code detected [alpha.clone.CloneChecker]
+   94 |         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |                                                                       ^~~~~~
+   95 |         case 1:
+      |         ~~~~~~~
+   96 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   97 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   98 |             case 1:
+      |             ~~~~~~~
+   99 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EditableTextItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  100 |             }
+      |             ~
+  101 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:194:13: note: Similar code here
+  194 |             break;
+      |             ^~~~~~
+  195 |         case 10:
+      |         ~~~~~~~~
+  196 |             switch (*reinterpret_cast<int*>(_a[1])) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  197 |             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  198 |             case 1:
+      |             ~~~~~~~
+  199 |                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< EditableTextItem* >(); break;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  200 |             }
+      |             ~
+  201 |             break;
+      |             ~~~~~
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_GraphScene.cpp:131:16: warning: Unsafe cast from base type 'QObject' to derived type 'GraphScene' [alpha.webkit.MemoryUnsafeCastChecker]
+  131 |     auto *_t = static_cast<GraphScene *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/mocs_compilation.cpp:15:
+/home/david/vs-algovision/build-static-analysis/AlgoVision_autogen/AR3BSAIIHS/moc_NodeItem.cpp:89:16: warning: Unsafe cast from base type 'QObject' to derived type 'NodeItem' [alpha.webkit.MemoryUnsafeCastChecker]
+   89 |     auto *_t = static_cast<NodeItem *>(_o);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+20 warnings generated.
+[10/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/Graph.cpp.o
+[11/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/MainWindow.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:122:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  122 |     QVBoxLayout*  typeLayout    = new QVBoxLayout(typeGroup);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  123 |     QRadioButton* directedBtn   = new QRadioButton("Directed", typeGroup);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  124 |     QRadioButton* undirectedBtn = new QRadioButton("Undirected", typeGroup);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  125 |     undirectedBtn->setChecked(true);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  126 |     typeLayout->addWidget(directedBtn);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  127 |     typeLayout->addWidget(undirectedBtn);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  128 |     mainLayout->addWidget(typeGroup);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:131:5: note: Similar code here
+  131 |     QVBoxLayout*  weightLayout  = new QVBoxLayout(weightGroup);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  132 |     QRadioButton* weightedBtn   = new QRadioButton("Weighted", weightGroup);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  133 |     QRadioButton* unweightedBtn = new QRadioButton("Unweighted", weightGroup);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  134 |     unweightedBtn->setChecked(true);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  135 |     weightLayout->addWidget(weightedBtn);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  136 |     weightLayout->addWidget(unweightedBtn);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  137 |     mainLayout->addWidget(weightGroup);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:175:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  175 |     auto* editor = new GraphEditor(controller);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  176 |     controller->buildScene();
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+  177 |     editor->graphController()->scene()->applyTheme(m_themeManager->currentTheme());
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  178 |     connectGraphModifiedSignal(editor);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  179 | 
+  180 |     TabInfo info;
+      |     ~~~~~~~~~~~~~
+  181 |     info.m_editor          = editor;
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:391:5: note: Similar code here
+  391 |     auto* editor = new GraphEditor(controller);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  392 |     controller->buildScene();
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+  393 |     editor->graphController()->scene()->applyTheme(m_themeManager->currentTheme());
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  394 |     connectGraphModifiedSignal(editor);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  395 | 
+  396 |     TabInfo info;
+      |     ~~~~~~~~~~~~~
+  397 |     info.m_editor          = editor;
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:208:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  208 |     auto* currentEditor = qobject_cast<GraphEditor*>(m_tabWidget->currentWidget());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  209 |     if(currentEditor == nullptr) {
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  210 |         QMessageBox::warning(this, "error", "no active graph editor!");
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  211 |         return;
+      |         ~~~~~~~
+  212 |     }
+      |     ~
+  213 | 
+  214 |     int      index   = m_tabWidget->currentIndex();
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  215 |     TabInfo& tabInfo = m_tabs[currentEditor];
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  216 | 
+  217 |     QString filePath = tabInfo.m_filePath;
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:256:5: note: Similar code here
+  256 |     auto* currentEditor = qobject_cast<GraphEditor*>(m_tabWidget->currentWidget());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  257 |     if(currentEditor == nullptr) {
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  258 |         QMessageBox::warning(this, "error", "no active graph editor!");
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  259 |         return;
+      |         ~~~~~~~
+  260 |     }
+      |     ~
+  261 | 
+  262 |     int      index   = m_tabWidget->currentIndex();
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  263 |     TabInfo& tabInfo = m_tabs[currentEditor];
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  264 | 
+  265 |     QString filePath = tabInfo.m_imagePath;
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[12/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Graph/WeightedDirectedGraph.cpp.o
+[13/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/AlgorithmStepApplier.cpp.o
+[14/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Algorithm.cpp.o
+[15/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/BFS.cpp.o
+[16/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Kahn.cpp.o
+[17/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/AStar.cpp.o
+[18/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/DFS.cpp.o
+[19/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Tarjan.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:78:17: warning: Duplicate code detected [alpha.clone.CloneChecker]
+   78 |                 int oldLow        = m_lowLink[nodeId];
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   79 |                 m_lowLink[nodeId] = std::min(m_lowLink[nodeId], m_lowLink[neighbourId]);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   80 |                 if(m_lowLink[nodeId] != oldLow) {
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   81 |                     AlgorithmStep s;
+      |                     ~~~~~~~~~~~~~~~~
+   82 |                     s.m_type = StepType::UpdateDistance; // lowlink update
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   83 |                     s.m_node = nodeId;
+      |                     ~~~~~~~~~~~~~~~~~~
+   84 |                     addStep(s);
+      |                     ~~~~~~~~~~~
+   85 |                 }
+      |                 ~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:87:17: note: Similar code here
+   87 |                 int oldLow        = m_lowLink[nodeId];
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   88 |                 m_lowLink[nodeId] = std::min(m_lowLink[nodeId], m_incomingNumbering[neighbourId]);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   89 |                 if(m_lowLink[nodeId] != oldLow) {
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   90 |                     AlgorithmStep s;
+      |                     ~~~~~~~~~~~~~~~~
+   91 |                     s.m_type = StepType::UpdateDistance; // lowlink update
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   92 |                     s.m_node = nodeId;
+      |                     ~~~~~~~~~~~~~~~~~~
+   93 |                     addStep(s);
+      |                     ~~~~~~~~~~~
+   94 |                 }
+      |                 ~
+1 warning generated.
+[20/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Dijkstra.cpp.o
+[21/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Serialization/Serializer.cpp.o
+[22/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/Prim.cpp.o
+[23/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/BellmanFord.cpp.o
+[24/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/MenuToolBar.cpp.o
+[25/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Algorithm/FloydWarshall.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:95:29: warning: Duplicate code detected [alpha.clone.CloneChecker]
+   95 |                             auto* edge = m_graph->getEdge(i, k);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   96 |                             if(edge != nullptr) {
+      |                             ~~~~~~~~~~~~~~~~~~~~~
+   97 |                                 AlgorithmStep s;
+      |                                 ~~~~~~~~~~~~~~~~
+   98 |                                 s.m_type = StepType::SelectEdge;
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   99 |                                 s.m_from = i;
+      |                                 ~~~~~~~~~~~~~
+  100 |                                 s.m_to   = k;
+      |                                 ~~~~~~~~~~~~~
+  101 |                                 addStep(s);
+      |                                 ~~~~~~~~~~~
+  102 |                             }
+      |                             ~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:78:25: note: Similar code here
+   78 |                         auto* edge = m_graph->getEdge(k, j);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   79 |                         if(edge != nullptr) {
+      |                         ~~~~~~~~~~~~~~~~~~~~~
+   80 |                             AlgorithmStep s;
+      |                             ~~~~~~~~~~~~~~~~
+   81 |                             s.m_type = StepType::ExamineEdge;
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   82 |                             s.m_from = k;
+      |                             ~~~~~~~~~~~~~
+   83 |                             s.m_to   = j;
+      |                             ~~~~~~~~~~~~~
+   84 |                             addStep(s);
+      |                             ~~~~~~~~~~~
+   85 |                         }
+      |                         ~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:68:17: note: Similar code here
+   68 |                 auto* edge = m_graph->getEdge(i, k);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                 if(edge != nullptr) {
+      |                 ~~~~~~~~~~~~~~~~~~~~~
+   70 |                     AlgorithmStep s;
+      |                     ~~~~~~~~~~~~~~~~
+   71 |                     s.m_type = StepType::ExamineEdge;
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                     s.m_from = i;
+      |                     ~~~~~~~~~~~~~
+   73 |                     s.m_to   = k;
+      |                     ~~~~~~~~~~~~~
+   74 |                     addStep(s);
+      |                     ~~~~~~~~~~~
+   75 |                 }
+      |                 ~
+1 warning generated.
+[26/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/ThemeManager.cpp.o
+[27/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/GraphEditTab.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditTab.cpp:12:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+   12 |     connect(m_undoBtn, &QPushButton::clicked, this, &GraphEditTab::undoRequested);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   13 |     connect(m_redoBtn, &QPushButton::clicked, this, &GraphEditTab::redoRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   14 |     connect(m_addBtn, &QPushButton::clicked, this, &GraphEditTab::addRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   15 |     connect(m_removeBtn, &QPushButton::clicked, this, &GraphEditTab::removeRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   16 |     connect(m_clearBtn, &QPushButton::clicked, this, &GraphEditTab::clearRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   17 |     connect(m_panBtn, &QPushButton::clicked, this, &GraphEditTab::panRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   18 |     connect(m_zoomInBtn, &QPushButton::clicked, this, &GraphEditTab::zoomInRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditTab.cpp:13:5: note: Similar code here
+   13 |     connect(m_redoBtn, &QPushButton::clicked, this, &GraphEditTab::redoRequested);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   14 |     connect(m_addBtn, &QPushButton::clicked, this, &GraphEditTab::addRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   15 |     connect(m_removeBtn, &QPushButton::clicked, this, &GraphEditTab::removeRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   16 |     connect(m_clearBtn, &QPushButton::clicked, this, &GraphEditTab::clearRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   17 |     connect(m_panBtn, &QPushButton::clicked, this, &GraphEditTab::panRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   18 |     connect(m_zoomInBtn, &QPushButton::clicked, this, &GraphEditTab::zoomInRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   19 |     connect(m_zoomOutBtn, &QPushButton::clicked, this, &GraphEditTab::zoomOutRequested);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[28/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/GraphEditor.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:72:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+   72 |     QShortcut* panShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_P), this);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |     connect(panShortcut, &QShortcut::activated, this, &GraphEditor::onPanRequestTrigger);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 | 
+   75 |     // zoom in: Ctrl + '+'
+      |     ~~~~~~~~~~~~~~~~~~~~~~
+   76 |     QShortcut* zoomInShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Plus), this);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   77 |     connect(zoomInShortcut, &QShortcut::activated, this, &GraphEditor::onZoomInRequestTrigger);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:76:5: note: Similar code here
+   76 |     QShortcut* zoomInShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Plus), this);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   77 |     connect(zoomInShortcut, &QShortcut::activated, this, &GraphEditor::onZoomInRequestTrigger);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   78 | 
+   79 |     // zoom out: Ctrl + '-'
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+   80 |     QShortcut* zoomOutShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Minus), this);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   81 |     connect(zoomOutShortcut, &QShortcut::activated, this, &GraphEditor::onZoomOutRequestTrigger);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:100:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  100 |     connect(m_editTab, &GraphEditTab::addRequested, this, &GraphEditor::onAddRequestTrigger);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  101 | 
+  102 |     connect(m_editTab, &GraphEditTab::removeRequested, this, &GraphEditor::onRemoveRequestTrigger);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  103 | 
+  104 |     connect(m_editTab, &GraphEditTab::clearRequested, this, &GraphEditor::onClearRequestTrigger);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:114:5: note: Similar code here
+  114 |     connect(m_editTab, &GraphEditTab::panRequested, this, &GraphEditor::onPanRequestTrigger);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  115 | 
+  116 |     connect(m_editTab, &GraphEditTab::zoomInRequested, this, &GraphEditor::onZoomInRequestTrigger);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  117 | 
+  118 |     connect(m_editTab, &GraphEditTab::zoomOutRequested, this,
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  119 |             &GraphEditor::onZoomOutRequestTrigger);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[29/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/UndirectedEdgeItem.cpp.o
+[30/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/NodeItem.cpp.o
+[31/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/EdgeItem.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:44:9: warning: Duplicate code detected [alpha.clone.CloneChecker]
+   44 |         QPointF offset((line.dx() * r) / length, (line.dy() * r) / length);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   45 |         m_sourcePoint = line.p1() + offset;
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   46 |         m_destPoint   = line.p2() - offset;
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:79:9: note: Similar code here
+   79 |         QPointF edgeOffset((line.dx() * nodeRadius) / length, (line.dy() * nodeRadius) / length);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   80 |         m_sourcePoint = line.p1() + edgeOffset;
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   81 |         m_destPoint   = line.p2() - edgeOffset;
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[32/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/DirectedEdgeItem.cpp.o
+[33/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/EditableTextItem.cpp.o
+[34/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/GraphScene.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphScene.cpp:189:26: warning: Unsafe cast from base type 'QGraphicsItem' to derived type 'EdgeItem' [alpha.webkit.MemoryUnsafeCastChecker]
+  189 |         auto* edgeItem = dynamic_cast<EdgeItem*>(it);
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphScene.cpp:209:26: warning: Unsafe cast from base type 'QGraphicsItem' to derived type 'EdgeItem' [alpha.webkit.MemoryUnsafeCastChecker]
+  209 |         auto* edgeItem = dynamic_cast<EdgeItem*>(it);
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphScene.cpp:243:22: warning: Unsafe cast from base type 'QGraphicsItem' to derived type 'NodeItem' [alpha.webkit.MemoryUnsafeCastChecker]
+  243 |         if(auto* n = dynamic_cast<NodeItem*>(item)) {
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphScene.cpp:247:22: warning: Unsafe cast from base type 'QGraphicsItem' to derived type 'EdgeItem' [alpha.webkit.MemoryUnsafeCastChecker]
+  247 |         if(auto* e = dynamic_cast<EdgeItem*>(item)) {
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+4 warnings generated.
+[35/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/View/GraphView.cpp.o
+[36/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Controllers/AlgorithmController.cpp.o
+[37/43] Building CXX object CMakeFiles/AlgoVision.dir/qrc_resources.cpp.o
+[38/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/UI/AlgorithmTab.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:269:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  269 |     auto* startRowLayout = new QHBoxLayout(m_startRow);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  270 |     startRowLayout->addWidget(m_startLabel);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  271 |     startRowLayout->addWidget(m_startNodeEdit);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  272 |     m_startNodeEdit->setPlaceholderText("e.g. 0");
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  273 |     attributesLayout->addWidget(m_startRow);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:276:5: note: Similar code here
+  276 |     auto* endRowLayout = new QHBoxLayout(m_endRow);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  277 |     endRowLayout->addWidget(m_endLabel);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  278 |     endRowLayout->addWidget(m_endNodeEdit);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  279 |     m_endNodeEdit->setPlaceholderText("e.g. 5");
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  280 |     attributesLayout->addWidget(m_endRow);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:406:5: warning: Duplicate code detected [alpha.clone.CloneChecker]
+  406 |     m_prevBtn->setIcon(style()->standardIcon(QStyle::SP_MediaSkipBackward));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  407 |     m_playBtn->setIcon(style()->standardIcon(QStyle::SP_MediaPlay));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  408 |     m_pauseBtn->setIcon(style()->standardIcon(QStyle::SP_MediaPause));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  409 |     m_nextBtn->setIcon(style()->standardIcon(QStyle::SP_MediaSkipForward));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:407:5: note: Similar code here
+  407 |     m_playBtn->setIcon(style()->standardIcon(QStyle::SP_MediaPlay));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  408 |     m_pauseBtn->setIcon(style()->standardIcon(QStyle::SP_MediaPause));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  409 |     m_nextBtn->setIcon(style()->standardIcon(QStyle::SP_MediaSkipForward));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  410 |     m_restartBtn->setIcon(style()->standardIcon(QStyle::SP_MediaStop));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[39/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Controllers/GraphController.cpp.o
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:631:9: warning: This statement is never executed [alpha.deadcode.UnreachableCode]
+  631 |         return;
+      |         ^~~~~~
+1 warning generated.
+[40/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Threads/SaveFileWorker.cpp.o
+[41/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Threads/LoadFileWorker.cpp.o
+[42/43] Building CXX object CMakeFiles/AlgoVision.dir/Source/Threads/AlgorithmWorker.cpp.o
+[43/43] Linking CXX executable AlgoVision
+scan-build: Analysis run complete.
+scan-build: 15 bugs found.
+scan-build: Run 'scan-view /home/david/vs-algovision/static_analysis/reports/extra/2026-12-11-185549-10397-1' to examine bug reports.
