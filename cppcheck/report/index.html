@@ -1,0 +1,285 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cppcheck - HTML report - AlgoVision</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+    </style>
+    <script>
+      function getStyle(el, styleProp) {
+        var y;
+
+        if (el.currentStyle) {
+          y = el.currentStyle[styleProp];
+        } else if (window.getComputedStyle) {
+          y = document.defaultView.getComputedStyle(el, null).getPropertyValue(styleProp);
+        }
+
+        return y;
+      }
+
+      function toggle() {
+        var el = this.expandable_content;
+        var mark = this.expandable_marker;
+
+        if (el.style.display === "block") {
+          el.style.display = "none";
+          mark.textContent = "[+]";
+        } else {
+          el.style.display = "block";
+          mark.textContent = "[-]";
+        }
+      }
+
+      function initExpandables() {
+        var elements = document.querySelectorAll(".expandable");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var el = elements[i];
+          var clickable = el.querySelector("span");
+          var marker = clickable.querySelector(".marker");
+          var content = el.querySelector(".content");
+          var width = clickable.clientWidth - parseInt(getStyle(content, "padding-left")) - parseInt(getStyle(content, "padding-right"));
+          content.style.width = width + "px";
+          clickable.expandable_content = content;
+          clickable.expandable_marker = marker;
+          clickable.addEventListener("click", toggle);
+        }
+      }
+
+      function toggleDisplay(cb) {
+        var elements = document.querySelectorAll("." + cb.id);
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("id-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleSeverity(cb) {
+        cb.parentElement.classList.toggle("unchecked", !cb.checked);
+        var elements = document.querySelectorAll(".sev_" + cb.id);
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("severity-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleTool(cb) {
+        cb.parentElement.classList.toggle("unchecked", !cb.checked);
+
+        var elements;
+        if (cb.id == "clang-tidy")
+            elements = document.querySelectorAll("[class^=clang-tidy-]");
+        else
+            elements = document.querySelectorAll(".issue:not([class^=clang-tidy-])");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("tool-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleAll() {
+        var elements = document.querySelectorAll(".idToggle");
+
+        // starting from 1 since 0 is the "toggle all" input
+        for (var i = 1, len = elements.length; i < len; i++) {
+          var changed = elements[i].checked != elements[0].checked;
+          if (changed) {
+            elements[i].checked = elements[0].checked;
+            toggleDisplay(elements[i]);
+          }
+        }
+      }
+
+      function filterFile(filter) {
+        var elements = document.querySelectorAll(".fileEntry");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = elements[i].querySelector("tr").querySelector("td").textContent.toLowerCase().includes(filter.toLowerCase());
+          elements[i].classList.toggle("text-filtered", !visible);
+        }
+      }
+
+      function filterText(text) {
+        filter = text.toLowerCase();
+        var elements = document.querySelectorAll(".issue");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = false;
+          var fields = elements[i].querySelectorAll("td");
+          for (var n = 0, num = fields.length; n < num; n++) {
+            if (fields[n].textContent.toLowerCase().includes(filter)) {
+              visible = true;
+              break;
+            }
+          }
+          elements[i].classList.toggle("text-filtered", !visible);
+        }
+
+        updateFileRows();
+      }
+
+      function updateFileRows(element) {
+        var elements = document.querySelectorAll(".fileEntry");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = elements[i].querySelector(".issue:not(.id-filtered):not(.severity-filtered):not(.tool-filtered):not(.text-filtered)");
+          elements[i].classList.toggle("file-filtered", !visible);
+        }
+      }
+
+      window.addEventListener("load", initExpandables);
+    </script>
+  </head>
+  <body>
+    <div id="wrapper">
+    <div id="header" class="header">
+      <h1>Cppcheck report - AlgoVision</h1>
+      <div id="filters">
+
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="error"disabled/>error</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="warning"checked/>warning</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="portability"disabled/>portability</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="performance"checked/>performance</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="style"checked/>style</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="information"checked/>information</label>
+        | 
+        <label class="checkBtn"><input type="checkbox" onclick="toggleTool(this)" id="cppcheck"checked/>cppcheck</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleTool(this)" id="clang-tidy"disabled/>clang-tidy</label>
+        | 
+        <label class="severityHeader">File: <input type="search" oninput="filterFile(this.value)"/></label>
+        <label class="severityHeader">Filter: <input type="search" oninput="filterText(this.value)"/></label>
+      </div>
+
+    </div>
+
+    <div id="menu_index">
+     <p><a href="index.html">Defect summary</a> </p>
+
+       <label><input type="checkbox" class="idToggle" onclick="toggleAll()" checked> Toggle all</label>
+       <table>
+           <tr><th>Show</th><th>#</th><th>Defect ID</th></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="unusedFunction" name="unusedFunction" checked></td><td>14</td><td>unusedFunction</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="constVariablePointer" name="constVariablePointer" checked></td><td>10</td><td>constVariablePointer</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="shadowVariable" name="shadowVariable" checked></td><td>7</td><td>shadowVariable</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="returnByReference" name="returnByReference" checked></td><td>6</td><td>returnByReference</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="constVariableReference" name="constVariableReference" checked></td><td>3</td><td>constVariableReference</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="duplInheritedMember" name="duplInheritedMember" checked></td><td>2</td><td>duplInheritedMember</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="checkersReport" name="checkersReport" checked></td><td>1</td><td>checkersReport</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="duplicateConditionalAssign" name="duplicateConditionalAssign" checked></td><td>1</td><td>duplicateConditionalAssign</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="identicalConditionAfterEarlyExit" name="identicalConditionAfterEarlyExit" checked></td><td>1</td><td>identicalConditionAfterEarlyExit</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="missingInclude" name="missingInclude" checked></td><td>1</td><td>missingInclude</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="uninitMemberVar" name="uninitMemberVar" checked></td><td>1</td><td>uninitMemberVar</td></tr>
+           <tr><td></td><td>47</td><td>total</td></tr>
+       </table>
+       <p><a href="stats.html">Statistics</a></p>
+    </div>
+    <div id="content_index">
+
+       <table class="summaryTable">
+       <tr><th>Line</th><th>Id</th><th>CWE</th><th>Severity</th><th>Message</th></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="18.html"></a></td></tr>
+         <tr class="checkersReport sev_information issue"><td></td><td>checkersReport</td><td></td><td>information</td><td>Active checkers: 167/856 (use --checkers-report=&lt;filename&gt; to see details)</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="0.html">AlgoVision/AlgoVision/Headers/Algorithm/BellmanFord.h</a></td></tr>
+         <tr class="duplInheritedMember sev_warning issue"><td><a href="0.html#line-26">26</a></td><td>duplInheritedMember</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>warning</td><td class="warning">The class &apos;BellmanFord&apos; defines member variable with name &apos;m_resultString&apos; also defined in its parent class &apos;Algorithm&apos;.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="2.html">AlgoVision/AlgoVision/Headers/Algorithm/Dijkstra.h</a></td></tr>
+         <tr class="duplInheritedMember sev_warning issue"><td><a href="2.html#line-22">22</a></td><td>duplInheritedMember</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>warning</td><td class="warning">The class &apos;Dijkstra&apos; defines member variable with name &apos;m_resultString&apos; also defined in its parent class &apos;Algorithm&apos;.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="4.html">AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h</a></td></tr>
+         <tr class="returnByReference sev_performance issue"><td><a href="4.html#line-28">28</a></td><td>returnByReference</td><td></td><td>performance</td><td>Function &apos;resultString()&apos; should return member &apos;m_resultString&apos; by const reference.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="7.html">AlgoVision/AlgoVision/Headers/Graph/Graph.h</a></td></tr>
+         <tr class="returnByReference sev_performance issue"><td><a href="7.html#line-32">32</a></td><td>returnByReference</td><td></td><td>performance</td><td>Function &apos;getAdjacencyList()&apos; should return member &apos;m_adjacencyList&apos; by const reference.</td></tr>
+         <tr class="returnByReference sev_performance issue"><td><a href="7.html#line-33">33</a></td><td>returnByReference</td><td></td><td>performance</td><td>Function &apos;getNodes()&apos; should return member &apos;m_nodes&apos; by const reference.</td></tr>
+         <tr class="returnByReference sev_performance issue"><td><a href="7.html#line-34">34</a></td><td>returnByReference</td><td></td><td>performance</td><td>Function &apos;getEdges()&apos; should return member &apos;m_edges&apos; by const reference.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="8.html">AlgoVision/AlgoVision/Headers/Graph/Node.h</a></td></tr>
+         <tr class="returnByReference sev_performance issue"><td><a href="8.html#line-27">27</a></td><td>returnByReference</td><td></td><td>performance</td><td>Function &apos;getName()&apos; should return member &apos;m_name&apos; by const reference.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="10.html">AlgoVision/AlgoVision/Headers/View/EditableTextItem.h</a></td></tr>
+         <tr class="returnByReference sev_performance issue"><td><a href="10.html#line-14">14</a></td><td>returnByReference</td><td></td><td>performance</td><td>Function &apos;oldText()&apos; should return member &apos;m_oldText&apos; by const reference.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="13.html">AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp</a></td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="13.html#line-197">197</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;getPath&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="13.html#line-201">201</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;getTotalCost&apos; is never used.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="1.html">AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp</a></td></tr>
+         <tr class="shadowVariable sev_style issue"><td><a href="1.html#line-64">64</a></td><td>shadowVariable</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;v&apos; shadows outer variable</td></tr>
+         <tr class="shadowVariable sev_style issue"><td><a href="1.html#line-112">112</a></td><td>shadowVariable</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;v&apos; shadows outer variable</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-137">137</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;hasNegativeCycle&apos; is never used.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="3.html">AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp</a></td></tr>
+         <tr class="shadowVariable sev_style issue"><td><a href="3.html#line-40">40</a></td><td>shadowVariable</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;_&apos; shadows outer variable</td></tr>
+         <tr class="shadowVariable sev_style issue"><td><a href="3.html#line-66">66</a></td><td>shadowVariable</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;_&apos; shadows outer variable</td></tr>
+         <tr class="shadowVariable sev_style issue"><td><a href="3.html#line-76">76</a></td><td>shadowVariable</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;_&apos; shadows outer variable</td></tr>
+         <tr class="shadowVariable sev_style issue"><td><a href="3.html#line-78">78</a></td><td>shadowVariable</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;edge&apos; shadows outer variable</td></tr>
+         <tr class="shadowVariable sev_style issue"><td><a href="3.html#line-95">95</a></td><td>shadowVariable</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;edge&apos; shadows outer variable</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="14.html">AlgoVision/AlgoVision/Source/Algorithm/Kahn.cpp</a></td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="14.html#line-92">92</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;getSorted&apos; is never used.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="5.html">AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp</a></td></tr>
+         <tr class="constVariableReference sev_style issue"><td><a href="5.html#line-38">38</a></td><td>constVariableReference</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;step&apos; can be declared as reference to const</td></tr>
+         <tr class="constVariableReference sev_style issue"><td><a href="5.html#line-47">47</a></td><td>constVariableReference</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;step&apos; can be declared as reference to const</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="6.html">AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp</a></td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-129">129</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;e&apos; can be declared as pointer to const</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-158">158</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;e&apos; can be declared as pointer to const</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-342">342</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;e&apos; can be declared as pointer to const</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="6.html#line-440">440</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;clearScene&apos; is never used.</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-567">567</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;n&apos; can be declared as pointer to const</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-603">603</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;e&apos; can be declared as pointer to const</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-726">726</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;e&apos; can be declared as pointer to const</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="6.html#line-733">733</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;setEdgeWeightNoHistory&apos; is never used.</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-743">743</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;ei&apos; can be declared as pointer to const</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-764">764</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;ni&apos; can be declared as pointer to const</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="6.html#line-792">792</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;addEdgeNoHistoryById&apos; is never used.</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="6.html#line-828">828</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;ei&apos; can be declared as pointer to const</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="9.html">AlgoVision/AlgoVision/Source/MainWindow.cpp</a></td></tr>
+         <tr class="missingInclude sev_information issue"><td><a href="9.html#line-2">2</a></td><td>missingInclude</td><td></td><td>information</td><td>Include file: &quot;ui_MainWindow.h&quot; not found.</td></tr>
+         <tr class="constVariableReference sev_style issue"><td><a href="9.html#line-17">17</a></td><td>constVariableReference</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;tabInfo&apos; can be declared as reference to const</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="15.html">AlgoVision/AlgoVision/Source/View/EdgeItem.cpp</a></td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="15.html#line-148">148</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;setModelEdge&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="15.html#line-152">152</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;hasWeight&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="15.html#line-156">156</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;setHasWeight&apos; is never used.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="16.html">AlgoVision/AlgoVision/Source/View/EditableTextItem.cpp</a></td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="16.html#line-44">44</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;center&apos; is never used.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="11.html">AlgoVision/AlgoVision/Source/View/GraphScene.cpp</a></td></tr>
+         <tr class="uninitMemberVar sev_warning issue"><td><a href="11.html#line-3">3</a></td><td>uninitMemberVar</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>warning</td><td class="warning">Member variable &apos;GraphScene::m_previousState&apos; is not initialized in the constructor.</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="11.html#line-51">51</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;item&apos; can be declared as pointer to const</td></tr>
+         <tr class="identicalConditionAfterEarlyExit sev_warning issue"><td><a href="11.html#line-126">126</a></td><td>identicalConditionAfterEarlyExit</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>warning</td><td class="warning">Identical condition &apos;edgeModel==nullptr&apos;, second condition is always false</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="17.html">AlgoVision/AlgoVision/Source/View/GraphView.cpp</a></td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="17.html#line-11">11</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;state&apos; is never used.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="12.html">AlgoVision/AlgoVision/Source/View/NodeItem.cpp</a></td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="12.html#line-37">37</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;setModelNode&apos; is never used.</td></tr>
+         <tr class="duplicateConditionalAssign sev_style issue"><td><a href="12.html#line-101">101</a></td><td>duplicateConditionalAssign</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The statement &apos;if (m_ignoreNextMouseRealese) m_ignoreNextMouseRealese=false&apos; is logically equivalent to &apos;m_ignoreNextMouseRealese=false&apos;.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="12.html#line-143">143</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;setLabel&apos; is never used.</td></tr>
+      </tbody>
+       </table>
+    </div>
+    <div id="footer" class="footer">
+      <p>
+        Created by Cppcheck 2.17.1 (<a href="https://cppcheck.sourceforge.io">Sourceforge</a>, <a href="irc://irc.freenode.net/cppcheck">IRC</a>)
+      </p>
+    </div>
+    </div>
+  </body>
+</html>

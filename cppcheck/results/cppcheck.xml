@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.17.1"/>
+    <errors>
+        <error id="duplInheritedMember" severity="warning" msg="The class &apos;BellmanFord&apos; defines member variable with name &apos;m_resultString&apos; also defined in its parent class &apos;Algorithm&apos;." verbose="The class &apos;BellmanFord&apos; defines member variable with name &apos;m_resultString&apos; also defined in its parent class &apos;Algorithm&apos;." cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/Algorithm/BellmanFord.h" line="26" column="29" info="Derived variable &apos;BellmanFord::m_resultString&apos;"/>
+            <location file="AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h" line="26" column="32" info="Parent variable &apos;Algorithm::m_resultString&apos;"/>
+            <symbol>BellmanFord</symbol>
+            <symbol>m_resultString</symbol>
+            <symbol>Algorithm</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;v&apos; shadows outer variable" verbose="Local variable &apos;v&apos; shadows outer variable" cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp" line="64" column="22" info="Shadow variable"/>
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp" line="57" column="14" info="Shadowed declaration"/>
+            <symbol>v</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;v&apos; shadows outer variable" verbose="Local variable &apos;v&apos; shadows outer variable" cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp" line="112" column="18" info="Shadow variable"/>
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp" line="57" column="14" info="Shadowed declaration"/>
+            <symbol>v</symbol>
+        </error>
+        <error id="duplInheritedMember" severity="warning" msg="The class &apos;Dijkstra&apos; defines member variable with name &apos;m_resultString&apos; also defined in its parent class &apos;Algorithm&apos;." verbose="The class &apos;Dijkstra&apos; defines member variable with name &apos;m_resultString&apos; also defined in its parent class &apos;Algorithm&apos;." cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/Dijkstra.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/Algorithm/Dijkstra.h" line="22" column="13" info="Derived variable &apos;Dijkstra::m_resultString&apos;"/>
+            <location file="AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h" line="26" column="32" info="Parent variable &apos;Algorithm::m_resultString&apos;"/>
+            <symbol>Dijkstra</symbol>
+            <symbol>m_resultString</symbol>
+            <symbol>Algorithm</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;_&apos; shadows outer variable" verbose="Local variable &apos;_&apos; shadows outer variable" cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="40" column="29" info="Shadow variable"/>
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="39" column="25" info="Shadowed declaration"/>
+            <symbol>_</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;_&apos; shadows outer variable" verbose="Local variable &apos;_&apos; shadows outer variable" cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="66" column="29" info="Shadow variable"/>
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="53" column="25" info="Shadowed declaration"/>
+            <symbol>_</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;_&apos; shadows outer variable" verbose="Local variable &apos;_&apos; shadows outer variable" cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="76" column="37" info="Shadow variable"/>
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="66" column="29" info="Shadowed declaration"/>
+            <symbol>_</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;edge&apos; shadows outer variable" verbose="Local variable &apos;edge&apos; shadows outer variable" cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="78" column="31" info="Shadow variable"/>
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="68" column="23" info="Shadowed declaration"/>
+            <symbol>edge</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;edge&apos; shadows outer variable" verbose="Local variable &apos;edge&apos; shadows outer variable" cwe="398" file0="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="95" column="35" info="Shadow variable"/>
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp" line="78" column="31" info="Shadowed declaration"/>
+            <symbol>edge</symbol>
+        </error>
+        <error id="returnByReference" severity="performance" msg="Function &apos;resultString()&apos; should return member &apos;m_resultString&apos; by const reference." verbose="Function &apos;resultString()&apos; should return member &apos;m_resultString&apos; by const reference." file0="AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h" line="28" column="13"/>
+        </error>
+        <error id="constVariableReference" severity="style" msg="Variable &apos;step&apos; can be declared as reference to const" verbose="Variable &apos;step&apos; can be declared as reference to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp" line="38" column="20" info="Variable &apos;step&apos; can be declared as reference to const"/>
+            <symbol>step</symbol>
+        </error>
+        <error id="constVariableReference" severity="style" msg="Variable &apos;step&apos; can be declared as reference to const" verbose="Variable &apos;step&apos; can be declared as reference to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp" line="47" column="24" info="Variable &apos;step&apos; can be declared as reference to const"/>
+            <symbol>step</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;e&apos; can be declared as pointer to const" verbose="Variable &apos;e&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="129" column="22" info="Variable &apos;e&apos; can be declared as pointer to const"/>
+            <symbol>e</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;e&apos; can be declared as pointer to const" verbose="Variable &apos;e&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="158" column="15" info="Variable &apos;e&apos; can be declared as pointer to const"/>
+            <symbol>e</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;e&apos; can be declared as pointer to const" verbose="Variable &apos;e&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="342" column="22" info="Variable &apos;e&apos; can be declared as pointer to const"/>
+            <symbol>e</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;n&apos; can be declared as pointer to const" verbose="Variable &apos;n&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="567" column="11" info="Variable &apos;n&apos; can be declared as pointer to const"/>
+            <symbol>n</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;e&apos; can be declared as pointer to const" verbose="Variable &apos;e&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="603" column="11" info="Variable &apos;e&apos; can be declared as pointer to const"/>
+            <symbol>e</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;e&apos; can be declared as pointer to const" verbose="Variable &apos;e&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="726" column="14" info="Variable &apos;e&apos; can be declared as pointer to const"/>
+            <symbol>e</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;ei&apos; can be declared as pointer to const" verbose="Variable &apos;ei&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="743" column="18" info="Variable &apos;ei&apos; can be declared as pointer to const"/>
+            <symbol>ei</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;ni&apos; can be declared as pointer to const" verbose="Variable &apos;ni&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="764" column="18" info="Variable &apos;ni&apos; can be declared as pointer to const"/>
+            <symbol>ni</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;ei&apos; can be declared as pointer to const" verbose="Variable &apos;ei&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="828" column="18" info="Variable &apos;ei&apos; can be declared as pointer to const"/>
+            <symbol>ei</symbol>
+        </error>
+        <error id="returnByReference" severity="performance" msg="Function &apos;getAdjacencyList()&apos; should return member &apos;m_adjacencyList&apos; by const reference." verbose="Function &apos;getAdjacencyList()&apos; should return member &apos;m_adjacencyList&apos; by const reference." file0="AlgoVision/AlgoVision/Source/Graph/Graph.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/Graph/Graph.h" line="32" column="54"/>
+        </error>
+        <error id="returnByReference" severity="performance" msg="Function &apos;getNodes()&apos; should return member &apos;m_nodes&apos; by const reference." verbose="Function &apos;getNodes()&apos; should return member &apos;m_nodes&apos; by const reference." file0="AlgoVision/AlgoVision/Source/Graph/Graph.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/Graph/Graph.h" line="33" column="54"/>
+        </error>
+        <error id="returnByReference" severity="performance" msg="Function &apos;getEdges()&apos; should return member &apos;m_edges&apos; by const reference." verbose="Function &apos;getEdges()&apos; should return member &apos;m_edges&apos; by const reference." file0="AlgoVision/AlgoVision/Source/Graph/Graph.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/Graph/Graph.h" line="34" column="54"/>
+        </error>
+        <error id="returnByReference" severity="performance" msg="Function &apos;getName()&apos; should return member &apos;m_name&apos; by const reference." verbose="Function &apos;getName()&apos; should return member &apos;m_name&apos; by const reference." file0="AlgoVision/AlgoVision/Source/Graph/Node.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/Graph/Node.h" line="27" column="38"/>
+        </error>
+        <error id="missingInclude" severity="information" msg="Include file: &quot;ui_MainWindow.h&quot; not found." verbose="Include file: &quot;ui_MainWindow.h&quot; not found.">
+            <location file="AlgoVision/AlgoVision/Source/MainWindow.cpp" line="2" column="0"/>
+        </error>
+        <error id="constVariableReference" severity="style" msg="Variable &apos;tabInfo&apos; can be declared as reference to const" verbose="Variable &apos;tabInfo&apos; can be declared as reference to const" cwe="398" file0="AlgoVision/AlgoVision/Source/MainWindow.cpp">
+            <location file="AlgoVision/AlgoVision/Source/MainWindow.cpp" line="17" column="22" info="Variable &apos;tabInfo&apos; can be declared as reference to const"/>
+            <symbol>tabInfo</symbol>
+        </error>
+        <error id="returnByReference" severity="performance" msg="Function &apos;oldText()&apos; should return member &apos;m_oldText&apos; by const reference." verbose="Function &apos;oldText()&apos; should return member &apos;m_oldText&apos; by const reference." file0="AlgoVision/AlgoVision/Source/View/EditableTextItem.cpp">
+            <location file="AlgoVision/AlgoVision/Headers/View/EditableTextItem.h" line="14" column="13"/>
+        </error>
+        <error id="uninitMemberVar" severity="warning" msg="Member variable &apos;GraphScene::m_previousState&apos; is not initialized in the constructor." verbose="Member variable &apos;GraphScene::m_previousState&apos; is not initialized in the constructor. Member variables of native types, pointers, or references are left uninitialized when the class is instantiated. That may cause bugs or undefined behavior." cwe="398" file0="AlgoVision/AlgoVision/Source/View/GraphScene.cpp">
+            <location file="AlgoVision/AlgoVision/Source/View/GraphScene.cpp" line="3" column="13"/>
+            <symbol>GraphScene::m_previousState</symbol>
+        </error>
+        <error id="identicalConditionAfterEarlyExit" severity="warning" msg="Identical condition &apos;edgeModel==nullptr&apos;, second condition is always false" verbose="Identical condition &apos;edgeModel==nullptr&apos;, second condition is always false" cwe="398" file0="AlgoVision/AlgoVision/Source/View/GraphScene.cpp">
+            <location file="AlgoVision/AlgoVision/Source/View/GraphScene.cpp" line="126" column="18" info="Testing identical condition &apos;edgeModel==nullptr&apos;"/>
+            <location file="AlgoVision/AlgoVision/Source/View/GraphScene.cpp" line="119" column="18" info="If condition &apos;edgeModel==nullptr&apos; is true, the function will return/exit"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;item&apos; can be declared as pointer to const" verbose="Variable &apos;item&apos; can be declared as pointer to const" cwe="398" file0="AlgoVision/AlgoVision/Source/View/GraphScene.cpp">
+            <location file="AlgoVision/AlgoVision/Source/View/GraphScene.cpp" line="51" column="20" info="Variable &apos;item&apos; can be declared as pointer to const"/>
+            <symbol>item</symbol>
+        </error>
+        <error id="duplicateConditionalAssign" severity="style" msg="The statement &apos;if (m_ignoreNextMouseRealese) m_ignoreNextMouseRealese=false&apos; is logically equivalent to &apos;m_ignoreNextMouseRealese=false&apos;." verbose="The statement &apos;if (m_ignoreNextMouseRealese) m_ignoreNextMouseRealese=false&apos; is logically equivalent to &apos;m_ignoreNextMouseRealese=false&apos;." cwe="398" file0="AlgoVision/AlgoVision/Source/View/NodeItem.cpp">
+            <location file="AlgoVision/AlgoVision/Source/View/NodeItem.cpp" line="101" column="8" info="Condition &apos;m_ignoreNextMouseRealese&apos; is redundant"/>
+            <location file="AlgoVision/AlgoVision/Source/View/NodeItem.cpp" line="102" column="34" info="Assignment &apos;m_ignoreNextMouseRealese=false&apos;"/>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;getPath&apos; is never used." verbose="The function &apos;getPath&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp" line="197" column="0"/>
+            <symbol>getPath</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;getTotalCost&apos; is never used." verbose="The function &apos;getTotalCost&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp" line="201" column="0"/>
+            <symbol>getTotalCost</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;hasNegativeCycle&apos; is never used." verbose="The function &apos;hasNegativeCycle&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp" line="137" column="0"/>
+            <symbol>hasNegativeCycle</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;getSorted&apos; is never used." verbose="The function &apos;getSorted&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/Algorithm/Kahn.cpp" line="92" column="0"/>
+            <symbol>getSorted</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;clearScene&apos; is never used." verbose="The function &apos;clearScene&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="440" column="0"/>
+            <symbol>clearScene</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;setEdgeWeightNoHistory&apos; is never used." verbose="The function &apos;setEdgeWeightNoHistory&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="733" column="0"/>
+            <symbol>setEdgeWeightNoHistory</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;addEdgeNoHistoryById&apos; is never used." verbose="The function &apos;addEdgeNoHistoryById&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp" line="792" column="0"/>
+            <symbol>addEdgeNoHistoryById</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;setModelEdge&apos; is never used." verbose="The function &apos;setModelEdge&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/View/EdgeItem.cpp" line="148" column="0"/>
+            <symbol>setModelEdge</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;hasWeight&apos; is never used." verbose="The function &apos;hasWeight&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/View/EdgeItem.cpp" line="152" column="0"/>
+            <symbol>hasWeight</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;setHasWeight&apos; is never used." verbose="The function &apos;setHasWeight&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/View/EdgeItem.cpp" line="156" column="0"/>
+            <symbol>setHasWeight</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;center&apos; is never used." verbose="The function &apos;center&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/View/EditableTextItem.cpp" line="44" column="0"/>
+            <symbol>center</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;state&apos; is never used." verbose="The function &apos;state&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/View/GraphView.cpp" line="11" column="0"/>
+            <symbol>state</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;setModelNode&apos; is never used." verbose="The function &apos;setModelNode&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/View/NodeItem.cpp" line="37" column="0"/>
+            <symbol>setModelNode</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;setLabel&apos; is never used." verbose="The function &apos;setLabel&apos; is never used." cwe="561">
+            <location file="AlgoVision/AlgoVision/Source/View/NodeItem.cpp" line="143" column="0"/>
+            <symbol>setLabel</symbol>
+        </error>
+        <error id="checkersReport" severity="information" msg="Active checkers: 167/856 (use --checkers-report=&lt;filename&gt; to see details)" verbose="Active checkers: 167/856 (use --checkers-report=&lt;filename&gt; to see details)"/>
+    </errors>
+</results>

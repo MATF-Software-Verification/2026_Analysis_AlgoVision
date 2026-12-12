@@ -1,0 +1,206 @@
+AlgoVision/AlgoVision/Headers/Algorithm/BellmanFord.h:26:29: warning: The class 'BellmanFord' defines member variable with name 'm_resultString' also defined in its parent class 'Algorithm'. [duplInheritedMember]
+    QString                 m_resultString;
+                            ^
+AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:26:32: note: Parent variable 'Algorithm::m_resultString'
+    QString                    m_resultString;
+                               ^
+AlgoVision/AlgoVision/Headers/Algorithm/BellmanFord.h:26:29: note: Derived variable 'BellmanFord::m_resultString'
+    QString                 m_resultString;
+                            ^
+AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:64:22: style: Local variable 'v' shadows outer variable [shadowVariable]
+            unsigned v = edge.endNode();
+                     ^
+AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:57:14: note: Shadowed declaration
+    unsigned v = nodes.size();
+             ^
+AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:64:22: note: Shadow variable
+            unsigned v = edge.endNode();
+                     ^
+AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:112:18: style: Local variable 'v' shadows outer variable [shadowVariable]
+        unsigned v = edge.endNode();
+                 ^
+AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:57:14: note: Shadowed declaration
+    unsigned v = nodes.size();
+             ^
+AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:112:18: note: Shadow variable
+        unsigned v = edge.endNode();
+                 ^
+AlgoVision/AlgoVision/Headers/Algorithm/Dijkstra.h:22:13: warning: The class 'Dijkstra' defines member variable with name 'm_resultString' also defined in its parent class 'Algorithm'. [duplInheritedMember]
+    QString m_resultString;
+            ^
+AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:26:32: note: Parent variable 'Algorithm::m_resultString'
+    QString                    m_resultString;
+                               ^
+AlgoVision/AlgoVision/Headers/Algorithm/Dijkstra.h:22:13: note: Derived variable 'Dijkstra::m_resultString'
+    QString m_resultString;
+            ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:40:29: style: Local variable '_' shadows outer variable [shadowVariable]
+        for(const auto& [v, _]: nodes) {
+                            ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:39:25: note: Shadowed declaration
+    for(const auto& [u, _]: nodes) {
+                        ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:40:29: note: Shadow variable
+        for(const auto& [v, _]: nodes) {
+                            ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:66:29: style: Local variable '_' shadows outer variable [shadowVariable]
+        for(const auto& [i, _]: nodes) {
+                            ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:53:25: note: Shadowed declaration
+    for(const auto& [k, _]: nodes) {
+                        ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:66:29: note: Shadow variable
+        for(const auto& [i, _]: nodes) {
+                            ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:76:37: style: Local variable '_' shadows outer variable [shadowVariable]
+                for(const auto& [j, _]: nodes) {
+                                    ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:66:29: note: Shadowed declaration
+        for(const auto& [i, _]: nodes) {
+                            ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:76:37: note: Shadow variable
+                for(const auto& [j, _]: nodes) {
+                                    ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:78:31: style: Local variable 'edge' shadows outer variable [shadowVariable]
+                        auto* edge = m_graph->getEdge(k, j);
+                              ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:68:23: note: Shadowed declaration
+                auto* edge = m_graph->getEdge(i, k);
+                      ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:78:31: note: Shadow variable
+                        auto* edge = m_graph->getEdge(k, j);
+                              ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:95:35: style: Local variable 'edge' shadows outer variable [shadowVariable]
+                            auto* edge = m_graph->getEdge(i, k);
+                                  ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:78:31: note: Shadowed declaration
+                        auto* edge = m_graph->getEdge(k, j);
+                              ^
+AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:95:35: note: Shadow variable
+                            auto* edge = m_graph->getEdge(i, k);
+                                  ^
+AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h:28:13: performance: Function 'resultString()' should return member 'm_resultString' by const reference. [returnByReference]
+    QString resultString() const;
+            ^
+AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp:38:20: style: Variable 'step' can be declared as reference to const [constVariableReference]
+    AlgorithmStep& step = m_undoStack.back();
+                   ^
+AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp:47:24: style: Variable 'step' can be declared as reference to const [constVariableReference]
+        AlgorithmStep& step = m_undoStack.back();
+                       ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:129:22: style: Variable 'e' can be declared as pointer to const [constVariablePointer]
+            if(Edge* e = m_c->graph()->getEdge(m_from, m_to)) {
+                     ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:158:15: style: Variable 'e' can be declared as pointer to const [constVariablePointer]
+        Edge* e  = edgeItem->modelEdge();
+              ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:342:22: style: Variable 'e' can be declared as pointer to const [constVariablePointer]
+            if(Edge* e = g->getEdge(id)) {
+                     ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:567:11: style: Variable 'n' can be declared as pointer to const [constVariablePointer]
+    Node* n = m_graph->getNode(nodeId);
+          ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:603:11: style: Variable 'e' can be declared as pointer to const [constVariablePointer]
+    Edge* e = m_graph->getEdge(from, to);
+          ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:726:14: style: Variable 'e' can be declared as pointer to const [constVariablePointer]
+    if(Edge* e = m_graph->getEdge(from, to)) {
+             ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:743:18: style: Variable 'ei' can be declared as pointer to const [constVariablePointer]
+    if(EdgeItem* ei = m_scene->findEdgeItemByNodes(from, to)) {
+                 ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:764:18: style: Variable 'ni' can be declared as pointer to const [constVariablePointer]
+    if(NodeItem* ni = m_scene->findNodeItemById(nodeId)) {
+                 ^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:828:18: style: Variable 'ei' can be declared as pointer to const [constVariablePointer]
+    if(EdgeItem* ei = m_scene->findEdgeItemById(edgeId)) {
+                 ^
+AlgoVision/AlgoVision/Headers/Graph/Graph.h:32:54: performance: Function 'getAdjacencyList()' should return member 'm_adjacencyList' by const reference. [returnByReference]
+    std::map<unsigned, std::map<unsigned, unsigned>> getAdjacencyList() const;
+                                                     ^
+AlgoVision/AlgoVision/Headers/Graph/Graph.h:33:54: performance: Function 'getNodes()' should return member 'm_nodes' by const reference. [returnByReference]
+    std::map<unsigned, Node>                         getNodes() const;
+                                                     ^
+AlgoVision/AlgoVision/Headers/Graph/Graph.h:34:54: performance: Function 'getEdges()' should return member 'm_edges' by const reference. [returnByReference]
+    std::map<unsigned, Edge>                         getEdges() const;
+                                                     ^
+AlgoVision/AlgoVision/Headers/Graph/Node.h:27:38: performance: Function 'getName()' should return member 'm_name' by const reference. [returnByReference]
+    QString                          getName() const;
+                                     ^
+AlgoVision/AlgoVision/Source/MainWindow.cpp:2:0: information: Include file: "ui_MainWindow.h" not found. [missingInclude]
+#include "ui_MainWindow.h"
+^
+AlgoVision/AlgoVision/Source/MainWindow.cpp:17:22: style: Variable 'tabInfo' can be declared as reference to const [constVariableReference]
+            TabInfo& tabInfo = m_tabs[editor];
+                     ^
+AlgoVision/AlgoVision/Headers/View/EditableTextItem.h:14:13: performance: Function 'oldText()' should return member 'm_oldText' by const reference. [returnByReference]
+    QString oldText() const;
+            ^
+AlgoVision/AlgoVision/Source/View/GraphScene.cpp:3:13: warning: Member variable 'GraphScene::m_previousState' is not initialized in the constructor. [uninitMemberVar]
+GraphScene::GraphScene(QObject* parent) : QGraphicsScene(parent) {
+            ^
+AlgoVision/AlgoVision/Source/View/GraphScene.cpp:126:18: warning: Identical condition 'edgeModel==nullptr', second condition is always false [identicalConditionAfterEarlyExit]
+    if(edgeModel == nullptr || src == nullptr || dest == nullptr) {
+                 ^
+AlgoVision/AlgoVision/Source/View/GraphScene.cpp:119:18: note: If condition 'edgeModel==nullptr' is true, the function will return/exit
+    if(edgeModel == nullptr) {
+                 ^
+AlgoVision/AlgoVision/Source/View/GraphScene.cpp:126:18: note: Testing identical condition 'edgeModel==nullptr'
+    if(edgeModel == nullptr || src == nullptr || dest == nullptr) {
+                 ^
+AlgoVision/AlgoVision/Source/View/GraphScene.cpp:51:20: style: Variable 'item' can be declared as pointer to const [constVariablePointer]
+    QGraphicsItem* item     = itemAt(clickPos, QTransform());
+                   ^
+AlgoVision/AlgoVision/Source/View/NodeItem.cpp:101:8: style: The statement 'if (m_ignoreNextMouseRealese) m_ignoreNextMouseRealese=false' is logically equivalent to 'm_ignoreNextMouseRealese=false'. [duplicateConditionalAssign]
+    if(m_ignoreNextMouseRealese) {
+       ^
+AlgoVision/AlgoVision/Source/View/NodeItem.cpp:102:34: note: Assignment 'm_ignoreNextMouseRealese=false'
+        m_ignoreNextMouseRealese = false;
+                                 ^
+AlgoVision/AlgoVision/Source/View/NodeItem.cpp:101:8: note: Condition 'm_ignoreNextMouseRealese' is redundant
+    if(m_ignoreNextMouseRealese) {
+       ^
+AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp:197:0: style: The function 'getPath' is never used. [unusedFunction]
+const std::vector<unsigned>& AStar::getPath() const {
+^
+AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp:201:0: style: The function 'getTotalCost' is never used. [unusedFunction]
+int AStar::getTotalCost() const {
+^
+AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:137:0: style: The function 'hasNegativeCycle' is never used. [unusedFunction]
+bool BellmanFord::hasNegativeCycle() const {
+^
+AlgoVision/AlgoVision/Source/Algorithm/Kahn.cpp:92:0: style: The function 'getSorted' is never used. [unusedFunction]
+const std::vector<unsigned>& Kahn::getSorted() const {
+^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:440:0: style: The function 'clearScene' is never used. [unusedFunction]
+void GraphController::clearScene() const {
+^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:733:0: style: The function 'setEdgeWeightNoHistory' is never used. [unusedFunction]
+void GraphController::setEdgeWeightNoHistory(unsigned from, unsigned to, int weight,
+^
+AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:792:0: style: The function 'addEdgeNoHistoryById' is never used. [unusedFunction]
+void GraphController::addEdgeNoHistoryById(unsigned edgeId) {
+^
+AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:148:0: style: The function 'setModelEdge' is never used. [unusedFunction]
+void EdgeItem::setModelEdge(Edge* newModelEdge) {
+^
+AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:152:0: style: The function 'hasWeight' is never used. [unusedFunction]
+bool EdgeItem::hasWeight() const {
+^
+AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:156:0: style: The function 'setHasWeight' is never used. [unusedFunction]
+void EdgeItem::setHasWeight(bool newHasWeight) {
+^
+AlgoVision/AlgoVision/Source/View/EditableTextItem.cpp:44:0: style: The function 'center' is never used. [unusedFunction]
+QPointF EditableTextItem::center() const {
+^
+AlgoVision/AlgoVision/Source/View/GraphView.cpp:11:0: style: The function 'state' is never used. [unusedFunction]
+GraphView::State GraphView::state() const {
+^
+AlgoVision/AlgoVision/Source/View/NodeItem.cpp:37:0: style: The function 'setModelNode' is never used. [unusedFunction]
+void NodeItem::setModelNode(Node* newModelNode) {
+^
+AlgoVision/AlgoVision/Source/View/NodeItem.cpp:143:0: style: The function 'setLabel' is never used. [unusedFunction]
+void NodeItem::setLabel(EditableTextItem* newLabel) {
+^
+nofile:0:0: information: Active checkers: 167/856 (use --checkers-report=<filename> to see details) [checkersReport]
+
