@@ -1,0 +1,12 @@
+==9435== Callgrind, a call-graph generating cache profiler
+==9435== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==9435== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==9435== Command: build-callgrind/profile_algorithms bfs 2000
+==9435== 
+==9435== For interactive control, run 'callgrind_control -h'.
+bfs: 2000 nodes, 6000 edges, 10000 steps
+==9435== 
+==9435== Events    : Ir
+==9435== Collected : 26222232
+==9435== 
+==9435== I   refs:      26,222,232

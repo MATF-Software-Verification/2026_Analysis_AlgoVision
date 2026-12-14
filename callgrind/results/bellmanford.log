@@ -1,0 +1,12 @@
+==9459== Callgrind, a call-graph generating cache profiler
+==9459== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==9459== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==9459== Command: build-callgrind/profile_algorithms bellmanford 2000
+==9459== 
+==9459== For interactive control, run 'callgrind_control -h'.
+bellmanford: 2000 nodes, 6000 edges, 40811 steps
+==9459== 
+==9459== Events    : Ir
+==9459== Collected : 38627949
+==9459== 
+==9459== I   refs:      38,627,949

@@ -1,0 +1,2197 @@
+--------------------------------------------------------------------------------
+Profile data file 'callgrind/results/callgrind.out.tarjan' (creator: callgrind-3.25.1)
+--------------------------------------------------------------------------------
+I1 cache: 
+D1 cache: 
+LL cache: 
+Timerange: Basic block 0 - 1567133864
+Trigger: Program termination
+Profiled target:  build-callgrind/profile_algorithms tarjan 2000 (PID 9467, part 1)
+Events recorded:  Ir
+Events shown:     Ir
+Event sort order: Ir
+Thresholds:       99
+Include dirs:     
+User annotated:   
+Auto-annotation:  on
+
+--------------------------------------------------------------------------------
+Ir                     
+--------------------------------------------------------------------------------
+7,314,983,653 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+Ir                              file:function
+--------------------------------------------------------------------------------
+3,490,276,504,587,183 (47714071.1%)  ./malloc/./malloc/malloc.c:malloc_consolidate'2 [/usr/lib/aarch64-linux-gnu/libc.so.6]
+15,717,272,230,349 (214864.1%)  /usr/include/c++/15/bits/stl_map.h:Tarjan::tarjan(unsigned int)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+  6,276,220,959,868 (85799.5%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::tarjan(unsigned int)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+  6,274,146,117,782 (85771.2%)  /usr/include/c++/15/bits/stl_tree.h:Graph::getAdjacencyList() const'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+  3,189,641,003,110 (43604.2%)  /usr/include/c++/15/bits/stl_tree.h:Tarjan::tarjan(unsigned int)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+  1,042,914,886,133 (14257.2%)  /usr/include/c++/15/bits/stl_map.h:Tarjan::execute(unsigned int, unsigned int)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+      89,282,585,440 (1220.5%)  ???:operator new(unsigned long)'2 [/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.34]
+      78,940,530,390 (1079.2%)  /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+      74,862,599,918 (1023.4%)  /usr/include/c++/15/bits/vector.tcc:void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>(AlgorithmStep const&)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+       62,339,976,410 (852.2%)  /usr/include/c++/15/bits/stl_tree.h:void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>(AlgorithmStep const&)'2
+       44,327,077,924 (606.0%)  /usr/include/c++/15/bits/stl_tree.h:operator new(unsigned long)'2
+       40,241,747,625 (550.1%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node&) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+       40,174,658,010 (549.2%)  /usr/include/c++/15/bits/deque.tcc:operator new(unsigned long)'2
+       39,198,182,321 (535.9%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+       20,696,962,136 (282.9%)  /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)'2
+       20,690,196,192 (282.8%)  callgrind/profile_algorithms.cpp:WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)'2
+       19,156,095,591 (261.9%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+       19,104,636,438 (261.2%)  /usr/include/c++/15/bits/stl_map.h:Tarjan::init()'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+       16,940,856,783 (231.6%)  /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:Graph::addNode(unsigned int, double, double)'2
+       16,937,547,669 (231.5%)  callgrind/profile_algorithms.cpp:Graph::addNode(unsigned int, double, double)'2
+       14,621,876,158 (199.9%)  ./csu/../csu/libc-start.c:__libc_start_main@@GLIBC_2.34'2 [/usr/lib/aarch64-linux-gnu/libc.so.6]
+       14,327,875,689 (195.9%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_iterator<std::pair<unsigned int const, int> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, int>, std::_Select1st<std::pair<unsigned int const, int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, int> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<unsigned int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<unsigned int const, int> >, std::piecewise_construct_t const&, std::tuple<unsigned int const&>&&, std::tuple<>&&) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+       12,487,987,134 (170.7%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>(AlgorithmStep const&)'2
+        8,361,280,043 (114.3%)  /usr/include/c++/15/bits/stl_tree.h:Tarjan::execute(unsigned int, unsigned int)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        8,360,721,753 (114.3%)  /usr/include/c++/15/bits/vector.tcc:void std::vector<unsigned int, std::allocator<unsigned int> >::_M_realloc_append<unsigned int const&>(unsigned int const&)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        8,150,300,599 (111.4%)  /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*) [clone .isra.0]'2
+        7,314,983,653 (100.0%)  ./elf/../sysdeps/aarch64/dl-start.S:(below main) [/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1]
+        7,314,983,648 (100.0%)  ./elf/./elf/rtld.c:_dl_start [/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1]
+        7,311,058,293 (99.95%)  ./elf/../sysdeps/aarch64/dl-start.S:_dl_start
+        7,311,058,282 (99.95%)  ./elf/./elf/dl-init.c:_dl_init [/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1]
+        7,310,938,374 (99.94%)  ???:init_have_lse_atomics [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        7,310,938,280 (99.94%)  ./elf/../sysdeps/aarch64/dl-start.S:_dl_init
+        7,310,938,276 (99.94%)  ???:(below main) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,310,938,260 (99.94%)  ./csu/../csu/libc-start.c:__libc_start_main@@GLIBC_2.34 [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        7,310,938,076 (99.94%)  ./csu/../csu/libc-start.c:init_have_lse_atomics
+        7,310,938,034 (99.94%)  ./csu/../sysdeps/nptl/libc_start_call_main.h:(below main) [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        7,310,937,960 (99.94%)  /home/david/vs-algovision/callgrind/profile_algorithms.cpp:main
+        7,310,917,022 (99.94%)  ./stdlib/../stdlib/strtol.c:__isoc23_strtoul [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        7,310,916,998 (99.94%)  ./stdlib/../stdlib/strtol_l.c:____strtoul_l_internal [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        7,310,916,991 (99.94%)  callgrind/profile_algorithms.cpp:main [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,310,916,972 (99.94%)  /usr/include/c++/15/bits/basic_string.h:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,310,916,905 (99.94%)  /usr/include/c++/15/bits/basic_string.h:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,310,916,881 (99.94%)  callgrind/profile_algorithms.cpp:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+        7,310,916,786 (99.94%)  /usr/include/c++/15/ext/string_conversions.h:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)'2
+        7,310,916,613 (99.94%)  /usr/include/c++/15/ext/string_conversions.h:____strtoul_l_internal
+        7,310,916,603 (99.94%)  /usr/include/c++/15/bits/basic_string.h:main [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,310,916,588 (99.94%)  /home/david/vs-algovision/callgrind/profile_algorithms.cpp:makeGraph(unsigned int)
+        7,300,807,477 (99.81%)  callgrind/profile_algorithms.cpp:makeGraph(unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,300,807,466 (99.81%)  callgrind/profile_algorithms.cpp:makeAlgorithm(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::shared_ptr<Graph> const&) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,300,806,575 (99.81%)  /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::execute(unsigned int, unsigned int)
+        7,296,833,423 (99.75%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::execute(unsigned int, unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,296,833,407 (99.75%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::checkConditions() const [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,296,833,321 (99.75%)  /usr/include/c++/15/bits/stl_tree.h:Graph::getNodes() const [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,295,787,640 (99.74%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::init() [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,290,444,399 (99.66%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Graph::getNodes() const
+        7,290,444,382 (99.66%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::tarjan(unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        7,174,512,789 (98.08%)  ???:operator new(unsigned long) [/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.34]
+        6,245,334,963 (85.38%)  /usr/include/c++/15/bits/stl_map.h:Tarjan::tarjan(unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        6,245,334,863 (85.38%)  /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        6,245,334,858 (85.38%)  /usr/include/c++/15/bits/vector.tcc:void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>(AlgorithmStep const&) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        6,245,334,364 (85.38%)  AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>(AlgorithmStep const&)
+        6,245,333,481 (85.38%)  /usr/include/c++/15/bits/stl_tree.h:Graph::getAdjacencyList() const [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        6,243,248,916 (85.35%)  /usr/include/c++/15/bits/stl_tree.h:Tarjan::tarjan(unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        5,850,411,302 (79.98%)  /usr/include/c++/15/bits/deque.tcc:operator new(unsigned long)
+        5,739,280,109 (78.46%)  /usr/include/c++/15/bits/stl_deque.h:Tarjan::tarjan(unsigned int)'2
+        5,023,200,410 (68.67%)  /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node&) [clone .isra.0]'2
+        4,772,521,969 (65.24%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_iterator<std::pair<unsigned int const, bool> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, bool>, std::_Select1st<std::pair<unsigned int const, bool> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, bool> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<unsigned int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<unsigned int const, bool> >, std::piecewise_construct_t const&, std::tuple<unsigned int const&>&&, std::tuple<>&&) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        4,574,652,611 (62.54%)  ./elf/./elf/dl-reloc.c:_dl_relocate_object_no_relro'2 [/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1]
+        4,542,346,066 (62.10%)  ./malloc/./malloc/malloc.c:malloc [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        4,260,711,153 (58.25%)  /usr/include/c++/15/bits/deque.tcc:std::deque<unsigned int, std::allocator<unsigned int> >::_M_reallocate_map(unsigned long, bool) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        4,260,710,782 (58.25%)  /usr/include/c++/15/bits/stl_deque.h:std::deque<unsigned int, std::allocator<unsigned int> >::_M_reallocate_map(unsigned long, bool)
+        4,260,710,781 (58.25%)  /usr/include/c++/15/bits/new_allocator.h:Tarjan::tarjan(unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        4,168,846,304 (56.99%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0] [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        4,168,138,928 (56.98%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node&) [clone .isra.0] [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        4,114,026,873 (56.24%)  /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        4,077,770,572 (55.75%)  AlgoVision/AlgoVision/Source/Algorithm/Algorithm.cpp:Algorithm::addStep(AlgorithmStep const&)'2
+        4,013,288,005 (54.86%)  ./malloc/./malloc/malloc.c:__libc_malloc2 [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        3,740,729,967 (51.14%)  ./malloc/./malloc/malloc.c:_int_malloc
+        3,708,665,759 (50.70%)  ???:_int_malloc [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        3,236,862,956 (44.25%)  /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0] [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        3,061,034,836 (41.85%)  ./elf/../sysdeps/aarch64/dl-machine.h:_dl_relocate_object_no_relro'2 [/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1]
+        2,742,207,479 (37.49%)  ./malloc/./malloc/malloc.c:_int_malloc'2 [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        2,037,066,769 (27.85%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*) [clone .isra.0] [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,846,725,837 (25.25%)  ???:_int_malloc'2
+        1,781,520,877 (24.35%)  ???:operator delete(void*, unsigned long) [/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.34]
+        1,771,512,682 (24.22%)  ./elf/./elf/dl-lookup.c:_dl_lookup_symbol_x'2 [/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1]
+        1,685,459,548 (23.04%)  ???:operator delete(void*) [/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.34]
+        1,589,399,844 (21.73%)  ./malloc/./malloc/malloc.c:free [/usr/lib/aarch64-linux-gnu/libc.so.6]
+        1,478,546,705 (20.21%)  /usr/include/c++/15/bits/deque.tcc:std::deque<unsigned int, std::allocator<unsigned int> >::_M_reallocate_map(unsigned long, bool)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,478,546,330 (20.21%)  /usr/include/c++/15/bits/stl_deque.h:std::deque<unsigned int, std::allocator<unsigned int> >::_M_reallocate_map(unsigned long, bool)'2
+        1,478,546,329 (20.21%)  /usr/include/c++/15/bits/new_allocator.h:Tarjan::tarjan(unsigned int)'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,312,091,869 (17.94%)  /usr/include/c++/15/bits/stl_tree.h:operator new(unsigned long)
+        1,045,109,323 (14.29%)  /usr/include/c++/15/bits/stl_tree.h:Tarjan::execute(unsigned int, unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,045,109,231 (14.29%)  /usr/include/c++/15/bits/stl_map.h:Tarjan::execute(unsigned int, unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,044,893,184 (14.28%)  /usr/include/c++/15/bits/new_allocator.h:Tarjan::execute(unsigned int, unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,044,893,059 (14.28%)  /usr/include/c++/15/bits/vector.tcc:Tarjan::execute(unsigned int, unsigned int) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,044,893,052 (14.28%)  /usr/include/c++/15/bits/vector.tcc:void std::vector<unsigned int, std::allocator<unsigned int> >::_M_realloc_append<unsigned int const&>(unsigned int const&) [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+        1,044,334,153 (14.28%)  /usr/include/c++/15/bits/new_allocator.h:void std::vector<unsigned int, std::allocator<unsigned int> >::_M_realloc_append<unsigned int const&>(unsigned int const&)'2
+        1,044,329,494 (14.28%)  ???:malloc_consolidate
+        1,024,511,740 (14.01%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*) [clone .isra.0] [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+          980,489,740 (13.40%)  /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*) [clone .isra.0]
+          906,479,932 (12.39%)  ./elf/./elf/do-rel.h:_dl_lookup_symbol_x'2
+          852,581,012 (11.66%)  ./elf/./elf/dl-reloc.c:_dl_lookup_symbol_x'2
+          836,970,487 (11.44%)  ./malloc/./malloc/malloc.c:_int_free_chunk [/usr/lib/aarch64-linux-gnu/libc.so.6]
+          398,104,424 ( 5.44%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, Edge>, std::_Select1st<std::pair<unsigned int const, Edge> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, Edge> >*) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+          397,060,131 ( 5.43%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::function<void (Edge&)> >, std::_Select1st<std::pair<unsigned int const, std::function<void (Edge&)> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::function<void (Edge&)> > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::function<void (Edge&)> > >*) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+          397,048,245 ( 5.43%)  /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, Edge>, std::_Select1st<std::pair<unsigned int const, Edge> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, Edge> >*) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+          372,755,591 ( 5.10%)  ./malloc/./malloc/malloc.c:unlink_chunk.isra.0
+          189,604,907 ( 2.59%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, int>, std::_Select1st<std::pair<unsigned int const, int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, int> >*) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+          188,206,152 ( 2.57%)  /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, int>, std::_Select1st<std::pair<unsigned int const, int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, int> >*) [clone .isra.0]'2
+          144,286,443 ( 1.97%)  ./malloc/./malloc/malloc.c:alloc_perturb [/usr/lib/aarch64-linux-gnu/libc.so.6]
+           80,174,135 ( 1.10%)  ???:__libc_malloc2
+           78,497,562 ( 1.07%)  ./elf/./elf/rtld.c:_dl_start'2 [/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1]
+           68,294,861 ( 0.93%)  /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, bool>, std::_Select1st<std::pair<unsigned int const, bool> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, bool> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, bool> >*) [clone .isra.0]'2 [/home/david/vs-algovision/build-callgrind/profile_algorithms]
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/stl_deque.h
+--------------------------------------------------------------------------------
+Ir             
+
+-- line 147 ----------------------------------------
+    .                 _Elt_pointer _M_last;
+    .                 _Map_pointer _M_node;
+    .           
+    .                 _Deque_iterator(_Elt_pointer __x, _Map_pointer __y) _GLIBCXX_NOEXCEPT
+    .                 : _M_cur(__x), _M_first(*__y),
+    .           	_M_last(*__y + _S_buffer_size()), _M_node(__y) { }
+    .           
+    .                 _Deque_iterator() _GLIBCXX_NOEXCEPT
+    3 ( 0.00%)        : _M_cur(), _M_first(), _M_last(), _M_node() { }
+    .           
+    .           #if __cplusplus < 201103L
+    .                 // Conversion from iterator to const_iterator.
+    .                 _Deque_iterator(const iterator& __x) _GLIBCXX_NOEXCEPT
+    .                 : _M_cur(__x._M_cur), _M_first(__x._M_first),
+    .           	_M_last(__x._M_last), _M_node(__x._M_node) { }
+    .           #else
+    .                 // Conversion from iterator to const_iterator.
+-- line 163 ----------------------------------------
+-- line 164 ----------------------------------------
+    .                 template<typename _Iter,
+    .           	       typename = _Require<is_same<_Self, const_iterator>,
+    .           				   is_same<_Iter, iterator>>>
+    .                  _Deque_iterator(const _Iter& __x) noexcept
+    .                  : _M_cur(__x._M_cur), _M_first(__x._M_first),
+    .           	 _M_last(__x._M_last), _M_node(__x._M_node) { }
+    .           
+    .                 _Deque_iterator(const _Deque_iterator& __x) noexcept
+2,000 ( 0.00%)         : _M_cur(__x._M_cur), _M_first(__x._M_first),
+    .           	 _M_last(__x._M_last), _M_node(__x._M_node) { }
+    .           
+    .                 _Deque_iterator& operator=(const _Deque_iterator&) = default;
+    .           #endif
+    .           
+    .                 iterator
+    .                 _M_const_cast() const _GLIBCXX_NOEXCEPT
+    .                 { return iterator(_M_cur, _M_node); }
+-- line 180 ----------------------------------------
+-- line 207 ----------------------------------------
+    .           	_Self __tmp = *this;
+    .           	++*this;
+    .           	return __tmp;
+    .                 }
+    .           
+    .                 _Self&
+    .                 operator--() _GLIBCXX_NOEXCEPT
+    .                 {
+4,000 ( 0.00%)  	if (_M_cur == _M_first)
+    .           	  {
+    .           	    _M_set_node(_M_node - 1);
+    .           	    _M_cur = _M_last;
+    .           	  }
+    .           	--_M_cur;
+    .           	return *this;
+    .                 }
+    .           
+-- line 223 ----------------------------------------
+-- line 260 ----------------------------------------
+    .                 /**
+    .                  *  Prepares to traverse new_node.  Sets everything except
+    .                  *  _M_cur, which should therefore be set by the caller
+    .                  *  immediately afterwards, based on _M_first and _M_last.
+    .                  */
+    .                 void
+    .                 _M_set_node(_Map_pointer __new_node) _GLIBCXX_NOEXCEPT
+    .                 {
+   25 ( 0.00%)  	_M_node = __new_node;
+   48 ( 0.00%)  	_M_first = *__new_node;
+   24 ( 0.00%)  	_M_last = _M_first + difference_type(_S_buffer_size());
+    .                 }
+    .           
+    .                 _GLIBCXX_NODISCARD
+    .                 friend bool
+    .                 operator==(const _Self& __x, const _Self& __y) _GLIBCXX_NOEXCEPT
+    1 ( 0.00%)        { return __x._M_cur == __y._M_cur; }
+    .           
+    .                 // Note: we also provide overloads whose operands are of the same type in
+    .                 // order to avoid ambiguous overload resolution when std::rel_ops
+    .                 // operators are in scope (for additional details, see libstdc++/3628)
+    .                 template<typename _RefR, typename _PtrR>
+    .           	_GLIBCXX_NODISCARD
+    .           	friend bool
+    .           	operator==(const _Self& __x,
+-- line 284 ----------------------------------------
+-- line 368 ----------------------------------------
+    .           	{ return !(__x < __y); }
+    .           #endif // three-way comparison
+    .           
+    .                 _GLIBCXX_NODISCARD
+    .                 friend difference_type
+    .                 operator-(const _Self& __x, const _Self& __y) _GLIBCXX_NOEXCEPT
+    .                 {
+    .           	return difference_type(_S_buffer_size())
+  105 ( 0.00%)  	  * (__x._M_node - __y._M_node - bool(__x._M_node))
+   60 ( 0.00%)  	  + (__x._M_cur - __x._M_first)
+   60 ( 0.00%)  	  + (__y._M_last - __y._M_cur);
+    .                 }
+    .           
+    .                 // _GLIBCXX_RESOLVE_LIB_DEFECTS
+    .                 // According to the resolution of DR179 not only the various comparison
+    .                 // operators but also operator- must accept mixed iterator/const_iterator
+    .                 // parameters.
+    .                 template<typename _RefR, typename _PtrR>
+    .           	_GLIBCXX_NODISCARD
+-- line 386 ----------------------------------------
+-- line 512 ----------------------------------------
+    .                 struct _Deque_impl_data
+    .                 {
+    .           	_Map_pointer _M_map;
+    .           	size_t _M_map_size;
+    .           	iterator _M_start;
+    .           	iterator _M_finish;
+    .           
+    .           	_Deque_impl_data() _GLIBCXX_NOEXCEPT
+    2 ( 0.00%)  	: _M_map(), _M_map_size(), _M_start(), _M_finish()
+    .           	{ }
+    .           
+    .           #if __cplusplus >= 201103L
+    .           	_Deque_impl_data(const _Deque_impl_data&) = default;
+    .           	_Deque_impl_data&
+    .           	operator=(const _Deque_impl_data&) = default;
+    .           
+    .           	_Deque_impl_data(_Deque_impl_data&& __x) noexcept
+-- line 528 ----------------------------------------
+-- line 619 ----------------------------------------
+    .             template<typename _Tp, typename _Alloc>
+    .               _Deque_base<_Tp, _Alloc>::
+    .               ~_Deque_base() _GLIBCXX_NOEXCEPT
+    .               {
+    .                 if (this->_M_impl._M_map)
+    .           	{
+    .           	  _M_destroy_nodes(this->_M_impl._M_start._M_node,
+    .           			   this->_M_impl._M_finish._M_node + 1);
+    1 ( 0.00%)  	  _M_deallocate_map(this->_M_impl._M_map, this->_M_impl._M_map_size);
+    .           	}
+    .               }
+    .           
+    .             /**
+    .              *  @brief Layout storage.
+    .              *  @param  __num_elements  The count of T's for which to allocate space
+    .              *                          at first.
+    .              *  @return   Nothing.
+-- line 635 ----------------------------------------
+-- line 639 ----------------------------------------
+    .             template<typename _Tp, typename _Alloc>
+    .               void
+    .               _Deque_base<_Tp, _Alloc>::
+    .               _M_initialize_map(size_t __num_elements)
+    .               {
+    .                 const size_t __num_nodes = (__num_elements / __deque_buf_size(sizeof(_Tp))
+    .           				  + 1);
+    .           
+    2 ( 0.00%)        this->_M_impl._M_map_size = std::max((size_t) _S_initial_map_size,
+    .           					   size_t(__num_nodes + 2));
+    1 ( 0.00%)        this->_M_impl._M_map = _M_allocate_map(this->_M_impl._M_map_size);
+    .           
+    .                 // For "small" maps (needing less than _M_map_size nodes), allocation
+    .                 // starts in the middle elements and grows outwards.  So nstart may be
+    .                 // the beginning of _M_map, but for small maps it may be as far in as
+    .                 // _M_map+3.
+    .           
+    1 ( 0.00%)        _Map_pointer __nstart = (this->_M_impl._M_map
+    .           			       + (this->_M_impl._M_map_size - __num_nodes) / 2);
+    .                 _Map_pointer __nfinish = __nstart + __num_nodes;
+    .           
+    .                 __try
+    .           	{ _M_create_nodes(__nstart, __nfinish); }
+    .                 __catch(...)
+    .           	{
+    .           	  _M_deallocate_map(this->_M_impl._M_map, this->_M_impl._M_map_size);
+    .           	  this->_M_impl._M_map = _Map_pointer();
+    .           	  this->_M_impl._M_map_size = 0;
+    .           	  __throw_exception_again;
+    .           	}
+    .           
+    .                 this->_M_impl._M_start._M_set_node(__nstart);
+    .                 this->_M_impl._M_finish._M_set_node(__nfinish - 1);
+    1 ( 0.00%)        this->_M_impl._M_start._M_cur = _M_impl._M_start._M_first;
+    1 ( 0.00%)        this->_M_impl._M_finish._M_cur = (this->_M_impl._M_finish._M_first
+    .           					+ __num_elements
+    .           					% __deque_buf_size(sizeof(_Tp)));
+    .               }
+    .           
+    .             template<typename _Tp, typename _Alloc>
+    .               void
+    .               _Deque_base<_Tp, _Alloc>::
+    .               _M_create_nodes(_Map_pointer __nstart, _Map_pointer __nfinish)
+    .               {
+    .                 _Map_pointer __cur;
+    .                 __try
+    .           	{
+    .           	  for (__cur = __nstart; __cur < __nfinish; ++__cur)
+    1 ( 0.00%)  	    *__cur = this->_M_allocate_node();
+    .           	}
+    .                 __catch(...)
+    .           	{
+    .           	  _M_destroy_nodes(__nstart, __cur);
+    .           	  __throw_exception_again;
+    .           	}
+    .               }
+    .           
+    .             template<typename _Tp, typename _Alloc>
+    .               void
+    .               _Deque_base<_Tp, _Alloc>::
+    .               _M_destroy_nodes(_Map_pointer __nstart,
+    .           		     _Map_pointer __nfinish) _GLIBCXX_NOEXCEPT
+    .               {
+    2 ( 0.00%)        for (_Map_pointer __n = __nstart; __n < __nfinish; ++__n)
+    .           	_M_deallocate_node(*__n);
+    .               }
+    .           
+    .             /**
+    .              *  @brief  A standard container using fixed-size memory allocation and
+    .              *  constant-time manipulation of elements at either end.
+    .              *
+    .              *  @ingroup sequences
+-- line 710 ----------------------------------------
+-- line 1599 ----------------------------------------
+    .                  *  This is a typical stack operation.  The function creates an
+    .                  *  element at the end of the %deque and assigns the given data
+    .                  *  to it.  Due to the nature of a %deque this operation can be
+    .                  *  done in constant time.
+    .                  */
+    .                 void
+    .                 push_back(const value_type& __x)
+    .                 {
+8,000 ( 0.00%)  	if (this->_M_impl._M_finish._M_cur
+4,000 ( 0.00%)  	    != this->_M_impl._M_finish._M_last - 1)
+    .           	  {
+    .           	    _Alloc_traits::construct(this->_M_impl,
+    .           				     this->_M_impl._M_finish._M_cur, __x);
+2,000 ( 0.00%)  	    ++this->_M_impl._M_finish._M_cur;
+    .           	  }
+    .           	else
+    .           	  _M_push_back_aux(__x);
+    .                 }
+    .           
+    .           #if __cplusplus >= 201103L
+    .                 void
+    .                 push_back(value_type&& __x)
+-- line 1620 ----------------------------------------
+-- line 1662 ----------------------------------------
+    .                  */
+    .                 void
+    .                 pop_back() _GLIBCXX_NOEXCEPT
+    .                 {
+    .           	__glibcxx_requires_nonempty();
+    .           	if (this->_M_impl._M_finish._M_cur
+    .           	    != this->_M_impl._M_finish._M_first)
+    .           	  {
+1,985 ( 0.00%)  	    --this->_M_impl._M_finish._M_cur;
+    .           	    _Alloc_traits::destroy(_M_get_Tp_allocator(),
+    .           				   this->_M_impl._M_finish._M_cur);
+    .           	  }
+    .           	else
+    .           	  _M_pop_back_aux();
+    .                 }
+    .           
+    .           #if __cplusplus >= 201103L
+-- line 1678 ----------------------------------------
+-- line 2275 ----------------------------------------
+    .                  *
+    .                  *  Makes sure the _M_map has space for new nodes.  Does not
+    .                  *  actually add the nodes.  Can invalidate _M_map pointers.
+    .                  *  (And consequently, %deque iterators.)
+    .                  */
+    .                 void
+    .                 _M_reserve_map_at_back(size_type __nodes_to_add = 1)
+    .                 {
+   30 ( 0.00%)  	if (__nodes_to_add + 1 > this->_M_impl._M_map_size
+   60 ( 0.00%)  	    - (this->_M_impl._M_finish._M_node - this->_M_impl._M_map))
+    8 ( 0.00%)  	  _M_reallocate_map(__nodes_to_add, false);
+4,260,711,153 (58.25%)  => /usr/include/c++/15/bits/deque.tcc:std::deque<unsigned int, std::allocator<unsigned int> >::_M_reallocate_map(unsigned long, bool) (1x)
+1,478,546,705 (20.21%)  => /usr/include/c++/15/bits/deque.tcc:std::deque<unsigned int, std::allocator<unsigned int> >::_M_reallocate_map(unsigned long, bool)'2 (1x)
+    2 ( 0.00%)        }
+4,260,710,781 (58.25%)  => /usr/include/c++/15/bits/new_allocator.h:Tarjan::tarjan(unsigned int) (1x)
+    .           
+    .                 void
+    .                 _M_reserve_map_at_front(size_type __nodes_to_add = 1)
+    .                 {
+    .           	if (__nodes_to_add > size_type(this->_M_impl._M_start._M_node
+    .           				       - this->_M_impl._M_map))
+    .           	  _M_reallocate_map(__nodes_to_add, true);
+    .                 }
+-- line 2294 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/deque.tcc
+--------------------------------------------------------------------------------
+Ir          
+
+-- line 484 ----------------------------------------
+ .                 deque<_Tp, _Alloc>::
+ .                 _M_push_back_aux(_Args&&... __args)
+ .           #else
+ .                 void
+ .                 deque<_Tp, _Alloc>::
+ .                 _M_push_back_aux(const value_type& __t)
+ .           #endif
+ .                 {
+45 ( 0.00%)  	if (size() == max_size())
+ .           	  __throw_length_error(
+ .           	      __N("cannot create std::deque larger than max_size()"));
+ .           
+ .           	_M_reserve_map_at_back();
+17 ( 0.00%)  	*(this->_M_impl._M_finish._M_node + 1) = this->_M_allocate_node();
+ .           	__try
+ .           	  {
+ .           #if __cplusplus >= 201103L
+ .           	    _Alloc_traits::construct(this->_M_impl,
+ .           				     this->_M_impl._M_finish._M_cur,
+ .           				     std::forward<_Args>(__args)...);
+ .           #else
+ .           	    this->_M_impl.construct(this->_M_impl._M_finish._M_cur, __t);
+-- line 505 ----------------------------------------
+-- line 508 ----------------------------------------
+ .           						+ 1);
+ .           	    this->_M_impl._M_finish._M_cur = this->_M_impl._M_finish._M_first;
+ .           	  }
+ .           	__catch(...)
+ .           	  {
+ .           	    _M_deallocate_node(*(this->_M_impl._M_finish._M_node + 1));
+ .           	    __throw_exception_again;
+ .           	  }
+15 ( 0.00%)        }
+5,850,411,300 (79.98%)  => /usr/include/c++/15/bits/stl_tree.h:Tarjan::tarjan(unsigned int)'2 (1x)
+ .           
+ .             // Called only if _M_impl._M_start._M_cur == _M_impl._M_start._M_first.
+ .             template<typename _Tp, typename _Alloc>
+ .           #if __cplusplus >= 201103L
+ .               template<typename... _Args>
+ .                 void
+ .                 deque<_Tp, _Alloc>::
+ .                 _M_push_front_aux(_Args&&... __args)
+-- line 524 ----------------------------------------
+-- line 556 ----------------------------------------
+ .                 }
+ .           
+ .             // Called only if _M_impl._M_finish._M_cur == _M_impl._M_finish._M_first.
+ .             template <typename _Tp, typename _Alloc>
+ .               void deque<_Tp, _Alloc>::
+ .               _M_pop_back_aux()
+ .               {
+ .                 _M_deallocate_node(this->_M_impl._M_finish._M_first);
+16 ( 0.00%)        this->_M_impl._M_finish._M_set_node(this->_M_impl._M_finish._M_node - 1);
+16 ( 0.00%)        this->_M_impl._M_finish._M_cur = this->_M_impl._M_finish._M_last - 1;
+ .                 _Alloc_traits::destroy(_M_get_Tp_allocator(),
+ .           			     this->_M_impl._M_finish._M_cur);
+ 8 ( 0.00%)      }
+1,308,115 ( 0.02%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::tarjan(unsigned int)'2 (1x)
+ .           
+ .             // Called only if _M_impl._M_start._M_cur == _M_impl._M_start._M_last - 1.
+ .             // Note that if the deque has at least one element (a precondition for this
+ .             // member function), and if
+ .             //   _M_impl._M_start._M_cur == _M_impl._M_start._M_last,
+ .             // then the deque must have at least two nodes.
+ .             template <typename _Tp, typename _Alloc>
+ .               void deque<_Tp, _Alloc>::
+-- line 576 ----------------------------------------
+-- line 1093 ----------------------------------------
+ .           	  for (size_type __j = 1; __j < __i; ++__j)
+ .           	    _M_deallocate_node(*(this->_M_impl._M_finish._M_node + __j));
+ .           	  __throw_exception_again;
+ .           	}
+ .               }
+ .           
+ .             template <typename _Tp, typename _Alloc>
+ .               void
+18 ( 0.00%)      deque<_Tp, _Alloc>::
+ .               _M_reallocate_map(size_type __nodes_to_add, bool __add_at_front)
+ .               {
+ .                 const size_type __old_num_nodes
+10 ( 0.00%)  	= this->_M_impl._M_finish._M_node - this->_M_impl._M_start._M_node + 1;
+ 2 ( 0.00%)        const size_type __new_num_nodes = __old_num_nodes + __nodes_to_add;
+ .           
+ .                 _Map_pointer __new_nstart;
+ 6 ( 0.00%)        if (this->_M_impl._M_map_size > 2 * __new_num_nodes)
+ .           	{
+ .           	  __new_nstart = this->_M_impl._M_map + (this->_M_impl._M_map_size
+ .           					 - __new_num_nodes) / 2
+ .           			 + (__add_at_front ? __nodes_to_add : 0);
+ .           	  if (__new_nstart < this->_M_impl._M_start._M_node)
+ .           	    std::copy(this->_M_impl._M_start._M_node,
+ .           		      this->_M_impl._M_finish._M_node + 1,
+ .           		      __new_nstart);
+ .           	  else
+ .           	    std::copy_backward(this->_M_impl._M_start._M_node,
+ .           			       this->_M_impl._M_finish._M_node + 1,
+ .           			       __new_nstart + __old_num_nodes);
+ .           	}
+ .                 else
+ .           	{
+ 4 ( 0.00%)  	  size_type __new_map_size = this->_M_impl._M_map_size
+ .           				     + std::max(this->_M_impl._M_map_size,
+ .           						__nodes_to_add) + 2;
+ .           
+ .           	  const size_t __bufsz = __deque_buf_size(sizeof(_Tp));
+ .           	  if (__new_map_size > ((max_size() + __bufsz - 1) / __bufsz) * 2)
+ .           	    __builtin_unreachable();
+ .           
+ .           	  _Map_pointer __new_map = this->_M_allocate_map(__new_map_size);
+ 8 ( 0.00%)  	  __new_nstart = __new_map + (__new_map_size - __new_num_nodes) / 2
+ 8 ( 0.00%)  			 + (__add_at_front ? __nodes_to_add : 0);
+ 2 ( 0.00%)  	  std::copy(this->_M_impl._M_start._M_node,
+ .           		    this->_M_impl._M_finish._M_node + 1,
+ .           		    __new_nstart);
+ .           	  _M_deallocate_map(this->_M_impl._M_map, this->_M_impl._M_map_size);
+ .           
+ .           	  this->_M_impl._M_map = __new_map;
+ .           	  this->_M_impl._M_map_size = __new_map_size;
+ .           	}
+ .           
+-- line 1144 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: callgrind/profile_algorithms.cpp
+--------------------------------------------------------------------------------
+Ir              
+
+-- line 5 ----------------------------------------
+     .           #include "FloydWarshall.h"
+     .           #include "Tarjan.h"
+     .           #include "WeightedDirectedGraph.h"
+     .           #include <iostream>
+     .           #include <memory>
+     .           #include <string>
+     .           
+     .           std::shared_ptr<Graph> makeGraph(unsigned n)
+     6 ( 0.00%)  {
+     .               auto graph = std::make_shared<WeightedDirectedGraph>();
+ 6,004 ( 0.00%)      for (unsigned i = 0; i < n; i++)
+10,000 ( 0.00%)          graph->addNode(i);
+10,107,973 ( 0.14%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:Graph::addNode(unsigned int, double, double)'2 (1x)
+ 6,005 ( 0.00%)      for (unsigned i = 0; i < n; i++) {
+26,004 ( 0.00%)          graph->addEdge(i, (i + 1) % n, 1 + i % 10);
+6,782,852 ( 0.09%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int) (1x)
+26,000 ( 0.00%)          graph->addEdge(i, (i + 3) % n, 1 + (i * 7) % 10);
+6,781,925 ( 0.09%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)'2 (1x)
+30,000 ( 0.00%)          graph->addEdge(i, (i + 7) % n, 1 + (i * 3) % 10);
+6,898,989,417 (94.31%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)'2 (2,000x)
+     .               }
+     .               return graph;
+     5 ( 0.00%)  }
+     .           
+     .           std::unique_ptr<Algorithm> makeAlgorithm(const std::string& name, const std::shared_ptr<Graph>& graph)
+    10 ( 0.00%)  {
+     .               if (name == "bfs")
+     .                   return std::make_unique<BFS>(graph);
+     .               if (name == "dfs")
+     .                   return std::make_unique<DFS>(graph);
+     .               if (name == "dijkstra")
+     .                   return std::make_unique<Dijkstra>(graph);
+     .               if (name == "bellmanford")
+     .                   return std::make_unique<BellmanFord>(graph);
+     .               if (name == "floydwarshall")
+     .                   return std::make_unique<FloydWarshall>(graph);
+     .               if (name == "tarjan")
+     .                   return std::make_unique<Tarjan>(graph);
+     .               return nullptr;
+    12 ( 0.00%)  }
+     .           
+     .           int main(int argc, char* argv[])
+    13 ( 0.00%)  {
+     2 ( 0.00%)      if (argc != 3) {
+     .                   std::cerr << "usage: profile_algorithms <algorithm> <nodes>" << std::endl;
+     .                   return 1;
+     .               }
+     4 ( 0.00%)      std::string name = argv[1];
+7,310,916,972 (99.94%)  => /usr/include/c++/15/bits/basic_string.h:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) (1x)
+     4 ( 0.00%)      unsigned n = std::stoul(argv[2]);
+7,310,916,877 (99.94%)  => /usr/include/c++/15/bits/basic_string.h:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)'2 (1x)
+     1 ( 0.00%)      auto graph = makeGraph(n);
+     4 ( 0.00%)      auto algorithm = makeAlgorithm(name, graph);
+7,300,807,466 (99.81%)  => callgrind/profile_algorithms.cpp:makeAlgorithm(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::shared_ptr<Graph> const&) (1x)
+     1 ( 0.00%)      if (!algorithm) {
+     .                   std::cerr << "unknown algorithm: " << name << std::endl;
+     .                   return 1;
+     .               }
+     7 ( 0.00%)      auto error = algorithm->execute(0);
+7,300,806,575 (99.81%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::execute(unsigned int, unsigned int) (1x)
+     2 ( 0.00%)      if (error) {
+     .                   std::cerr << "error: " << error->m_message << std::endl;
+     .                   return 1;
+     .               }
+    22 ( 0.00%)      std::cout << name << ": " << n << " nodes, " << 3 * n << " edges, "
+3,970,740 ( 0.05%)  => ???:std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*) (1x)
+     9 ( 0.00%)                << algorithm->getSteps().size() << " steps" << std::endl;
+     2 ( 0.00%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Algorithm.cpp:Algorithm::getSteps() const (1x)
+     1 ( 0.00%)      return 0;
+    17 ( 0.00%)  }
+1,538,752 ( 0.02%)  => /usr/include/c++/15/bits/unique_ptr.h:std::unique_ptr<Algorithm, std::default_delete<Algorithm> >::~unique_ptr() (1x)
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: AlgoVision/AlgoVision/Source/Algorithm/Algorithm.cpp
+--------------------------------------------------------------------------------
+Ir              
+
+     .           #include "Algorithm.h"
+     .           
+     4 ( 0.00%)  Algorithm::Algorithm(const std::shared_ptr<Graph> g) : m_graph(g) {
+     .           }
+     .           
+     .           const std::vector<AlgorithmStep>& Algorithm::getSteps() const {
+     .               return m_steps;
+     2 ( 0.00%)  }
+     .           
+     .           void Algorithm::addStep(const AlgorithmStep& step) {
+     .               m_steps.push_back(step);
+15,984 ( 0.00%)  }
+4,077,754,588 (55.75%)  => /usr/include/c++/15/bits/stl_tree.h:Tarjan::tarjan(unsigned int)'2 (4,000x)
+     .           
+     .           void Algorithm::clearSteps() {
+     .               m_steps.clear();
+     1 ( 0.00%)  }
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/stl_vector.h
+--------------------------------------------------------------------------------
+Ir              
+
+-- line 98 ----------------------------------------
+     .                 struct _Vector_impl_data
+     .                 {
+     .           	pointer _M_start;
+     .           	pointer _M_finish;
+     .           	pointer _M_end_of_storage;
+     .           
+     .           	_GLIBCXX20_CONSTEXPR
+     .           	_Vector_impl_data() _GLIBCXX_NOEXCEPT
+     5 ( 0.00%)  	: _M_start(), _M_finish(), _M_end_of_storage()
+     .           	{ }
+     .           
+     .           #if __cplusplus >= 201103L
+     .           	_GLIBCXX20_CONSTEXPR
+     .           	_Vector_impl_data(_Vector_impl_data&& __x) noexcept
+     .           	: _M_start(__x._M_start), _M_finish(__x._M_finish),
+     .           	  _M_end_of_storage(__x._M_end_of_storage)
+     .           	{ __x._M_start = __x._M_finish = __x._M_end_of_storage = pointer(); }
+-- line 114 ----------------------------------------
+-- line 367 ----------------------------------------
+     .                 _Vector_base(const allocator_type& __a, _Vector_base&& __x)
+     .                 : _M_impl(_Tp_alloc_type(__a), std::move(__x._M_impl))
+     .                 { }
+     .           #endif
+     .           
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 ~_Vector_base() _GLIBCXX_NOEXCEPT
+     .                 {
+     1 ( 0.00%)  	_M_deallocate(_M_impl._M_start,
+     1 ( 0.00%)  		      _M_impl._M_end_of_storage - _M_impl._M_start);
+     .                 }
+     .           
+     .               public:
+     .                 _Vector_impl _M_impl;
+     .           
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 pointer
+     .                 _M_allocate(size_t __n)
+-- line 384 ----------------------------------------
+-- line 387 ----------------------------------------
+     .           	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+     .                 }
+     .           
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 void
+     .                 _M_deallocate(pointer __p, size_t __n)
+     .                 {
+     .           	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
+     1 ( 0.00%)  	if (__p)
+     .           	  _Tr::deallocate(_M_impl, __p, __n);
+     .                 }
+     .           
+     .               protected:
+     .           
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 void
+     .                 _M_create_storage(size_t __n)
+-- line 403 ----------------------------------------
+-- line 1111 ----------------------------------------
+     .           #endif
+     .           
+     .                 // [23.2.4.2] capacity
+     .                 /**  Returns the number of elements in the %vector.  */
+     .                 _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
+     .                 size_type
+     .                 size() const _GLIBCXX_NOEXCEPT
+     .                 {
+   159 ( 0.00%)  	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+     .           	if (__dif < 0)
+     .           	   __builtin_unreachable ();
+     .           	return size_type(__dif);
+     .                 }
+     .           
+     .                 /**  Returns the size() of the largest possible %vector.  */
+     .                 _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
+     .                 size_type
+-- line 1127 ----------------------------------------
+-- line 1410 ----------------------------------------
+     .                  *  to it.  Due to the nature of a %vector this operation can be
+     .                  *  done in constant time if the %vector has preallocated space
+     .                  *  available.
+     .                  */
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 void
+     .                 push_back(const value_type& __x)
+     .                 {
+63,996 ( 0.00%)  	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+     .           	  {
+     .           	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+     .           	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+     .           				     __x);
+31,968 ( 0.00%)  	    ++this->_M_impl._M_finish;
+     .           	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+     .           	  }
+     .           	else
+    15 ( 0.00%)  	  _M_realloc_append(__x);
+6,245,334,858 (85.38%)  => /usr/include/c++/15/bits/vector.tcc:void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>(AlgorithmStep const&) (1x)
+     .                 }
+     .           
+     .           #if __cplusplus >= 201103L
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 void
+     .                 push_back(value_type&& __x)
+     .                 { emplace_back(std::move(__x)); }
+     .           
+-- line 1435 ----------------------------------------
+-- line 1856 ----------------------------------------
+     .                  *  Erases all the elements.  Note that this function only erases the
+     .                  *  elements, and that if the elements themselves are pointers, the
+     .                  *  pointed-to memory is not touched in any way.  Managing the pointer is
+     .                  *  the user's responsibility.
+     .                  */
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 void
+     .                 clear() _GLIBCXX_NOEXCEPT
+     2 ( 0.00%)        { _M_erase_at_end(this->_M_impl._M_start); }
+     .           
+     .               private:
+     .                 // RAII guard for allocated storage.
+     .                 struct _Guard_alloc
+     .                 {
+     .           	pointer _M_storage;	    // Storage to deallocate
+     .           	size_type _M_len;
+     .           	_Base& _M_vect;
+-- line 1872 ----------------------------------------
+-- line 1874 ----------------------------------------
+     .           	_GLIBCXX20_CONSTEXPR
+     .           	_Guard_alloc(pointer __s, size_type __l, _Base& __vect)
+     .           	: _M_storage(__s), _M_len(__l), _M_vect(__vect)
+     .           	{ }
+     .           
+     .           	_GLIBCXX20_CONSTEXPR
+     .           	~_Guard_alloc()
+     .           	{
+    16 ( 0.00%)  	  if (_M_storage)
+     .           	    _M_vect._M_deallocate(_M_storage, _M_len);
+     .           	}
+     .           
+     .           	_GLIBCXX20_CONSTEXPR
+     .           	pointer
+     .           	_M_release()
+     .           	{
+     .           	  pointer __res = _M_storage;
+-- line 1890 ----------------------------------------
+-- line 2191 ----------------------------------------
+     .                 { return _M_insert_rval(__position, std::move(__v)); }
+     .           #endif
+     .           
+     .                 // Called by _M_fill_insert, _M_insert_aux etc.
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 size_type
+     .                 _M_check_len(size_type __n, const char* __s) const
+     .                 {
+   126 ( 0.00%)  	if (max_size() - size() < __n)
+     .           	  __throw_length_error(__N(__s));
+     .           
+    27 ( 0.00%)  	const size_type __len = size() + (std::max)(size(), __n);
+    54 ( 0.00%)  	return (__len < size() || __len > max_size()) ? max_size() : __len;
+     .                 }
+     .           
+     .                 // Called by constructors to check initial size.
+     .                 static _GLIBCXX20_CONSTEXPR size_type
+     .                 _S_check_init_len(size_type __n, const allocator_type& __a)
+     .                 {
+     .           	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+     .           	  __throw_length_error(
+-- line 2211 ----------------------------------------
+-- line 2228 ----------------------------------------
+     .                 // Internal erase functions follow.
+     .           
+     .                 // Called by erase(q1,q2), clear(), resize(), _M_fill_assign,
+     .                 // _M_assign_aux.
+     .                 _GLIBCXX20_CONSTEXPR
+     .                 void
+     .                 _M_erase_at_end(pointer __pos) _GLIBCXX_NOEXCEPT
+     .                 {
+     3 ( 0.00%)  	if (size_type __n = this->_M_impl._M_finish - __pos)
+     .           	  {
+     .           	    std::_Destroy(__pos, this->_M_impl._M_finish,
+     .           			  _M_get_Tp_allocator());
+     .           	    this->_M_impl._M_finish = __pos;
+     .           	    _GLIBCXX_ASAN_ANNOTATE_SHRINK(__n);
+     .           	  }
+     .                 }
+     .           
+-- line 2244 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/stl_tree.h
+--------------------------------------------------------------------------------
+Ir                  
+
+-- line 111 ----------------------------------------
+         .               _Rb_tree_color	_M_color;
+         .               _Base_ptr		_M_parent;
+         .               _Base_ptr		_M_left;
+         .               _Base_ptr		_M_right;
+         .           
+         .               static _Base_ptr
+         .               _S_minimum(_Base_ptr __x) _GLIBCXX_NOEXCEPT
+         .               {
+24,060,090 ( 0.33%)        while (__x->_M_left != 0) __x = __x->_M_left;
+         .                 return __x;
+         .               }
+         .           
+         .               static _Base_ptr
+         .               _S_maximum(_Base_ptr __x) _GLIBCXX_NOEXCEPT
+         .               {
+28,116,177 ( 0.38%)        while (__x->_M_right != 0) __x = __x->_M_right;
+         .                 return __x;
+         .               }
+         .           
+         .               // This is not const-correct, but it's only used in a const access path
+         .               // by std::_Rb_tree::_M_end() where the pointer is used to initialize a
+         .               // const_iterator and so constness is restored.
+         .               _Base_ptr
+         .               _M_base_ptr() const _GLIBCXX_NOEXCEPT
+-- line 134 ----------------------------------------
+-- line 165 ----------------------------------------
+         .             // Helper type to manage default initialization of node count and header.
+         .             struct _Rb_tree_header
+         .             {
+         .               _Rb_tree_node_base	_M_header;
+         .               size_t		_M_node_count; // Keeps track of size of tree.
+         .           
+         .               _Rb_tree_header() _GLIBCXX_NOEXCEPT
+         .               {
+ 8,044,016 ( 0.11%)        _M_header._M_color = _S_red;
+         .                 _M_reset();
+         .               }
+         .           
+         .           #if __cplusplus >= 201103L
+         .               _Rb_tree_header(_Rb_tree_header&& __x) noexcept
+         .               {
+         .                 if (__x._M_header._M_parent != nullptr)
+         .           	_M_move_data(__x);
+-- line 181 ----------------------------------------
+-- line 198 ----------------------------------------
+         .                 _M_node_count = __from._M_node_count;
+         .           
+         .                 __from._M_reset();
+         .               }
+         .           
+         .               void
+         .               _M_reset()
+         .               {
+ 4,030,016 ( 0.06%)        _M_header._M_parent = 0;
+     2,004 ( 0.00%)        _M_header._M_left = &_M_header;
+ 4,026,011 ( 0.06%)        _M_header._M_right = &_M_header;
+     2,001 ( 0.00%)        _M_node_count = 0;
+         .               }
+         .             };
+         .           
+         .             template<typename _Val>
+         .               struct _Rb_tree_node : public _Rb_tree_node_base
+         .               {
+         .           #if __cplusplus < 201103L
+         .                 _Val _M_value_field;
+-- line 217 ----------------------------------------
+-- line 394 ----------------------------------------
+         .           
+         .                 pointer
+         .                 operator->() const _GLIBCXX_NOEXCEPT
+         .                 { return static_cast<_Node_ptr>(_M_node)->_M_valptr(); }
+         .           
+         .                 _Rb_tree_iterator&
+         .                 operator++() _GLIBCXX_NOEXCEPT
+         .                 {
+   617,206 ( 0.01%)  	_M_node = _Rb_tree_increment(_M_node);
+2,036,990,024 (27.85%)  => /usr/include/c++/15/bits/stl_tree.h:Tarjan::tarjan(unsigned int)'2 (2,000x)
+4,077,798,588 (55.75%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&)'2 (4,000x)
+    68,000 ( 0.00%)  => ???:std::_Rb_tree_increment(std::_Rb_tree_node_base*) (6,000x)
+         .           	return *this;
+         .                 }
+         .           
+         .                 _Rb_tree_iterator
+         .                 operator++(int) _GLIBCXX_NOEXCEPT
+         .                 {
+         .           	_Rb_tree_iterator __tmp = *this;
+         .           	_M_node = _Rb_tree_increment(_M_node);
+-- line 410 ----------------------------------------
+-- line 422 ----------------------------------------
+         .                 operator--(int) _GLIBCXX_NOEXCEPT
+         .                 {
+         .           	_Rb_tree_iterator __tmp = *this;
+         .           	_M_node = _Rb_tree_decrement(_M_node);
+         .           	return __tmp;
+         .                 }
+         .           
+         .                 friend bool
+     4,001 ( 0.00%)        operator==(const _Rb_tree_iterator& __x,
+         .           		 const _Rb_tree_iterator& __y) _GLIBCXX_NOEXCEPT
+         .                 { return __x._M_node == __y._M_node; }
+         .           
+         .           #if ! __cpp_lib_three_way_comparison
+         .                 friend bool
+         .                 operator!=(const _Rb_tree_iterator& __x,
+         .           		 const _Rb_tree_iterator& __y) _GLIBCXX_NOEXCEPT
+         .                 { return __x._M_node != __y._M_node; }
+-- line 438 ----------------------------------------
+-- line 685 ----------------------------------------
+         .                 typedef _Rb_tree_const_iterator<_Val>	_Const_iterator;
+         .           
+         .                 __attribute__((__nonnull__))
+         .                 static void
+         .                 _S_insert_and_rebalance(const bool __insert_left,
+         .           			      _Node_base* __x, _Node_base* __p,
+         .           			      _Node_base& __header) _GLIBCXX_USE_NOEXCEPT
+         .                 {
+   334,031 ( 0.00%)  	return _Rb_tree_insert_and_rebalance(__insert_left, __x, __p, __header);
+   148,000 ( 0.00%)  => ???:std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&) (4,000x)
+    48,000 ( 0.00%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)'2 (4,000x)
+         .                 }
+         .           
+         .                 __attribute__((__nonnull__,__returns_nonnull__))
+         .                 static _Node_base*
+         .                 _S_rebalance_for_erase(_Node_base* const __z,
+         .           			     _Node_base& __header) _GLIBCXX_USE_NOEXCEPT
+         .                 { return _Rb_tree_rebalance_for_erase(__z, __header); }
+         .               };
+-- line 701 ----------------------------------------
+-- line 1039 ----------------------------------------
+         .                 typedef typename _Node_traits::_Node_ptr	_Node_ptr;
+         .           
+         .               private:
+         .                 // Functor recycling a pool of nodes and using allocation once the pool
+         .                 // is empty.
+         .                 struct _Reuse_or_alloc_node
+         .                 {
+         .           	_Reuse_or_alloc_node(_Rb_tree& __t)
+     2,000 ( 0.00%)  	: _M_root(__t._M_root()), _M_nodes(__t._M_rightmost()), _M_t(__t)
+         .           	{
+     2,000 ( 0.00%)  	  if (_M_root)
+         .           	    {
+         .           	      _M_root->_M_parent = _Base_ptr();
+         .           
+         .           	      if (_M_nodes->_M_left)
+         .           		_M_nodes = _M_nodes->_M_left;
+         .           	    }
+         .           	  else
+     2,000 ( 0.00%)  	    _M_nodes = _Base_ptr();
+         .           	}
+         .           
+         .           #if __cplusplus >= 201103L
+         .           	_Reuse_or_alloc_node(const _Reuse_or_alloc_node&) = delete;
+         .           #endif
+         .           
+         .           	~_Reuse_or_alloc_node()
+         .           	{
+-- line 1065 ----------------------------------------
+-- line 1280 ----------------------------------------
+         .           	{
+         .           #if __cplusplus >= 201103L
+         .           	  using _Vp = __conditional_t<_MoveValue,
+         .           				      value_type&&,
+         .           				      const value_type&>;
+         .           #endif
+         .           	  _Node_ptr __tmp
+         .           	    = __node_gen(_GLIBCXX_FORWARD(_Vp, *__x->_M_valptr()));
+32,012,000 ( 0.44%)  	  __tmp->_M_color = __x->_M_color;
+18,011,003 ( 0.25%)  	  __tmp->_M_left = __tmp->_M_right = _Base_ptr();
+         .           	  return __tmp;
+         .           	}
+         .           
+         .               protected:
+         .                 typedef typename _Node_traits::_Header_t		_Header_t;
+         .           
+         .           #if _GLIBCXX_INLINE_VERSION
+         .                 template<typename _Key_compare>
+-- line 1297 ----------------------------------------
+-- line 1350 ----------------------------------------
+         .           
+         .               protected:
+         .                 _Base_ptr&
+         .                 _M_root() _GLIBCXX_NOEXCEPT
+         .                 { return this->_M_impl._M_header._M_parent; }
+         .           
+         .                 _Base_ptr
+         .                 _M_root() const _GLIBCXX_NOEXCEPT
+ 6,017,000 ( 0.08%)        { return this->_M_impl._M_header._M_parent; }
+         .           
+         .                 _Base_ptr&
+         .                 _M_leftmost() _GLIBCXX_NOEXCEPT
+         .                 { return this->_M_impl._M_header._M_left; }
+         .           
+         .                 _Base_ptr
+         .                 _M_leftmost() const _GLIBCXX_NOEXCEPT
+         .                 { return this->_M_impl._M_header._M_left; }
+-- line 1366 ----------------------------------------
+-- line 1370 ----------------------------------------
+         .                 { return this->_M_impl._M_header._M_right; }
+         .           
+         .                 _Base_ptr
+         .                 _M_rightmost() const _GLIBCXX_NOEXCEPT
+         .                 { return this->_M_impl._M_header._M_right; }
+         .           
+         .                 _Base_ptr
+         .                 _M_begin() const _GLIBCXX_NOEXCEPT
+   114,013 ( 0.00%)        { return this->_M_impl._M_header._M_parent; }
+         .           
+         .                 _Node_ptr
+         .                 _M_begin_node() const _GLIBCXX_NOEXCEPT
+         .                 {
+ 4,002,012 ( 0.05%)  	_Base_ptr __begin = this->_M_impl._M_header._M_parent;
+         .           	return __begin
+         .           	  ? static_cast<_Node&>(*__begin)._M_node_ptr()
+         .           	  : _Node_ptr();
+         .                 }
+         .           
+         .                 _Base_ptr
+         3 ( 0.00%)        _M_end() const _GLIBCXX_NOEXCEPT
+    86,009 ( 0.00%)        { return this->_M_impl._M_header._M_base_ptr(); }
+         .           
+         .                 static const _Key&
+         .                 _S_key(const _Node& __node)
+         .                 {
+         .           #if __cplusplus >= 201103L
+         .           	// If we're asking for the key we're presumably using the comparison
+         .           	// object, and so this is a good place to sanity check it.
+         .           	static_assert(__is_invocable<_Compare&, const _Key&, const _Key&>{},
+-- line 1399 ----------------------------------------
+-- line 1420 ----------------------------------------
+         .                 _S_key(_Node_ptr __x)
+         .                 { return _S_key(*__x); }
+         .           
+         .                 static _Base_ptr
+         .                 _S_left(_Base_ptr __x) _GLIBCXX_NOEXCEPT
+         .                 { return __x->_M_left; }
+         .           
+         .                 static _Node_ptr
+ 8,012,360 ( 0.11%)        _S_left(_Node_ptr __x)
+         .                 {
+32,029,286 ( 0.44%)  	return __x->_M_left
+         .           	  ? static_cast<_Node&>(*__x->_M_left)._M_node_ptr()
+         .           	  : _Node_ptr();
+         .                 }
+         .           
+         .                 static _Base_ptr
+         .                 _S_right(_Base_ptr __x) _GLIBCXX_NOEXCEPT
+ 1,209,744 ( 0.02%)        { return __x->_M_right; }
+         .           
+         .                 static _Node_ptr
+     7,993 ( 0.00%)        _S_right(_Node_ptr __x) _GLIBCXX_NOEXCEPT
+         .                 {
+ 4,015,284 ( 0.05%)  	return __x->_M_right
+         .           	  ? static_cast<_Node&>(*__x->_M_right)._M_node_ptr()
+         .           	  : _Node_ptr();
+         .                 }
+         .           
+         .               public:
+         .                 typedef typename _Node_traits::_Iterator		iterator;
+         .                 typedef typename _Node_traits::_Const_iterator	const_iterator;
+         .           
+-- line 1450 ----------------------------------------
+-- line 1515 ----------------------------------------
+         .           	_Base_ptr
+         .           	_M_copy(_Node_ptr, _Base_ptr, _NodeGen&);
+         .           
+         .                 template<bool _MoveValues, typename _NodeGen>
+         .           	_Base_ptr
+         .           	_M_copy(const _Rb_tree& __x, _NodeGen& __gen)
+         .           	{
+         .           	  _Base_ptr __root =
+ 8,012,012 ( 0.11%)  	    _M_copy<_MoveValues>(__x._M_begin_node(), _M_end(), __gen);
+ 2,084,474 ( 0.03%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0] (1x)
+ 8,004,006 ( 0.11%)  	  _M_leftmost() = _Node_base::_S_minimum(__root);
+ 2,000,003 ( 0.03%)  	  _M_rightmost() = _Node_base::_S_maximum(__root);
+ 6,004,003 ( 0.08%)  	  _M_impl._M_node_count = __x._M_impl._M_node_count;
+         .           	  return __root;
+         .           	}
+         .           
+         .                 _Base_ptr
+         .                 _M_copy(const _Rb_tree& __x)
+         .                 {
+         .           	_Alloc_node __an(*this);
+         .           	return _M_copy<__as_lvalue>(__x, __an);
+-- line 1534 ----------------------------------------
+-- line 1555 ----------------------------------------
+         .           
+         .                 _Rb_tree(const _Compare& __comp,
+         .           	       const allocator_type& __a = allocator_type())
+         .                 : _M_impl(__comp, _Node_allocator(__a)) { }
+         .           
+         .                 _Rb_tree(const _Rb_tree& __x)
+         .                 : _M_impl(__x._M_impl)
+         .                 {
+ 4,016,003 ( 0.05%)  	if (__x._M_root())
+ 4,002,003 ( 0.05%)  	  _M_root() = _M_copy(__x);
+         .                 }
+         .           
+         .           #if __cplusplus >= 201103L
+         .                 _Rb_tree(const allocator_type& __a)
+         .                 : _M_impl(_Node_allocator(__a))
+         .                 { }
+         .           
+         .                 _Rb_tree(const _Rb_tree& __x, const allocator_type& __a)
+-- line 1572 ----------------------------------------
+-- line 1601 ----------------------------------------
+         .           	_Rb_tree(std::declval<_Rb_tree&&>(), std::declval<_Node_allocator&&>(),
+         .           		 std::declval<typename _Node_alloc_traits::is_always_equal>())) )
+         .                 : _Rb_tree(std::move(__x), std::move(__a),
+         .           		 typename _Node_alloc_traits::is_always_equal{})
+         .                 { }
+         .           #endif
+         .           
+         .                 ~_Rb_tree() _GLIBCXX_NOEXCEPT
+    38,282 ( 0.00%)        { _M_erase(_M_begin_node()); }
+         2 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::function<void (Edge&)> >, std::_Select1st<std::pair<unsigned int const, std::function<void (Edge&)> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::function<void (Edge&)> > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::function<void (Edge&)> > >*) [clone .isra.0] (1x)
+         .           
+         .                 _Rb_tree&
+         .                 operator=(const _Rb_tree& __x);
+         .           
+         .                 // Accessors.
+         .                 _Compare
+         .                 key_comp() const
+         .                 { return _M_impl._M_key_compare; }
+         .           
+         .                 iterator
+         .                 begin() _GLIBCXX_NOEXCEPT
+     4,010 ( 0.00%)        { return iterator(this->_M_impl._M_header._M_left); }
+         .           
+         .                 const_iterator
+         .                 begin() const _GLIBCXX_NOEXCEPT
+         .                 { return const_iterator(this->_M_impl._M_header._M_left); }
+         .           
+         .                 iterator
+         .                 end() _GLIBCXX_NOEXCEPT
+         .                 { return iterator(_M_end()); }
+-- line 1629 ----------------------------------------
+-- line 2393 ----------------------------------------
+         .           		     __bool_constant<_Node_alloc_traits::_S_nothrow_move()>());
+         .                 return *this;
+         .               }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               template<typename _Iterator>
+         .                 void
+    20,000 ( 0.00%)        _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .                 _M_assign_unique(_Iterator __first, _Iterator __last)
+         .                 {
+         .           	_Reuse_or_alloc_node __roan(*this);
+         .           	_M_impl._M_reset();
+     6,000 ( 0.00%)  	for (; __first != __last; ++__first)
+    14,000 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:void std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_assign_unique<std::pair<unsigned int const, unsigned int> const*>(std::pair<unsigned int const, unsigned int> const*, std::pair<unsigned int const, unsigned int> const*)'2 (2,000x)
+         .           	  _M_insert_unique_(end(), *__first, __roan);
+    14,000 ( 0.00%)        }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               template<typename _Iterator>
+         .                 void
+         .                 _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .                 _M_assign_equal(_Iterator __first, _Iterator __last)
+         .                 {
+-- line 2416 ----------------------------------------
+-- line 2534 ----------------------------------------
+         .           	}
+         .                 return _M_insert_lower(__y, _GLIBCXX_FORWARD(_Arg, __v));
+         .               }
+         .           
+         .             template<typename _Key, typename _Val, typename _KoV,
+         .           	   typename _Compare, typename _Alloc>
+         .               template<bool _MoveValues, typename _NodeGen>
+         .                 typename _Rb_tree<_Key, _Val, _KoV, _Compare, _Alloc>::_Base_ptr
+62,038,024 ( 0.85%)        _Rb_tree<_Key, _Val, _KoV, _Compare, _Alloc>::
+         .                 _M_copy(_Node_ptr __x, _Base_ptr __p, _NodeGen& __node_gen)
+         .                 {
+         .           	// Structural copy. __x and __p must be non-null.
+         .           	_Node_ptr __top = _M_clone_node<_MoveValues>(__x, __node_gen);
+         .           	_Base_ptr __top_base = __top->_M_base_ptr();
+         .           	__top->_M_parent = __p;
+         .           
+         .           	__try
+         .           	  {
+20,010,006 ( 0.27%)  	    if (__x->_M_right)
+ 5,003,503 ( 0.07%)  	      __top->_M_right =
+10,007,006 ( 0.14%)  		_M_copy<_MoveValues>(_S_right(__x), __top_base, __node_gen);
+4,166,565,106 (56.96%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0]'2 (2,000x)
+10,005,003 ( 0.14%)  	    __p = __top_base;
+         .           	    __x = _S_left(__x);
+         .           
+18,004,994 ( 0.25%)  	    while (__x)
+ 1,658,714 ( 0.02%)  => /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, Node> >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_Alloc_node&) [clone .isra.0]'2 (1,182x)
+ 1,306,014 ( 0.02%)  => /usr/include/c++/15/bits/new_allocator.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, Node> >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_Alloc_node&) [clone .isra.0] (315x)
+         .           	      {
+         .           		_Base_ptr __y =
+         .           		  _M_clone_node<_MoveValues>(__x, __node_gen)->_M_base_ptr();
+ 6,000,997 ( 0.08%)  		__p->_M_left = __y;
+ 6,000,997 ( 0.08%)  		__y->_M_parent = __p;
+12,001,994 ( 0.16%)  		if (__x->_M_right)
+ 2,998,491 ( 0.04%)  		  __y->_M_right = _M_copy<_MoveValues>(_S_right(__x),
+14,709,787,923 (201.1%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0]'2 (998,000x)
+         .           						       __y, __node_gen);
+         .           		__p = __y;
+         .           		__x = _S_left(__x);
+         .           	      }
+         .           	  }
+         .           	__catch(...)
+         .           	  {
+         .           	    _M_erase(__top);
+         .           	    __throw_exception_again;
+         .           	  }
+         .           	return __top_base;
+52,033,021 ( 0.71%)        }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               void
+30,042,450 ( 0.41%)      _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .               _M_erase(_Node_ptr __x)
+         .               {
+         .                 // Erase without rebalancing.
+20,065,963 ( 0.27%)        while (__x)
+         .           	{
+14,030,064 ( 0.19%)  	  _M_erase(_S_right(__x));
+ 1,017,497 ( 0.01%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*) [clone .isra.0] (1x)
+   765,049 ( 0.01%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, Edge>, std::_Select1st<std::pair<unsigned int const, Edge> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, Edge> >*) [clone .isra.0] (1x)
+       256 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*) [clone .isra.0] (1x)
+         .           	  _Node_ptr __y = _S_left(__x);
+         .           	  _M_drop_node(__x);
+         .           	  __x = __y;
+         .           	}
+ 6,041,408 ( 0.08%)      }
+ 1,348,204 ( 0.02%)  => /usr/include/c++/15/bits/stl_tree.h:Tarjan::~Tarjan()'2 (2x)
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               typename _Rb_tree<_Key, _Val, _KeyOfValue,
+         .           		      _Compare, _Alloc>::_Base_ptr
+         .               _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .               _M_lower_bound(_Base_ptr __x, _Base_ptr __y,
+         .           		   const _Key& __k) const
+         .               {
+ 1,420,772 ( 0.02%)        while (__x)
+62,339,975,509 (852.2%)  => /usr/include/c++/15/bits/stl_map.h:Tarjan::tarjan(unsigned int)'2 (11x)
+ 3,629,232 ( 0.05%)  	if (!_M_impl._M_key_compare(_S_key(__x), __k))
+   784,174 ( 0.01%)  	  __y = __x, __x = _S_left(__x);
+         .           	else
+   817,657 ( 0.01%)  	  __x = _S_right(__x);
+         .                 return __y;
+         .               }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               typename _Rb_tree<_Key, _Val, _KeyOfValue,
+         .           		      _Compare, _Alloc>::_Base_ptr
+         .               _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+-- line 2615 ----------------------------------------
+-- line 2729 ----------------------------------------
+         .           			   _Compare, _Alloc>::_Base_ptr>
+         .               _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .               _M_get_insert_unique_pos(const key_type& __k)
+         .               {
+         .                 typedef pair<_Base_ptr, _Base_ptr> _Res;
+         .                 _Base_ptr __x = _M_begin();
+         .                 _Base_ptr __y = _M_end();
+         .                 bool __comp = true;
+     4,016 ( 0.00%)        while (__x)
+         8 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, bool>, std::_Select1st<std::pair<unsigned int const, bool> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, bool> > >::_M_get_insert_unique_pos(unsigned int const&) [clone .isra.0]'2 (1x)
+         .           	{
+         .           	  __y = __x;
+         .           	  __comp = _M_impl._M_key_compare(__k, _S_key(__x));
+         .           	  __x = __comp ? _S_left(__x) : _S_right(__x);
+         .           	}
+         .                 iterator __j = iterator(__y);
+         .                 if (__comp)
+         .           	{
+     4,016 ( 0.00%)  	  if (__j == begin())
+         .           	    return _Res(__x, __y);
+         .           	  else
+         .           	    --__j;
+         .           	}
+         .                 if (_M_impl._M_key_compare(_S_key(__j._M_node), __k))
+         .           	return _Res(__x, __y);
+         .                 return _Res(__j._M_node, _Base_ptr());
+     8,032 ( 0.00%)      }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               pair<typename _Rb_tree<_Key, _Val, _KeyOfValue,
+         .           			   _Compare, _Alloc>::_Base_ptr,
+         .           	 typename _Rb_tree<_Key, _Val, _KeyOfValue,
+         .           			   _Compare, _Alloc>::_Base_ptr>
+         .               _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+-- line 2762 ----------------------------------------
+-- line 2831 ----------------------------------------
+         .           			   _Compare, _Alloc>::_Base_ptr>
+         .               _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .               _M_get_insert_hint_unique_pos(const_iterator __position,
+         .           				  const key_type& __k)
+         .               {
+         .                 typedef pair<_Base_ptr, _Base_ptr> _Res;
+         .           
+         .                 // end()
+    36,002 ( 0.00%)        if (__position._M_node == _M_end())
+         .           	{
+         .           	  if (size() > 0
+   165,965 ( 0.00%)  	      && _M_impl._M_key_compare(_S_key(_M_rightmost()), __k))
+   589,640 ( 0.01%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_iterator<std::pair<unsigned int const, Edge> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, Edge>, std::_Select1st<std::pair<unsigned int const, Edge> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge> > >::_M_emplace_hint_unique<unsigned int&, Edge>(std::_Rb_tree_const_iterator<std::pair<unsigned int const, Edge> >, unsigned int&, Edge&&)'2 (5,999x)
+   195,837 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_iterator<std::pair<unsigned int const, Node> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_M_emplace_hint_unique<unsigned int&, Node>(std::_Rb_tree_const_iterator<std::pair<unsigned int const, Node> >, unsigned int&, Node&&)'2 (1,999x)
+         .           	    return _Res(_Base_ptr(), _M_rightmost());
+         .           	  else
+         .           	    return _M_get_insert_unique_pos(__k);
+         .           	}
+         .                 else if (_M_impl._M_key_compare(__k, _S_key(__position._M_node)))
+         .           	{
+         .           	  // First, try before...
+         .           	  iterator __before(__position._M_node);
+-- line 2850 ----------------------------------------
+-- line 2853 ----------------------------------------
+         .           	  else if (_M_impl._M_key_compare(_S_key((--__before)._M_node), __k))
+         .           	    {
+         .           	      if (!_S_right(__before._M_node))
+         .           		return _Res(_Base_ptr(), __before._M_node);
+         .           	      else
+         .           		return _Res(__position._M_node, __position._M_node);
+         .           	    }
+         .           	  else
+        18 ( 0.00%)  	    return _M_get_insert_unique_pos(__k);
+        11 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, bool>, std::_Select1st<std::pair<unsigned int const, bool> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, bool> > >::_M_get_insert_unique_pos(unsigned int const&) [clone .isra.0] (1x)
+         .           	}
+         .                 else if (_M_impl._M_key_compare(_S_key(__position._M_node), __k))
+         .           	{
+         .           	  // ... then try after.
+         .           	  iterator __after(__position._M_node);
+         .           	  if (__position._M_node == _M_rightmost())
+         .           	    return _Res(_Base_ptr(), _M_rightmost());
+         .           	  else if (_M_impl._M_key_compare(__k, _S_key((++__after)._M_node)))
+         .           	    {
+         .           	      if (!_S_right(__position._M_node))
+         .           		return _Res(_Base_ptr(), __position._M_node);
+         .           	      else
+         .           		return _Res(__after._M_node, __after._M_node);
+         .           	    }
+         .           	  else
+    22,036 ( 0.00%)  	    return _M_get_insert_unique_pos(__k);
+        33 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, int>, std::_Select1st<std::pair<unsigned int const, int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, int> > >::_M_get_insert_unique_pos(unsigned int const&) [clone .isra.0] (3x)
+        11 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<int, std::pair<int const, std::vector<unsigned int, std::allocator<unsigned int> > >, std::_Select1st<std::pair<int const, std::vector<unsigned int, std::allocator<unsigned int> > > >, std::less<int>, std::allocator<std::pair<int const, std::vector<unsigned int, std::allocator<unsigned int> > > > >::_M_get_insert_unique_pos(int const&) [clone .isra.0] (1x)
+         .           	}
+         .                 else
+         .           	// Equivalent keys.
+         .           	return _Res(__position._M_node, _Base_ptr());
+         .               }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+-- line 2885 ----------------------------------------
+-- line 2989 ----------------------------------------
+         .           
+         .           	return _M_insert_equal_lower(_GLIBCXX_FORWARD(_Arg, __v));
+         .                 }
+         .           
+         .           #if __cplusplus >= 201103L
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               auto
+    72,000 ( 0.00%)      _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .               _M_insert_node(_Base_ptr __x, _Base_ptr __p, _Node_ptr __z)
+         .               -> iterator
+         .               {
+    26,000 ( 0.00%)        bool __insert_left = (__x || __p == _M_end()
+    85,995 ( 0.00%)  			    || _M_impl._M_key_compare(_S_key(__z),
+       252 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)'2 (4x)
+         .           						      _S_key(__p)));
+         .           
+     6,000 ( 0.00%)        _Base_ptr __base_z = __z->_M_base_ptr();
+         .                 _Node_traits::_S_insert_and_rebalance
+         .           	(__insert_left, __base_z, __p, this->_M_impl._M_header);
+         .                 ++_M_impl._M_node_count;
+         .                 return iterator(__base_z);
+         .               }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+-- line 3013 ----------------------------------------
+-- line 3072 ----------------------------------------
+         .           	auto __res = _M_get_insert_equal_pos(__z._M_key());
+         .           	return __z._M_insert(__res);
+         .                 }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               template<typename... _Args>
+         .                 auto
+   142,000 ( 0.00%)        _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .                 _M_emplace_hint_unique(const_iterator __pos, _Args&&... __args)
+         .                 -> iterator
+         .                 {
+         .           	_Auto_node __z(*this, std::forward<_Args>(__args)...);
+         .           	auto __res = _M_get_insert_hint_unique_pos(__pos, __z._M_key());
+     2,008 ( 0.00%)  	if (__res.second)
+         .           	  return __z._M_insert(__res);
+         .           	return iterator(__res.first);
+    49,975 ( 0.00%)        }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               template<typename... _Args>
+         .                 auto
+         .                 _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .                 _M_emplace_hint_equal(const_iterator __pos, _Args&&... __args)
+         .                 -> iterator
+-- line 3097 ----------------------------------------
+-- line 3146 ----------------------------------------
+         .           	   typename _Compare, typename _Alloc>
+         .               typename _Rb_tree<_Key, _Val, _KeyOfValue,
+         .           		      _Compare, _Alloc>::iterator
+         .               _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .               find(const _Key& __k)
+         .               {
+         .                 iterator __j(_M_lower_bound(_M_begin(), _M_end(), __k));
+         .                 return (__j == end()
+    56,000 ( 0.00%)  	      || _M_impl._M_key_compare(__k,
+    35,998 ( 0.00%)  					_S_key(__j._M_node))) ? end() : __j;
+         .               }
+         .           
+         .             template<typename _Key, typename _Val, typename _KeyOfValue,
+         .           	   typename _Compare, typename _Alloc>
+         .               typename _Rb_tree<_Key, _Val, _KeyOfValue,
+         .           		      _Compare, _Alloc>::const_iterator
+         .               _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>::
+         .               find(const _Key& __k) const
+-- line 3163 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp
+--------------------------------------------------------------------------------
+  No information has been collected for /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp
+--------------------------------------------------------------------------------
+  No information has been collected for /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/basic_string.h
+--------------------------------------------------------------------------------
+Ir          
+
+-- line 197 ----------------------------------------
+ .                 struct _Alloc_hider : allocator_type // TODO check __is_final
+ .                 {
+ .           #if __cplusplus < 201103L
+ .           	_Alloc_hider(pointer __dat, const _Alloc& __a = _Alloc())
+ .           	: allocator_type(__a), _M_p(__dat) { }
+ .           #else
+ .           	_GLIBCXX20_CONSTEXPR
+ .           	_Alloc_hider(pointer __dat, const _Alloc& __a)
+ 2 ( 0.00%)  	: allocator_type(__a), _M_p(__dat) { }
+ .           
+ .           	_GLIBCXX20_CONSTEXPR
+ .           	_Alloc_hider(pointer __dat, _Alloc&& __a = _Alloc())
+ .           	: allocator_type(std::move(__a)), _M_p(__dat) { }
+ .           #endif
+ .           
+ .           	pointer _M_p; // The actual data.
+ .                 };
+-- line 213 ----------------------------------------
+-- line 226 ----------------------------------------
+ .                 _GLIBCXX20_CONSTEXPR
+ .                 void
+ .                 _M_data(pointer __p)
+ .                 { _M_dataplus._M_p = __p; }
+ .           
+ .                 _GLIBCXX20_CONSTEXPR
+ .                 void
+ .                 _M_length(size_type __length)
+ 2 ( 0.00%)        { _M_string_length = __length; }
+ .           
+ .                 _GLIBCXX20_CONSTEXPR
+ .                 pointer
+ .                 _M_data() const
+ .                 { return _M_dataplus._M_p; }
+ .           
+ .                 _GLIBCXX20_CONSTEXPR
+ .                 pointer
+ .                 _M_local_data()
+ .                 {
+ .           #if __cplusplus >= 201103L
+ 2 ( 0.00%)  	return std::pointer_traits<pointer>::pointer_to(*_M_local_buf);
+ .           #else
+ .           	return pointer(_M_local_buf);
+ .           #endif
+ .                 }
+ .           
+ .                 _GLIBCXX20_CONSTEXPR
+ .                 const_pointer
+ .                 _M_local_data() const
+-- line 254 ----------------------------------------
+-- line 698 ----------------------------------------
+ .                  *  @param  __a  Allocator to use (default is default allocator).
+ .                  */
+ .           #if __cpp_deduction_guides && ! defined _GLIBCXX_DEFINING_STRING_INSTANTIATIONS
+ .                 // _GLIBCXX_RESOLVE_LIB_DEFECTS
+ .                 // 3076. basic_string CTAD ambiguity
+ .                 template<typename = _RequireAllocator<_Alloc>>
+ .           #endif
+ .                 _GLIBCXX20_CONSTEXPR
+24 ( 0.00%)        basic_string(const _CharT* __s, const _Alloc& __a = _Alloc())
+ .                 : _M_dataplus(_M_local_data(), __a)
+ .                 {
+ .           	// NB: Not required, but considered best practice.
+ 2 ( 0.00%)  	if (__s == 0)
+ .           	  std::__throw_logic_error(__N("basic_string: "
+ .           				       "construction from null is not valid"));
+ .           	const _CharT* __end = __s + traits_type::length(__s);
+ .           	_M_construct(__s, __end, forward_iterator_tag());
+24 ( 0.00%)        }
+ .           
+ .                 /**
+ .                  *  @brief  Construct string as multiple characters.
+ .                  *  @param  __n  Number of characters.
+ .                  *  @param  __c  Character to use.
+ .                  *  @param  __a  Allocator to use (default is default allocator).
+ .                  */
+ .           #if __cpp_deduction_guides && ! defined _GLIBCXX_DEFINING_STRING_INSTANTIATIONS
+-- line 723 ----------------------------------------
+-- line 888 ----------------------------------------
+ .           	: basic_string(__sv_wrapper(_S_to_string_view(__t)), __a) { }
+ .           #endif // C++17
+ .           
+ .                 /**
+ .                  *  @brief  Destroy the string instance.
+ .                  */
+ .                 _GLIBCXX20_CONSTEXPR
+ .                 ~basic_string()
+16 ( 0.00%)        { _M_dispose(); }
+7,310,916,588 (99.94%)  => /home/david/vs-algovision/callgrind/profile_algorithms.cpp:makeGraph(unsigned int) (1x)
+ 6 ( 0.00%)  => ???:std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() (1x)
+ .           
+ .                 /**
+ .                  *  @brief  Assign the value of @a str to this string.
+ .                  *  @param  __str  Source string.
+ .                  */
+ .                 _GLIBCXX20_CONSTEXPR
+ .                 basic_string&
+ .                 operator=(const basic_string& __str)
+-- line 904 ----------------------------------------
+-- line 1157 ----------------------------------------
+ .               public:
+ .                 // Capacity:
+ .                 ///  Returns the number of characters in the string, not including any
+ .                 ///  null-termination.
+ .                 _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
+ .                 size_type
+ .                 size() const _GLIBCXX_NOEXCEPT
+ .                 {
+ 1 ( 0.00%)  	size_type __sz = _M_string_length;
+ .           	if (__sz > max_size ())
+ .           	  __builtin_unreachable ();
+ .           	return __sz;
+ .                 }
+ .           
+ .                 ///  Returns the number of characters in the string, not including any
+ .                 ///  null-termination.
+ .                 _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
+-- line 1173 ----------------------------------------
+-- line 4058 ----------------------------------------
+ .              */
+ .             template<typename _CharT, typename _Traits, typename _Alloc>
+ .               _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
+ .               inline bool
+ .               operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+ .           	       const _CharT* __rhs)
+ .               {
+ .                 return __lhs.size() == _Traits::length(__rhs)
+10 ( 0.00%)  	       && !_Traits::compare(__lhs.data(), __rhs, __lhs.size());
+ .               }
+ .           
+ .           #if __cpp_lib_three_way_comparison
+ .             /**
+ .              *  @brief  Three-way comparison of a string and a C string.
+ .              *  @param __lhs  A string.
+ .              *  @param __rhs  A null-terminated string.
+ .              *  @return  A value indicating whether `__lhs` is less than, equal to,
+-- line 4074 ----------------------------------------
+-- line 4364 ----------------------------------------
+ .              */
+ .             template<typename _CharT, typename _Traits, typename _Alloc>
+ .               inline basic_ostream<_CharT, _Traits>&
+ .               operator<<(basic_ostream<_CharT, _Traits>& __os,
+ .           	       const basic_string<_CharT, _Traits, _Alloc>& __str)
+ .               {
+ .                 // _GLIBCXX_RESOLVE_LIB_DEFECTS
+ .                 // 586. string inserter not a formatted function
+ 8 ( 0.00%)        return __ostream_insert(__os, __str.data(), __str.size());
+3,973,145 ( 0.05%)  => ???:std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long) (1x)
+ .               }
+ .           
+ .             /**
+ .              *  @brief  Read a line from stream into a string.
+ .              *  @param __is  Input stream.
+ .              *  @param __str  Buffer to store into.
+ .              *  @param __delim  Character marking end of line.
+ .              *  @return  Reference to the input stream.
+-- line 4380 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp
+--------------------------------------------------------------------------------
+Ir              
+
+     .           #include "Tarjan.h"
+     .           
+    20 ( 0.00%)  Tarjan::Tarjan(const std::shared_ptr<Graph> g) : Algorithm(g) {
+    19 ( 0.00%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Algorithm.cpp:Algorithm::Algorithm(std::shared_ptr<Graph>) (1x)
+    12 ( 0.00%)  }
+     .           
+    11 ( 0.00%)  std::optional<AlgorithmError> Tarjan::checkConditions() const {
+     5 ( 0.00%)      if(m_graph == nullptr || m_graph->getNodes().empty()) {
+1,045,737 ( 0.01%)  => /usr/include/c++/15/bits/stl_tree.h:Graph::getNodes() const (1x)
+     .                   return AlgorithmError {AlgorithmErrorType::GraphNotInitialized,
+     .                                          "Graph is not initialized or empty."};
+     .               }
+     .           
+     4 ( 0.00%)      if(!m_graph->isDirected()) {
+     2 ( 0.00%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:WeightedDirectedGraph::isDirected() const (1x)
+     .                   return AlgorithmError {AlgorithmErrorType::GraphTypeInvalid, "Graph type is invalid."};
+     .               }
+     .           
+     3 ( 0.00%)      return std::nullopt;
+    12 ( 0.00%)  }
+     .           
+    12 ( 0.00%)  std::optional<AlgorithmError> Tarjan::execute(unsigned, unsigned) {
+     2 ( 0.00%)      if(auto err = checkConditions()) {
+7,296,833,407 (99.75%)  => AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::checkConditions() const (1x)
+     .                   return err;
+     .               }
+     .           
+     3 ( 0.00%)      clearSteps();
+     6 ( 0.00%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::clearSteps() (1x)
+     .           
+     2 ( 0.00%)      init();
+7,295,787,640 (99.74%)  => AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::init() (1x)
+     .           
+     4 ( 0.00%)      auto nodes = m_graph->getNodes();
+7,290,987,326 (99.67%)  => /usr/include/c++/15/bits/stl_tree.h:Graph::getNodes() const (1x)
+     7 ( 0.00%)      for(const auto& [id, node]: nodes) {
+ 3,000 ( 0.00%)          if(m_components[id] == -1) {
+     4 ( 0.00%)              tarjan(id);
+7,290,444,382 (99.66%)  => AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::tarjan(unsigned int) (1x)
+     .                   }
+     .               }
+     .           
+     .               std::map<int, std::vector<unsigned>> comps;
+     .               for(const auto& [nodeId, compId]: m_components) {
+     .                   comps[compId].emplace_back(nodeId);
+     .               }
+     .           
+     .               return std::nullopt;
+    13 ( 0.00%)  }
+     .           
+32,000 ( 0.00%)  void Tarjan::tarjan(unsigned nodeId) {
+10,000 ( 0.00%)      m_incomingNumbering[nodeId] = m_lowLink[nodeId] = m_arrivalTime++;
+     .               {
+ 6,000 ( 0.00%)          AlgorithmStep s;
+ 4,000 ( 0.00%)          s.m_type = StepType::VisitNode;
+ 2,000 ( 0.00%)          s.m_node = nodeId;
+ 6,000 ( 0.00%)          addStep(s);
+62,336,370,728 (852.2%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&)'2 (1,999x)
+6,245,334,863 (85.38%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&) (1x)
+     .               }
+     .               {
+ 6,000 ( 0.00%)          AlgorithmStep s;
+ 4,000 ( 0.00%)          s.m_type = StepType::ProcessNode;
+ 6,000 ( 0.00%)          s.m_node = nodeId;
+ 6,000 ( 0.00%)          addStep(s);
+6,245,334,353 (85.38%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&)'2 (1x)
+     .               }
+     .               {
+ 6,000 ( 0.00%)          AlgorithmStep s;
+ 4,000 ( 0.00%)          s.m_type = StepType::UpdateDistance; // using as "lowlink update"
+ 6,000 ( 0.00%)          s.m_node = nodeId;
+ 6,000 ( 0.00%)          addStep(s);
+6,245,334,084 (85.38%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&)'2 (12x)
+     .               }
+     .               m_tourOrder.push(nodeId);
+ 4,000 ( 0.00%)      m_onStack[nodeId] = true;
+     .           
+ 6,000 ( 0.00%)      auto adjList = m_graph->getAdjacencyList();
+6,241,632,852 (85.33%)  => /usr/include/c++/15/bits/stl_tree.h:Graph::getAdjacencyList() const'2 (1x)
+     .               if(adjList.find(nodeId) != adjList.end()) {
+ 4,000 ( 0.00%)          for(const auto& [_, neighbourId]: adjList[nodeId]) {
+     .                       {
+10,000 ( 0.00%)                  AlgorithmStep s;
+ 4,000 ( 0.00%)                  s.m_type = StepType::ExamineEdge;
+ 8,000 ( 0.00%)                  s.m_from = nodeId;
+ 8,000 ( 0.00%)                  s.m_to   = neighbourId;
+ 6,000 ( 0.00%)                  addStep(s);
+11,011 ( 0.00%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&)'2 (1,001x)
+     .                       }
+18,000 ( 0.00%)              if(m_incomingNumbering[neighbourId] == -1) {
+ 5,997 ( 0.00%)                  tarjan(neighbourId);
+6,276,220,959,868 (85799.5%)  => AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::tarjan(unsigned int)'2 (1,999x)
+ 3,998 ( 0.00%)                  int oldLow        = m_lowLink[nodeId];
+ 1,999 ( 0.00%)                  m_lowLink[nodeId] = std::min(m_lowLink[nodeId], m_lowLink[neighbourId]);
+     .                           if(m_lowLink[nodeId] != oldLow) {
+     .                               AlgorithmStep s;
+     .                               s.m_type = StepType::UpdateDistance; // lowlink update
+     .                               s.m_node = nodeId;
+     .                               addStep(s);
+     .                           }
+ 8,002 ( 0.00%)              } else if(m_onStack[neighbourId]) {
+ 8,002 ( 0.00%)                  int oldLow        = m_lowLink[nodeId];
+ 4,001 ( 0.00%)                  m_lowLink[nodeId] = std::min(m_lowLink[nodeId], m_incomingNumbering[neighbourId]);
+24,000 ( 0.00%)                  if(m_lowLink[nodeId] != oldLow) {
+ 5,997 ( 0.00%)                      AlgorithmStep s;
+ 3,998 ( 0.00%)                      s.m_type = StepType::UpdateDistance; // lowlink update
+ 7,996 ( 0.00%)                      s.m_node = nodeId;
+ 7,996 ( 0.00%)                      addStep(s);
+1,019,818 ( 0.01%)  => /usr/include/c++/15/bits/stl_tree.h:Tarjan::tarjan(unsigned int)'2 (1x)
+     .                           }
+     .                       }
+     .                   }
+     .               }
+     .           
+     .               // node is root of component
+ 8,002 ( 0.00%)      if(m_incomingNumbering[nodeId] == m_lowLink[nodeId]) {
+     .                   while(true) {
+ 4,015 ( 0.00%)              unsigned componentNodeId = m_tourOrder.top();
+     .                       m_tourOrder.pop();
+     .                       {
+ 6,000 ( 0.00%)                  AlgorithmStep s;
+ 2,001 ( 0.00%)                  s.m_type = StepType::AssignComponent;
+ 2,001 ( 0.00%)                  s.m_node = componentNodeId;
+ 6,000 ( 0.00%)                  addStep(s);
+22,000 ( 0.00%)  => /usr/include/c++/15/bits/stl_vector.h:Algorithm::addStep(AlgorithmStep const&)'2 (2,000x)
+     .                       }
+     .           
+ 4,000 ( 0.00%)              m_components[componentNodeId] = m_numComponents;
+ 2,000 ( 0.00%)              m_onStack[componentNodeId]    = false;
+     .           
+ 4,000 ( 0.00%)              Node* node = m_graph->getNode(componentNodeId);
+173,740 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:Graph::getNode(unsigned int) (2,000x)
+ 2,000 ( 0.00%)              if(node != nullptr) {
+ 4,000 ( 0.00%)                  node->setComponentColor(m_numComponents);
+ 4,000 ( 0.00%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Node.cpp:Node::setComponentColor(int) (2,000x)
+     .                       }
+     .           
+ 8,000 ( 0.00%)              if(componentNodeId == nodeId) {
+     .                           break;
+     .                       }
+     .                   }
+     3 ( 0.00%)          m_numComponents++;
+     .               }
+30,000 ( 0.00%)  }
+     .           
+    14 ( 0.00%)  void Tarjan::init() {
+     1 ( 0.00%)      m_arrivalTime   = 0;
+     1 ( 0.00%)      m_numComponents = 0;
+     .           
+     .               m_incomingNumbering.clear();
+     .               m_lowLink.clear();
+     .               m_onStack.clear();
+     .               m_components.clear();
+     .           
+     4 ( 0.00%)      while(!m_tourOrder.empty()) {
+4,800,262 ( 0.07%)  => AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::init()'2 (1x)
+     .                   m_tourOrder.pop();
+     .               }
+     .           
+     3 ( 0.00%)      auto nodes = m_graph->getNodes();
+4,800,258 ( 0.07%)  => /usr/include/c++/15/bits/stl_tree.h:Graph::getNodes() const (1x)
+     4 ( 0.00%)      for(const auto& [id, _]: nodes) {
+ 2,001 ( 0.00%)          m_incomingNumbering[id] = -1; // still not visited
+ 2,000 ( 0.00%)          m_lowLink[id]           = -1; // lowlink unknown
+ 2,000 ( 0.00%)          m_onStack[id]           = false;
+ 2,000 ( 0.00%)          m_components[id]        = -1; // component not assigned
+     .               }
+    15 ( 0.00%)  }
+     .           
+     .           QString Tarjan::resultString() const {
+     .               return QString("Number of SCC: %1").arg(m_numComponents);
+     .           }
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/ext/string_conversions.h
+--------------------------------------------------------------------------------
+Ir          
+
+-- line 59 ----------------------------------------
+ .           	   const char* __name, const _CharT* __str, std::size_t* __idx,
+ .           	   _Base... __base)
+ .               {
+ .                 _Ret __ret;
+ .           
+ .                 _CharT* __endptr;
+ .           
+ .                 struct _Save_errno {
+17 ( 0.00%)  	_Save_errno() : _M_errno(errno) { errno = 0; }
+7,310,916,759 (99.94%)  => ./stdlib/../stdlib/strtol.c:__isoc23_strtoul (1x)
+10 ( 0.00%)  => ./csu/./csu/errno-loc.c:__errno_location (1x)
+ 3 ( 0.00%)  	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+7,310,916,603 (99.94%)  => /usr/include/c++/15/bits/basic_string.h:main (1x)
+ .           	int _M_errno;
+ .                 } const __save_errno;
+ .           
+ .                 struct _Range_chk {
+ .           	  static bool
+ .           	  _S_chk(_TRet, std::false_type) { return false; }
+ .           
+ .           	  static bool
+ .           	  _S_chk(_TRet __val, std::true_type) // only called when _Ret is int
+ .           	  {
+ .           	    return __val < _TRet(__numeric_traits<int>::__min)
+ .           	      || __val > _TRet(__numeric_traits<int>::__max);
+ .           	  }
+ .                 };
+ .           
+ 1 ( 0.00%)        const _TRet __tmp = __convf(__str, &__endptr, __base...);
+ .           
+ 3 ( 0.00%)        if (__endptr == __str)
+ .           	std::__throw_invalid_argument(__name);
+ 1 ( 0.00%)        else if (errno == ERANGE
+ 2 ( 0.00%)  	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+ .           	std::__throw_out_of_range(__name);
+ .                 else
+ .           	__ret = __tmp;
+ .           
+ .                 if (__idx)
+ .           	*__idx = __endptr - __str;
+ .           
+ .                 return __ret;
+-- line 97 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/david/vs-algovision/callgrind/profile_algorithms.cpp
+--------------------------------------------------------------------------------
+  No information has been collected for /home/david/vs-algovision/callgrind/profile_algorithms.cpp
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/vector.tcc
+--------------------------------------------------------------------------------
+Ir           
+
+-- line 106 ----------------------------------------
+  .                 _GLIBCXX20_CONSTEXPR
+  .                 typename vector<_Tp, _Alloc>::reference
+  .           #else
+  .                 void
+  .           #endif
+  .                 vector<_Tp, _Alloc>::
+  .                 emplace_back(_Args&&... __args)
+  .                 {
+  4 ( 0.00%)  	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+  .           	  {
+  .           	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+  .           	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+  .           				     std::forward<_Args>(__args)...);
+  .           	    ++this->_M_impl._M_finish;
+  .           	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+  .           	  }
+  .           	else
+ 15 ( 0.00%)  	  _M_realloc_append(std::forward<_Args>(__args)...);
+1,044,893,052 (14.28%)  => /usr/include/c++/15/bits/vector.tcc:void std::vector<unsigned int, std::allocator<unsigned int> >::_M_realloc_append<unsigned int const&>(unsigned int const&) (1x)
+  .           #if __cplusplus > 201402L
+  .           	return back();
+  .           #endif
+  .                 }
+  .           #endif
+  .           
+  .             template<typename _Tp, typename _Alloc>
+  .               _GLIBCXX20_CONSTEXPR
+-- line 131 ----------------------------------------
+-- line 549 ----------------------------------------
+  .                 this->_M_impl._M_end_of_storage = __new_start + __len;
+  .               }
+  .           
+  .           #if __cplusplus >= 201103L
+  .             template<typename _Tp, typename _Alloc>
+  .               template<typename... _Args>
+  .                 _GLIBCXX20_CONSTEXPR
+  .                 void
+165 ( 0.00%)        vector<_Tp, _Alloc>::
+  .                 _M_realloc_append(_Args&&... __args)
+  .           #else
+  .             template<typename _Tp, typename _Alloc>
+  .               void
+  .               vector<_Tp, _Alloc>::
+  .               _M_realloc_append(const _Tp& __x)
+  .           #endif
+  .               {
+-- line 565 ----------------------------------------
+-- line 593 ----------------------------------------
+  .           #endif
+  .           
+  .           #if __cplusplus >= 201103L
+  .           	if _GLIBCXX17_CONSTEXPR (_S_use_relocate())
+  .           	  {
+  .           	    // Relocation cannot throw.
+  .           	    __new_finish = _S_relocate(__old_start, __old_finish,
+  .           				       __new_start, _M_get_Tp_allocator());
+ 17 ( 0.00%)  	    ++__new_finish;
+  .           	  }
+  .           	else
+  .           #endif
+  .           	  {
+  .           	    // RAII type to destroy initialized elements.
+  .           	    struct _Guard_elts
+  .           	    {
+  .           	      pointer _M_first, _M_last;  // Elements to destroy
+-- line 609 ----------------------------------------
+-- line 631 ----------------------------------------
+  .           
+  .           	    ++__new_finish;
+  .           
+  .           	    // New storage has been fully initialized, destroy the old elements.
+  .           	    __guard_elts._M_first = __old_start;
+  .           	    __guard_elts._M_last = __old_finish;
+  .           	  }
+  .           	__guard._M_storage = __old_start;
+ 14 ( 0.00%)  	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+  .                 }
+  .                 // deallocate should be called before assignments to _M_impl,
+  .                 // to avoid call-clobbering
+  .           
+ 13 ( 0.00%)        this->_M_impl._M_start = __new_start;
+  .                 this->_M_impl._M_finish = __new_finish;
+ 26 ( 0.00%)        this->_M_impl._M_end_of_storage = __new_start + __len;
+ 65 ( 0.00%)      }
+  .           
+  .             template<typename _Tp, typename _Alloc>
+  .               _GLIBCXX20_CONSTEXPR
+  .               void
+  .               vector<_Tp, _Alloc>::
+  .               _M_fill_insert(iterator __position, size_type __n, const value_type& __x)
+  .               {
+  .                 if (__n != 0)
+-- line 655 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/new_allocator.h
+--------------------------------------------------------------------------------
+Ir                   
+
+-- line 143 ----------------------------------------
+          .           #if __cpp_aligned_new && __cplusplus >= 201103L
+          .           	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
+          .           	  {
+          .           	    std::align_val_t __al = std::align_val_t(alignof(_Tp));
+          .           	    return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp),
+          .           							   __al));
+          .           	  }
+          .           #endif
+112,216,377 ( 1.53%)  	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+        459 ( 0.00%)  => ???:operator new(unsigned long) (1x)
+          .                 }
+          .           
+          .                 // __p is not permitted to be a null pointer.
+          .                 void
+          .                 deallocate(_Tp* __p, size_type __n __attribute__ ((__unused__)))
+          .                 {
+          .           #if __cpp_sized_deallocation
+          .           # define _GLIBCXX_SIZED_DEALLOC(p, n) (p), (n) * sizeof(_Tp)
+-- line 159 ----------------------------------------
+-- line 164 ----------------------------------------
+          .           #if __cpp_aligned_new && __cplusplus >= 201103L
+          .           	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
+          .           	  {
+          .           	    _GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n),
+          .           				     std::align_val_t(alignof(_Tp)));
+          .           	    return;
+          .           	  }
+          .           #endif
+158,278,801 ( 2.16%)  	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+    641,887 ( 0.01%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, Node> >*) [clone .isra.0] (1x)
+        333 ( 0.00%)  => ???:operator delete(void*, unsigned long) (3x)
+          .                 }
+          .           
+          .           #undef _GLIBCXX_SIZED_DEALLOC
+          .           #undef _GLIBCXX_OPERATOR_DELETE
+          .           #undef _GLIBCXX_OPERATOR_NEW
+          .           
+          .           #if __cplusplus <= 201703L
+          .                 __attribute__((__always_inline__))
+-- line 180 ----------------------------------------
+-- line 183 ----------------------------------------
+          .                 { return _M_max_size(); }
+          .           
+          .           #if __cplusplus >= 201103L
+          .                 template<typename _Up, typename... _Args>
+          .           	__attribute__((__always_inline__))
+          .           	void
+          .           	construct(_Up* __p, _Args&&... __args)
+          .           	noexcept(__is_nothrow_new_constructible<_Up, _Args...>)
+ 24,133,597 ( 0.33%)  	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+          .           
+          .                 template<typename _Up>
+          .           	__attribute__((__always_inline__))
+          .           	void
+          .           	destroy(_Up* __p)
+          .           	noexcept(std::is_nothrow_destructible<_Up>::value)
+          .           	{ __p->~_Up(); }
+          .           #else
+-- line 199 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /usr/include/c++/15/bits/stl_map.h
+--------------------------------------------------------------------------------
+Ir               
+
+-- line 329 ----------------------------------------
+      .           
+      .           
+      .           #if __cplusplus >= 201103L
+      .                 /**
+      .                  *  The dtor only erases the elements, and note that if the elements
+      .                  *  themselves are pointers, the pointed-to memory is not touched in any
+      .                  *  way.  Managing the pointer is the user's responsibility.
+      .                  */
+      3 ( 0.00%)        ~map() = default;
+     13 ( 0.00%)  => /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:Tarjan::execute(unsigned int, unsigned int)'2 (1x)
+      .           #endif
+      .           
+      .                 /**
+      .                  *  @brief  %Map assignment operator.
+      .                  *
+      .                  *  Whether the allocator is copied depends on the allocator traits.
+      .                  */
+      .           #if __cplusplus < 201103L
+-- line 345 ----------------------------------------
+-- line 364 ----------------------------------------
+      .                  *  This function fills a %map with copies of the elements in the
+      .                  *  initializer list @a __l.
+      .                  *
+      .                  *  Note that the assignment completely changes the %map and
+      .                  *  that the resulting %map's size is the same as the number
+      .                  *  of elements assigned.
+      .                  */
+      .                 map&
+  2,000 ( 0.00%)        operator=(initializer_list<value_type> __l)
+      .                 {
+ 10,000 ( 0.00%)  	_M_t._M_assign_unique(__l.begin(), __l.end());
+    514 ( 0.00%)  => /usr/include/c++/15/bits/stl_tree.h:void std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_assign_unique<std::pair<unsigned int const, unsigned int> const*>(std::pair<unsigned int const, unsigned int> const*, std::pair<unsigned int const, unsigned int> const*) (1x)
+      .           	return *this;
+      .                 }
+      .           #endif
+      .           
+      .                 /// Get a copy of the memory allocation object.
+      .                 allocator_type
+      .                 get_allocator() const _GLIBCXX_NOEXCEPT
+      .                 { return allocator_type(_M_t.get_allocator()); }
+-- line 382 ----------------------------------------
+-- line 526 ----------------------------------------
+      .                 mapped_type&
+      .                 operator[](const key_type& __k)
+      .                 {
+      .           	// concept requirements
+      .           	__glibcxx_function_requires(_DefaultConstructibleConcept<mapped_type>)
+      .           
+      .           	iterator __i = lower_bound(__k);
+      .           	// __i->first is greater than or equivalent to __k.
+344,995 ( 0.00%)  	if (__i == end() || key_comp()(__k, (*__i).first))
+      .           #if __cplusplus >= 201103L
+ 62,003 ( 0.00%)  	  __i = _M_t._M_emplace_hint_unique(__i, std::piecewise_construct,
+2,836,888 ( 0.04%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_iterator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<unsigned int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::piecewise_construct_t const&, std::tuple<unsigned int const&>&&, std::tuple<>&&) [clone .isra.0] (2,000x)
+      .           					    std::tuple<const key_type&>(__k),
+      .           					    std::tuple<>());
+      .           #else
+      .           	  __i = insert(__i, value_type(__k, mapped_type()));
+      .           #endif
+      .           	return (*__i).second;
+      .                 }
+      .           
+-- line 544 ----------------------------------------
+-- line 614 ----------------------------------------
+      .           	  if constexpr (sizeof...(_Args) == 2)
+      .           	    if constexpr (is_same_v<allocator_type, allocator<value_type>>)
+      .           	      {
+      .           		auto&& [__a, __v] = pair<_Args&...>(__args...);
+      .           		if constexpr (__usable_key<decltype(__a)>)
+      .           		  {
+      .           		    const key_type& __k = __a;
+      .           		    iterator __i = lower_bound(__k);
+ 15,996 ( 0.00%)  		    if (__i == end() || key_comp()(__k, (*__i).first))
+      .           		      {
+      .           			__i = emplace_hint(__i, std::forward<_Args>(__args)...);
+      .           			return {__i, true};
+      .           		      }
+      .           		    return {__i, false};
+      .           		  }
+      .           	      }
+      .           #endif
+-- line 630 ----------------------------------------
+-- line 655 ----------------------------------------
+      .                  *  for more on @a hinting.
+      .                  *
+      .                  *  Insertion requires logarithmic time (if the hint is not taken).
+      .                  */
+      .                 template<typename... _Args>
+      .           	iterator
+      .           	emplace_hint(const_iterator __pos, _Args&&... __args)
+      .           	{
+ 26,000 ( 0.00%)  	  return _M_t._M_emplace_hint_unique(__pos,
+4,718,143 ( 0.06%)  => /usr/include/c++/15/bits/stl_tree.h:std::_Rb_tree_iterator<std::pair<unsigned int const, Edge> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, Edge>, std::_Select1st<std::pair<unsigned int const, Edge> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge> > >::_M_emplace_hint_unique<unsigned int&, Edge>(std::_Rb_tree_const_iterator<std::pair<unsigned int const, Edge> >, unsigned int&, Edge&&) (6,000x)
+      .           					     std::forward<_Args>(__args)...);
+      .           	}
+      .           #endif
+      .           
+      .           #ifdef __glibcxx_node_extract // >= C++17
+      .                 /// Extract a node.
+      .                 node_type
+      .                 extract(const_iterator __pos)
+-- line 671 ----------------------------------------
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp
+--------------------------------------------------------------------------------
+  No information has been collected for /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp
+
+--------------------------------------------------------------------------------
+The following files chosen for auto-annotation could not be found:
+--------------------------------------------------------------------------------
+  ./csu/../csu/libc-start.c
+  ./csu/../sysdeps/nptl/libc_start_call_main.h
+  ./elf/../sysdeps/aarch64/dl-machine.h
+  ./elf/../sysdeps/aarch64/dl-start.S
+  ./elf/./elf/dl-init.c
+  ./elf/./elf/dl-lookup.c
+  ./elf/./elf/dl-reloc.c
+  ./elf/./elf/do-rel.h
+  ./elf/./elf/rtld.c
+  ./malloc/./malloc/malloc.c
+  ./stdlib/../stdlib/strtol.c
+  ./stdlib/../stdlib/strtol_l.c
+
+--------------------------------------------------------------------------------
+Ir                   
+--------------------------------------------------------------------------------
+784,206,869 (10.72%)  events annotated
+
