@@ -1,0 +1,23 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 7  of event 'task-clock:ppp'
+# Event count (approx.): 7007007
+#
+# Overhead       Samples  Command          Shared Object        Symbol                                                                                                                                                                                                                                                                                                                                                                                          
+# ........  ............  ...............  ...................  ................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    14.29%             1  profile_algorit  [kernel.kallsyms]    [k] ptep_clear_flush
+    14.29%             1  profile_algorit  libc.so.6            [.] _int_free_create_chunk
+    14.29%             1  profile_algorit  libc.so.6            [.] _int_malloc
+    14.29%             1  profile_algorit  libstdc++.so.6.0.34  [.] std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+    14.29%             1  profile_algorit  profile_algorithms   [.] Dijkstra::dijkstra(unsigned int)
+    14.29%             1  profile_algorit  profile_algorithms   [.] Graph::addNode(unsigned int, double, double)
+    14.29%             1  profile_algorit  profile_algorithms   [.] std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::function<void (Node&)> >, std::_Select1st<std::pair<unsigned int const, std::function<void (Node&)> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::function<void (Node&)> > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::function<void (Node&)> > >*) [clone .isra.0]
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

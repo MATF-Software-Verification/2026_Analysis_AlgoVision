@@ -1,0 +1,17 @@
+# started on Mon Dec 14 10:42:52 2026
+
+
+ Performance counter stats for 'build-perf/profile_algorithms floydwarshall 200':
+
+     1,370,403,909      task-clock                       #    0.999 CPUs utilized             
+                15      context-switches                 #   10.946 /sec                      
+                 0      cpu-migrations                   #    0.000 /sec                      
+             5,955      page-faults                      #    4.345 K/sec                     
+   <not supported>      cycles                                                                
+
+       1.371129626 seconds time elapsed
+
+       1.364920000 seconds user
+       0.005999000 seconds sys
+
+

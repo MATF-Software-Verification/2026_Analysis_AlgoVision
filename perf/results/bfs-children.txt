@@ -1,0 +1,42 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 4  of event 'task-clock:ppp'
+# Event count (approx.): 4004004
+#
+# Children      Self       Samples  Command          Shared Object          Symbol                                                             
+# ........  ........  ............  ...............  .....................  ...................................................................
+#
+    75.00%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_start_call_main
+    75.00%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_start_main@@GLIBC_2.34
+    75.00%     0.00%             0  profile_algorit  profile_algorithms     [.] _start
+    75.00%     0.00%             0  profile_algorit  profile_algorithms     [.] main
+    50.00%     0.00%             0  profile_algorit  profile_algorithms     [.] makeGraph(unsigned int)
+    25.00%    25.00%             1  profile_algorit  [kernel.kallsyms]      [k] ptep_clear_flush
+    25.00%    25.00%             1  profile_algorit  profile_algorithms     [.] BFS::bfs(unsigned int)
+    25.00%    25.00%             1  profile_algorit  profile_algorithms     [.] Graph::addNode(unsigned int, double, double)
+    25.00%    25.00%             1  profile_algorit  profile_algorithms     [.] WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] __handle_mm_fault
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_mem_abort
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_page_fault
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_wp_page
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0_da
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0t_64_sync
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0t_64_sync_handler
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] handle_mm_fault
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] handle_pte_fault
+    25.00%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] wp_page_copy
+    25.00%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_relocate_object
+    25.00%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_relocate_object_no_relro
+    25.00%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_start
+    25.00%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_sysdep_start
+    25.00%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _start
+    25.00%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] dl_main
+    25.00%     0.00%             0  profile_algorit  profile_algorithms     [.] BFS::execute(unsigned int, unsigned int)
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

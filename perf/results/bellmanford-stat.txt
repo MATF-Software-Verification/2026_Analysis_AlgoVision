@@ -1,0 +1,17 @@
+# started on Mon Dec 14 10:42:47 2026
+
+
+ Performance counter stats for 'build-perf/profile_algorithms bellmanford 2000':
+
+         8,032,999      task-clock                       #    0.942 CPUs utilized             
+                 0      context-switches                 #    0.000 /sec                      
+                 0      cpu-migrations                   #    0.000 /sec                      
+             2,236      page-faults                      #  278.352 K/sec                     
+   <not supported>      cycles                                                                
+
+       0.008531125 seconds time elapsed
+
+       0.006637000 seconds user
+       0.001896000 seconds sys
+
+

@@ -1,0 +1,76 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 636  of event 'task-clock:ppp'
+# Event count (approx.): 636636636
+#
+# Overhead       Samples  Command          Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+# ........  ............  ...............  .....................  ................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    15.88%           101  profile_algorit  libc.so.6              [.] _int_malloc
+    13.05%            83  profile_algorit  libc.so.6              [.] malloc_consolidate
+     8.96%            57  profile_algorit  libc.so.6              [.] cfree@GLIBC_2.17
+     6.92%            44  profile_algorit  libc.so.6              [.] unlink_chunk.isra.0
+     6.13%            39  profile_algorit  libc.so.6              [.] malloc
+     5.35%            34  profile_algorit  libc.so.6              [.] __libc_malloc2
+     4.56%            29  profile_algorit  libc.so.6              [.] _int_free_chunk
+     4.25%            27  profile_algorit  profile_algorithms     [.] std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*) [clone .isra.0]
+     3.77%            24  profile_algorit  profile_algorithms     [.] std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > >, std::_Select1st<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > > > > >::_Alloc_node&) [clone .isra.0]
+     3.62%            23  profile_algorit  [kernel.kallsyms]      [k] el0_da
+     3.30%            21  profile_algorit  libstdc++.so.6.0.34    [.] operator new(unsigned long)
+     2.83%            18  profile_algorit  [kernel.kallsyms]      [k] __pi_clear_page
+     2.20%            14  profile_algorit  libc.so.6              [.] alloc_perturb
+     1.73%            11  profile_algorit  [kernel.kallsyms]      [k] folios_put_refs
+     1.42%             9  profile_algorit  profile_algorithms     [.] operator new(unsigned long)@plt
+     1.42%             9  profile_algorit  profile_algorithms     [.] std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*) [clone .isra.0]
+     1.10%             7  profile_algorit  [kernel.kallsyms]      [k] folio_add_lru_vma
+     0.94%             6  profile_algorit  [kernel.kallsyms]      [k] mod_memcg_lruvec_state
+     0.94%             6  profile_algorit  [kernel.kallsyms]      [k] rmqueue_bulk
+     0.94%             6  profile_algorit  libstdc++.so.6.0.34    [.] operator delete(void*)@plt
+     0.94%             6  profile_algorit  profile_algorithms     [.] Tarjan::tarjan(unsigned int)
+     0.63%             4  profile_algorit  [kernel.kallsyms]      [k] get_mem_cgroup_from_mm
+     0.63%             4  profile_algorit  profile_algorithms     [.] std::_Rb_tree_node_base* std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_M_copy<false, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node>(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int> >*, std::_Rb_tree_node_base*, std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int> > >::_Alloc_node&) [clone .isra.0]
+     0.47%             3  profile_algorit  [kernel.kallsyms]      [k] mas_walk
+     0.47%             3  profile_algorit  [kernel.kallsyms]      [k] try_charge_memcg
+     0.47%             3  profile_algorit  libstdc++.so.6.0.34    [.] free@plt
+     0.47%             3  profile_algorit  libstdc++.so.6.0.34    [.] malloc@plt
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] __alloc_frozen_pages_noprof
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] __kern_my_cpu_offset
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] __mod_node_page_state
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] __rcu_read_lock
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] css_rstat_updated
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] do_anonymous_page
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] handle_pte_fault
+     0.31%             2  profile_algorit  [kernel.kallsyms]      [k] memcg_rstat_updated.part.0
+     0.31%             2  profile_algorit  profile_algorithms     [.] operator delete(void*, unsigned long)@plt
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] __handle_mm_fault
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] __lruvec_stat_mod_folio
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] __mem_cgroup_charge
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] __pte_offset_map_lock
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] __rmqueue_pcplist
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] __set_ptes_anysz.constprop.0
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] _raw_spin_unlock
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] alloc_pages_mpol
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] blk_cgroup_congested
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] count_memcg_events
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] fault_from_pkey
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] folio_add_lru
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] get_page_from_freelist
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] get_random_u16
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] handle_mm_fault
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] mas_wr_store_entry
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] percpu_ref_get_many
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] perf_iterate_sb.constprop.0
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] vma_alloc_folio_noprof
+     0.16%             1  profile_algorit  [kernel.kallsyms]      [k] vma_start_read
+     0.16%             1  profile_algorit  ld-linux-aarch64.so.1  [.] strcmp
+     0.16%             1  profile_algorit  libc.so.6              [.] __brk
+     0.16%             1  profile_algorit  libstdc++.so.6.0.34    [.] std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+     0.16%             1  profile_algorit  profile_algorithms     [.] WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

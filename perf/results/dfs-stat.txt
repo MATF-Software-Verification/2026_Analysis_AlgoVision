@@ -1,0 +1,17 @@
+# started on Mon Dec 14 10:42:41 2026
+
+
+ Performance counter stats for 'build-perf/profile_algorithms dfs 2000':
+
+       830,838,745      task-clock                       #    0.972 CPUs utilized             
+                24      context-switches                 #   28.886 /sec                      
+                 0      cpu-migrations                   #    0.000 /sec                      
+           235,512      page-faults                      #  283.463 K/sec                     
+   <not supported>      cycles                                                                
+
+       0.854714792 seconds time elapsed
+
+       0.569154000 seconds user
+       0.285077000 seconds sys
+
+

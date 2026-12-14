@@ -1,0 +1,5 @@
+profile_algorit;_start;__libc_start_main@@GLIBC_2.34;__libc_start_call_main;main;BellmanFord::execute;BellmanFord::bellmanFord 2002002
+profile_algorit;_start;__libc_start_main@@GLIBC_2.34;__libc_start_call_main;main;BellmanFord::execute;BellmanFord::bellmanFord;QString::arg_impl;[libQt6Core.so.6.9.2] 1001001
+profile_algorit;_start;__libc_start_main@@GLIBC_2.34;__libc_start_call_main;main;BellmanFord::execute;BellmanFord::bellmanFord;void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>;el0t_64_sync;el0t_64_sync_handler;el0_da;do_mem_abort;do_translation_fault;do_page_fault;handle_mm_fault;__handle_mm_fault;handle_pte_fault;do_anonymous_page;folio_add_new_anon_rmap;__folio_mod_stat;__lruvec_stat_mod_folio;mod_memcg_lruvec_state 1001001
+profile_algorit;_start;__libc_start_main@@GLIBC_2.34;__libc_start_call_main;main;makeGraph;WeightedDirectedGraph::addEdge 2002002
+profile_algorit;_start;_dl_start;_dl_sysdep_start;dl_main;_dl_relocate_object;_dl_relocate_object_no_relro;_dl_lookup_symbol_x 1001001

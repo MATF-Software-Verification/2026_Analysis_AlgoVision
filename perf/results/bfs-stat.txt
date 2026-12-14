@@ -1,0 +1,17 @@
+# started on Mon Dec 14 10:42:39 2026
+
+
+ Performance counter stats for 'build-perf/profile_algorithms bfs 2000':
+
+         6,563,875      task-clock                       #    0.932 CPUs utilized             
+                 0      context-switches                 #    0.000 /sec                      
+                 0      cpu-migrations                   #    0.000 /sec                      
+             1,296      page-faults                      #  197.444 K/sec                     
+   <not supported>      cycles                                                                
+
+       0.007043542 seconds time elapsed
+
+       0.005998000 seconds user
+       0.000999000 seconds sys
+
+

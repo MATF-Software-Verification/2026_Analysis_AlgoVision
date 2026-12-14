@@ -1,0 +1,82 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 1K of event 'task-clock:ppp'
+# Event count (approx.): 1354354353
+#
+# Children      Self       Samples  Command          Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+# ........  ........  ............  ...............  .....................  ........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    99.93%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_start_call_main
+    99.93%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_start_main@@GLIBC_2.34
+    99.93%     0.00%             0  profile_algorit  profile_algorithms     [.] _start
+    99.93%     0.00%             0  profile_algorit  profile_algorithms     [.] main
+    99.85%     8.35%           113  profile_algorit  profile_algorithms     [.] FloydWarshall::floydWarshall()
+    99.85%     0.00%             0  profile_algorit  profile_algorithms     [.] FloydWarshall::execute(unsigned int, unsigned int)
+    90.39%    34.74%           470  profile_algorit  profile_algorithms     [.] Graph::getEdge(unsigned int, unsigned int)
+    37.84%    37.84%           512  profile_algorit  libstdc++.so.6.0.34    [.] std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+     6.87%     6.87%            93  profile_algorit  profile_algorithms     [.] WeightedDirectedGraph::isWeighted() const
+     5.76%     5.76%            78  profile_algorit  profile_algorithms     [.] Edge::startNode() const
+     5.69%     5.69%            77  profile_algorit  profile_algorithms     [.] std::_Rb_tree_increment(std::_Rb_tree_node_base*)@plt
+     0.30%     0.15%             2  profile_algorit  profile_algorithms     [.] void std::vector<AlgorithmStep, std::allocator<AlgorithmStep> >::_M_realloc_append<AlgorithmStep const&>(AlgorithmStep const&)
+     0.22%     0.07%             1  profile_algorit  profile_algorithms     [.] Algorithm::addStep(AlgorithmStep const&)
+     0.22%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0t_64_sync
+     0.22%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0t_64_sync_handler
+     0.15%     0.07%             1  profile_algorit  [kernel.kallsyms]      [k] el0_da
+     0.07%     0.07%             1  profile_algorit  [kernel.kallsyms]      [k] __mem_cgroup_uncharge_folios
+     0.07%     0.07%             1  profile_algorit  [kernel.kallsyms]      [k] __pi_clear_page
+     0.07%     0.07%             1  profile_algorit  ld-linux-aarch64.so.1  [.] strcmp
+     0.07%     0.07%             1  profile_algorit  libc.so.6              [.] cfree@GLIBC_2.17
+     0.07%     0.07%             1  profile_algorit  libc.so.6              [.] sysmalloc_mmap.isra.0
+     0.07%     0.07%             1  profile_algorit  libstdc++.so.6.0.34    [.] std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] __alloc_frozen_pages_noprof
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] __arm64_sys_munmap
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] __handle_mm_fault
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] __tlb_batch_free_encoded_pages
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] __vm_munmap
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] alloc_anon_folio
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] alloc_pages_mpol
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_anonymous_page
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_el0_svc
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_mem_abort
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_page_fault
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_translation_fault
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_vmi_align_munmap
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_vmi_munmap
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0_svc
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0_svc_common.constprop.0
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] folio_alloc_mpol_noprof
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] free_pages_and_swap_cache
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] get_page_from_freelist
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] handle_mm_fault
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] handle_pte_fault
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] invoke_syscall.constprop.0
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] tlb_finish_mmu
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] vma_alloc_folio_noprof
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] vma_alloc_zeroed_movable_folio
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] vms_clear_ptes
+     0.07%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] vms_complete_munmap_vmas
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_lookup_symbol_x
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_relocate_object
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_relocate_object_no_relro
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_start
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_sysdep_start
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _start
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] check_match
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] dl_main
+     0.07%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] do_lookup_x
+     0.07%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_malloc2
+     0.07%     0.00%             0  profile_algorit  libc.so.6              [.] __munmap
+     0.07%     0.00%             0  profile_algorit  libc.so.6              [.] _int_free_chunk
+     0.07%     0.00%             0  profile_algorit  libc.so.6              [.] _int_malloc
+     0.07%     0.00%             0  profile_algorit  libc.so.6              [.] sysmalloc
+     0.07%     0.00%             0  profile_algorit  libstdc++.so.6.0.34    [.] operator new(unsigned long)
+     0.07%     0.00%             0  profile_algorit  profile_algorithms     [.] FloydWarshall::~FloydWarshall()
+     0.07%     0.00%             0  profile_algorit  profile_algorithms     [.] std::_Rb_tree_iterator<std::pair<unsigned int const, int> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, int>, std::_Select1st<std::pair<unsigned int const, int> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, int> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<unsigned int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<unsigned int const, int> >, std::piecewise_construct_t const&, std::tuple<unsigned int const&>&&, std::tuple<>&&) [clone .isra.0]
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

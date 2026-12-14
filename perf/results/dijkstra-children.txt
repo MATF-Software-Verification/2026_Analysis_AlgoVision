@@ -1,0 +1,56 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 7  of event 'task-clock:ppp'
+# Event count (approx.): 7007007
+#
+# Children      Self       Samples  Command          Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                          
+# ........  ........  ............  ...............  .....................  ................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    85.71%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_start_call_main
+    85.71%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_start_main@@GLIBC_2.34
+    85.71%     0.00%             0  profile_algorit  profile_algorithms     [.] _start
+    85.71%     0.00%             0  profile_algorit  profile_algorithms     [.] main
+    42.86%     0.00%             0  profile_algorit  profile_algorithms     [.] Dijkstra::execute(unsigned int, unsigned int)
+    28.57%    14.29%             1  profile_algorit  profile_algorithms     [.] Dijkstra::dijkstra(unsigned int)
+    28.57%     0.00%             0  profile_algorit  profile_algorithms     [.] makeGraph(unsigned int)
+    14.29%    14.29%             1  profile_algorit  [kernel.kallsyms]      [k] ptep_clear_flush
+    14.29%    14.29%             1  profile_algorit  libc.so.6              [.] _int_free_create_chunk
+    14.29%    14.29%             1  profile_algorit  libc.so.6              [.] _int_malloc
+    14.29%    14.29%             1  profile_algorit  libstdc++.so.6.0.34    [.] std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+    14.29%    14.29%             1  profile_algorit  profile_algorithms     [.] Graph::addNode(unsigned int, double, double)
+    14.29%    14.29%             1  profile_algorit  profile_algorithms     [.] std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::function<void (Node&)> >, std::_Select1st<std::pair<unsigned int const, std::function<void (Node&)> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::function<void (Node&)> > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::function<void (Node&)> > >*) [clone .isra.0]
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] __handle_mm_fault
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_mem_abort
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_page_fault
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] do_wp_page
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0_da
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0t_64_sync
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] el0t_64_sync_handler
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] handle_mm_fault
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] handle_pte_fault
+    14.29%     0.00%             0  profile_algorit  [kernel.kallsyms]      [k] wp_page_copy
+    14.29%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_relocate_object
+    14.29%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_relocate_object_no_relro
+    14.29%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_start
+    14.29%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_sysdep_start
+    14.29%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] _start
+    14.29%     0.00%             0  profile_algorit  ld-linux-aarch64.so.1  [.] dl_main
+    14.29%     0.00%             0  profile_algorit  libc.so.6              [.] __libc_malloc2
+    14.29%     0.00%             0  profile_algorit  libc.so.6              [.] _int_free_chunk
+    14.29%     0.00%             0  profile_algorit  libc.so.6              [.] _int_free_merge_chunk
+    14.29%     0.00%             0  profile_algorit  libstdc++.so.6.0.34    [.] operator new(unsigned long)
+    14.29%     0.00%             0  profile_algorit  profile_algorithms     [.] Dijkstra::checkConditions(unsigned int) const
+    14.29%     0.00%             0  profile_algorit  profile_algorithms     [.] WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+    14.29%     0.00%             0  profile_algorit  profile_algorithms     [.] std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, Node> >*) [clone .isra.0]
+    14.29%     0.00%             0  profile_algorit  profile_algorithms     [.] std::_Rb_tree<unsigned int, std::pair<unsigned int const, Node>, std::_Select1st<std::pair<unsigned int const, Node> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Node> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, Node> >*) [clone .isra.0]
+    14.29%     0.00%             0  profile_algorit  profile_algorithms     [.] std::_Rb_tree_iterator<std::pair<unsigned int const, Edge> > std::_Rb_tree<unsigned int, std::pair<unsigned int const, Edge>, std::_Select1st<std::pair<unsigned int const, Edge> >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, Edge> > >::_M_emplace_hint_unique<unsigned int&, Edge>(std::_Rb_tree_const_iterator<std::pair<unsigned int const, Edge> >, unsigned int&, Edge&&)
+    14.29%     0.00%             0  profile_algorit  profile_algorithms     [.] std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()
+    14.29%     0.00%             0  profile_algorit  profile_algorithms     [.] std::_Sp_counted_ptr_inplace<WeightedDirectedGraph, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

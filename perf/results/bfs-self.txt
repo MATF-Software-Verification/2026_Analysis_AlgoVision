@@ -1,0 +1,20 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 4  of event 'task-clock:ppp'
+# Event count (approx.): 4004004
+#
+# Overhead       Samples  Command          Shared Object       Symbol                                                             
+# ........  ............  ...............  ..................  ...................................................................
+#
+    25.00%             1  profile_algorit  [kernel.kallsyms]   [k] ptep_clear_flush
+    25.00%             1  profile_algorit  profile_algorithms  [.] BFS::bfs(unsigned int)
+    25.00%             1  profile_algorit  profile_algorithms  [.] Graph::addNode(unsigned int, double, double)
+    25.00%             1  profile_algorit  profile_algorithms  [.] WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

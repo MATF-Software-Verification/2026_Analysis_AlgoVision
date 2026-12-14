@@ -1,0 +1,17 @@
+# started on Mon Dec 14 10:42:48 2026
+
+
+ Performance counter stats for 'build-perf/profile_algorithms tarjan 2000':
+
+       650,077,706      task-clock                       #    0.967 CPUs utilized             
+                 5      context-switches                 #    7.691 /sec                      
+                 0      cpu-migrations                   #    0.000 /sec                      
+           235,618      page-faults                      #  362.446 K/sec                     
+   <not supported>      cycles                                                                
+
+       0.671991459 seconds time elapsed
+
+       0.522870000 seconds user
+       0.148963000 seconds sys
+
+

@@ -1,0 +1,4 @@
+profile_algorit;_start;__libc_start_main@@GLIBC_2.34;__libc_start_call_main;main;BFS::execute;BFS::bfs 1001001
+profile_algorit;_start;__libc_start_main@@GLIBC_2.34;__libc_start_call_main;main;makeGraph;Graph::addNode 1001001
+profile_algorit;_start;__libc_start_main@@GLIBC_2.34;__libc_start_call_main;main;makeGraph;WeightedDirectedGraph::addEdge 1001001
+profile_algorit;_start;_dl_start;_dl_sysdep_start;dl_main;_dl_relocate_object;_dl_relocate_object_no_relro;el0t_64_sync;el0t_64_sync_handler;el0_da;do_mem_abort;do_page_fault;handle_mm_fault;__handle_mm_fault;handle_pte_fault;do_wp_page;wp_page_copy;ptep_clear_flush 1001001

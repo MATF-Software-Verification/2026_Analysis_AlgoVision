@@ -1,0 +1,21 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 7  of event 'task-clock:ppp'
+# Event count (approx.): 7007007
+#
+# Overhead       Samples  Command          Shared Object          Symbol                                                             
+# ........  ............  ...............  .....................  ...................................................................
+#
+    28.57%             2  profile_algorit  profile_algorithms     [.] BellmanFord::bellmanFord(unsigned int)
+    28.57%             2  profile_algorit  profile_algorithms     [.] WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+    14.29%             1  profile_algorit  [kernel.kallsyms]      [k] mod_memcg_lruvec_state
+    14.29%             1  profile_algorit  ld-linux-aarch64.so.1  [.] _dl_lookup_symbol_x
+    14.29%             1  profile_algorit  libQt6Core.so.6.9.2    [.] 0x000000000024b660
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
