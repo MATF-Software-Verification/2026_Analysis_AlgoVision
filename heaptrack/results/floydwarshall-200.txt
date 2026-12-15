@@ -1,0 +1,1223 @@
+reading file "build-heaptrack/floydwarshall-200.zst" - please wait, this might take some time...
+Debuggee command was: build-heaptrack/profile_algorithms floydwarshall 200
+finished reading file, now analyzing data:
+
+MOST CALLS TO ALLOCATION FUNCTIONS
+40000 calls to allocation functions with 1.60M peak consumption from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+39800 calls with 1.59M peak consumption from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:44
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+200 calls with 8.00K peak consumption from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:42
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+1154 calls to allocation functions with 138.48K peak consumption from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(unsigned int&, Edge&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, unsigned int&, Edge&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+200 calls with 24.00K peak consumption from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:9
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:19
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+200 calls with 24.00K peak consumption from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:9
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:20
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+200 calls with 24.00K peak consumption from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:9
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:18
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+15 calls with 1.80K peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getEdges() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:173
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:35
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+15 calls with 1.80K peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getEdges() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:173
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:35
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 524 from 172 other places
+
+600 calls to allocation functions with 24.00K peak consumption from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+std::map<>::operator[](unsigned int const&)
+  at /usr/include/c++/15/bits/stl_map.h:536
+WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+  at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:10
+200 calls with 8.00K peak consumption from:
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:18
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+200 calls with 8.00K peak consumption from:
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:19
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+200 calls with 8.00K peak consumption from:
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:20
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+528 calls to allocation functions with 53.96K peak consumption from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(unsigned int&, Node&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, unsigned int&, Node&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, unsigned int&, Node&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+200 calls with 30.40K peak consumption from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Node&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Node&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    Graph::addNode(unsigned int, double, double)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:15
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:16
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+10 calls with 0B peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::checkConditions() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:7
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:20
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+10 calls with 1.52K peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:34
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+6 calls with 0B peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::checkConditions() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:7
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:20
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+6 calls with 0B peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::checkConditions() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:7
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:20
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 296 from 141 other places
+
+319 calls to allocation functions with 30.08K peak consumption from
+0x7eb2c197d921b2
+  in ??
+200 calls with 17.60K peak consumption from:
+17 calls with 1.67K peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+10 calls with 1.20K peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+9 calls with 1.37K peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+9 calls with 0B peak consumption from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 74 from 25 other places
+
+200 calls to allocation functions with 17.60K peak consumption from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+199 calls with 17.51K peak consumption from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:44
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1 calls with 88B peak consumption from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:42
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+199 calls to allocation functions with 4.56K peak consumption from
+QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption)
+  in /lib/aarch64-linux-gnu/libQt6Core.so.6
+199 calls with 4.56K peak consumption from:
+    QString::QString(QChar const*, long long)
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    0xe24be158976b
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    QString::number(unsigned long long, int)
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    QString::number(unsigned int, int)
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    Node::Node(unsigned int, double, double)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Node.cpp:4
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    Graph::addNode(unsigned int, double, double)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:15
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:16
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+19 calls to allocation functions with 17.30M peak consumption from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Vector_base<>::_M_allocate(unsigned long)
+  at /usr/include/c++/15/bits/stl_vector.h:387
+void std::vector<>::_M_realloc_append<>(AlgorithmStep const&)
+  at /usr/include/c++/15/bits/vector.tcc:572
+11 calls with 17.30M peak consumption from:
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:84
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+3 calls with 0B peak consumption from:
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:93
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+2 calls with 0B peak consumption from:
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:101
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1 calls with 0B peak consumption from:
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:58
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1 calls with 0B peak consumption from:
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:64
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 1 from 1 other places
+
+3 calls to allocation functions with 16.58K peak consumption from
+g_malloc
+  in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+1 calls with 96B peak consumption from:
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f71b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+1 calls with 16.38K peak consumption from:
+    0x22e24be061f726
+      in ??
+1 calls with 96B peak consumption from:
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f73f
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+2 calls to allocation functions with 64B peak consumption from
+g_realloc
+  in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+1 calls with 32B peak consumption from:
+    0xe24be0643b17
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f71b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+1 calls with 32B peak consumption from:
+    0xe24be0643b17
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f73f
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+
+PEAK MEMORY CONSUMERS
+17.30M peak memory consumed over 19 calls from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Vector_base<>::_M_allocate(unsigned long)
+  at /usr/include/c++/15/bits/stl_vector.h:387
+void std::vector<>::_M_realloc_append<>(AlgorithmStep const&)
+  at /usr/include/c++/15/bits/vector.tcc:572
+17.30M consumed over 11 calls from:
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:84
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 0B from 1 other places
+
+1.60M peak memory consumed over 40000 calls from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+1.59M consumed over 39800 calls from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:44
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+8.00K consumed over 200 calls from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:42
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+138.48K peak memory consumed over 1154 calls from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(unsigned int&, Edge&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, unsigned int&, Edge&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+24.00K consumed over 200 calls from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:9
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:20
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+24.00K consumed over 200 calls from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:9
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:18
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+24.00K consumed over 200 calls from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Edge&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:9
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:19
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1.80K consumed over 15 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getEdges() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:173
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:35
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1.80K consumed over 15 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getEdges() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:173
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:35
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 62.88K from 172 other places
+
+73.73K peak memory consumed over 1 calls from
+0xe24be115bb43
+  in /lib/aarch64-linux-gnu/libstdc++.so.6
+73.73K consumed over 1 calls from:
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+53.96K peak memory consumed over 528 calls from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(unsigned int&, Node&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, unsigned int&, Node&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, unsigned int&, Node&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+30.40K consumed over 200 calls from:
+    std::_Rb_tree_iterator<> std::map<>::emplace_hint<>(std::_Rb_tree_const_iterator<>, unsigned int&, Node&&)
+      at /usr/include/c++/15/bits/stl_map.h:663
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::pair<> std::map<>::emplace<>(unsigned int&, Node&&)
+      at /usr/include/c++/15/bits/stl_map.h:624
+    Graph::addNode(unsigned int, double, double)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:15
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:16
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1.52K consumed over 10 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:34
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+912B consumed over 6 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:34
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+912B consumed over 6 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:34
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+912B consumed over 6 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2565
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree<> const&, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:1523
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    std::_Rb_tree<>::_M_copy(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1534
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1564
+    std::_Rb_tree<>::_Rb_tree(std::_Rb_tree<> const&)
+      at /usr/include/c++/15/bits/stl_tree.h:1560
+    std::map<>::map(std::map<> const&)
+      at /usr/include/c++/15/bits/stl_map.h:222
+    Graph::getNodes() const
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:169
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:34
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 19.30K from 141 other places
+
+30.08K peak memory consumed over 319 calls from
+0x7eb2c197d921b2
+  in ??
+17.60K consumed over 200 calls from:
+1.67K consumed over 17 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1.37K consumed over 9 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+1.20K consumed over 10 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+960B consumed over 8 calls from:
+    std::_Rb_tree_node_base* std::_Rb_tree<>::_M_copy<>(std::_Rb_tree_node<>*, std::_Rb_tree_node_base*, std::_Rb_tree<>::_Alloc_node&)
+      at /usr/include/c++/15/bits/stl_tree.h:2554
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+  and 7.28K from 25 other places
+
+24.00K peak memory consumed over 600 calls from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+std::map<>::operator[](unsigned int const&)
+  at /usr/include/c++/15/bits/stl_map.h:536
+WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int)
+  at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp:10
+8.00K consumed over 200 calls from:
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:18
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+8.00K consumed over 200 calls from:
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:19
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+8.00K consumed over 200 calls from:
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:20
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+17.60K peak memory consumed over 200 calls from
+std::__new_allocator<>::allocate(unsigned long, void const*)
+  at /usr/include/c++/15/bits/new_allocator.h:151
+  in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+std::allocator_traits<>::allocate(std::allocator<>&, unsigned long)
+  at /usr/include/c++/15/bits/alloc_traits.h:614
+std::_Rb_tree<>::_M_get_node()
+  at /usr/include/c++/15/bits/stl_tree.h:1170
+std::_Rb_tree_node<>* std::_Rb_tree<>::_M_create_node<>(std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:1253
+std::_Rb_tree<>::_Auto_node::_Auto_node<>(std::_Rb_tree<>&, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:2285
+std::_Rb_tree_iterator<> std::_Rb_tree<>::_M_emplace_hint_unique<>(std::_Rb_tree_const_iterator<>, std::piecewise_construct_t const&, std::tuple<>&&, std::tuple<>&&)
+  at /usr/include/c++/15/bits/stl_tree.h:3084
+17.51K consumed over 199 calls from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:44
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+88B consumed over 1 calls from:
+    std::map<>::operator[](unsigned int const&)
+      at /usr/include/c++/15/bits/stl_map.h:536
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    FloydWarshall::floydWarshall()
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:42
+    FloydWarshall::execute(unsigned int, unsigned int)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:26
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:56
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+16.58K peak memory consumed over 3 calls from
+g_malloc
+  in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+16.38K consumed over 1 calls from:
+    0x22e24be061f726
+      in ??
+96B consumed over 1 calls from:
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f71b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+96B consumed over 1 calls from:
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f73f
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+4.56K peak memory consumed over 199 calls from
+QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption)
+  in /lib/aarch64-linux-gnu/libQt6Core.so.6
+4.56K consumed over 199 calls from:
+    QString::QString(QChar const*, long long)
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    0xe24be158976b
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    QString::number(unsigned long long, int)
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    QString::number(unsigned int, int)
+      in /lib/aarch64-linux-gnu/libQt6Core.so.6
+    Node::Node(unsigned int, double, double)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Node.cpp:4
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    Graph::addNode(unsigned int, double, double)
+      at /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:15
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    makeGraph(unsigned int)
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:16
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:50
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+
+
+MEMORY LEAKS
+16.58K leaked over 3 calls from
+g_malloc
+  in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+16.38K leaked over 1 calls from:
+    0x22e24be061f726
+      in ??
+96B leaked over 1 calls from:
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f71b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+96B leaked over 1 calls from:
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f73f
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+4.10K leaked over 1 calls from
+__GI__IO_file_doallocate
+  at ./libio/filedoalloc.c:91
+  in /lib/aarch64-linux-gnu/libc.so.6
+4.10K leaked over 1 calls from:
+    __GI__IO_doallocbuf
+      at ./libio/genops.c:373
+      in /lib/aarch64-linux-gnu/libc.so.6
+    __GI__IO_doallocbuf
+      at ./libio/./libio/genops.c:368
+    _IO_new_file_overflow
+      at ./libio/fileops.c:779
+      in /lib/aarch64-linux-gnu/libc.so.6
+    _IO_new_file_xsputn::_IO_new_file_xsputn
+      at ./libio/fileops.c:1305
+      in /lib/aarch64-linux-gnu/libc.so.6
+    _IO_new_file_xsputn
+      at ./libio/./libio/fileops.c:1258
+    __GI__IO_fwrite
+      at ./libio/iofwrite.c:44
+      in /lib/aarch64-linux-gnu/libc.so.6
+    std::basic_ostream<>& std::__ostream_insert<>(std::basic_ostream<>&, char const*, long)
+      in /lib/aarch64-linux-gnu/libstdc++.so.6
+    std::basic_ostream<>& std::operator<< <>(std::basic_ostream<>&, std::__cxx11::basic_string<> const&)
+      at /usr/include/c++/15/bits/basic_string.h:4372
+      in /home/david/vs-algovision/build-heaptrack/profile_algorithms
+    main
+      at /home/david/vs-algovision/callgrind/profile_algorithms.cpp:61
+    __libc_start_call_main
+      at ../sysdeps/nptl/libc_start_call_main.h:58
+      in /lib/aarch64-linux-gnu/libc.so.6
+    __libc_start_main_impl
+      at ../csu/libc-start.c:360
+      in /lib/aarch64-linux-gnu/libc.so.6
+
+104B leaked over 2 calls from
+0xe24bde2bd297
+  in /lib/aarch64-linux-gnu/libgomp.so.1
+96B leaked over 1 calls from:
+    0xe24bde2bbc67
+      in /lib/aarch64-linux-gnu/libgomp.so.1
+    0xe24bde2bbd5f
+      in /lib/aarch64-linux-gnu/libgomp.so.1
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+8B leaked over 1 calls from:
+    0xe24bde2d2a9b
+      in /lib/aarch64-linux-gnu/libgomp.so.1
+    0xe24bde2bbd3f
+      in /lib/aarch64-linux-gnu/libgomp.so.1
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+64B leaked over 2 calls from
+g_realloc
+  in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+32B leaked over 1 calls from:
+    0xe24be0643b17
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f71b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+32B leaked over 1 calls from:
+    0xe24be0643b17
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f73f
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+64B leaked over 2 calls from
+g_malloc0
+  in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+32B leaked over 1 calls from:
+    0xe24be0643b2b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f71b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+32B leaked over 1 calls from:
+    0xe24be0643b2b
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    g_hash_table_new_full
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    0xe24be061f73f
+      in /lib/aarch64-linux-gnu/libglib-2.0.so.0
+    call_init::call_init
+      at ./elf/dl-init.c:74
+      in /lib/ld-linux-aarch64.so.1
+    call_init
+      at ./elf/./elf/dl-init.c:26
+    _dl_init
+      at ./elf/dl-init.c:121
+      in /lib/ld-linux-aarch64.so.1
+
+
+MOST TEMPORARY ALLOCATIONS
+
+total runtime: 1.76s.
+calls to allocation functions: 43031 (24449/s)
+temporary memory allocations: 0 (0/s)
+peak heap memory consumption: 19.26M
+peak RSS (including heaptrack overhead): 20.89M
+total memory leaked: 20.90K

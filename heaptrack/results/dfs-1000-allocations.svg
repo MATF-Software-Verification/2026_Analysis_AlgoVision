@@ -1,0 +1,2774 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" width="1200" height="534" onload="init(evt)" viewBox="0 0 1200 534" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Flame graph stack visualization. See https://github.com/brendangregg/FlameGraph for latest version, and http://www.brendangregg.com/flamegraphs.html for examples. -->
+<!-- NOTES:  -->
+<defs>
+	<linearGradient id="background" y1="0" y2="1" x1="0" x2="0" >
+		<stop stop-color="#eef2ee" offset="5%" />
+		<stop stop-color="#e0ffe0" offset="95%" />
+	</linearGradient>
+</defs>
+<style type="text/css">
+	text { font-family:Verdana; font-size:12px; fill:rgb(0,0,0); }
+	#search, #ignorecase { opacity:0.1; cursor:pointer; }
+	#search:hover, #search.show, #ignorecase:hover, #ignorecase.show { opacity:1; }
+	#subtitle { text-anchor:middle; font-color:rgb(160,160,160); }
+	#title { text-anchor:middle; font-size:17px}
+	#unzoom { cursor:pointer; }
+	#frames > *:hover { stroke:black; stroke-width:0.5; cursor:pointer; }
+	.hide { display:none; }
+	.parent { opacity:0.5; }
+</style>
+<script type="text/ecmascript">
+<![CDATA[
+	"use strict";
+	var details, searchbtn, unzoombtn, matchedtxt, svg, searching, currentSearchTerm, ignorecase, ignorecaseBtn;
+	function init(evt) {
+		details = document.getElementById("details").firstChild;
+		searchbtn = document.getElementById("search");
+		ignorecaseBtn = document.getElementById("ignorecase");
+		unzoombtn = document.getElementById("unzoom");
+		matchedtxt = document.getElementById("matched");
+		svg = document.getElementsByTagName("svg")[0];
+		searching = 0;
+		currentSearchTerm = null;
+
+		// use GET parameters to restore a flamegraphs state.
+		var params = get_params();
+		if (params.x && params.y)
+			zoom(find_group(document.querySelector('[x="' + params.x + '"][y="' + params.y + '"]')));
+                if (params.s) search(params.s);
+	}
+
+	// event listeners
+	window.addEventListener("click", function(e) {
+		var target = find_group(e.target);
+		if (target) {
+			if (target.nodeName == "a") {
+				if (e.ctrlKey === false) return;
+				e.preventDefault();
+			}
+			if (target.classList.contains("parent")) unzoom(true);
+			zoom(target);
+			if (!document.querySelector('.parent')) {
+				// we have basically done a clearzoom so clear the url
+				var params = get_params();
+				if (params.x) delete params.x;
+				if (params.y) delete params.y;
+				history.replaceState(null, null, parse_params(params));
+				unzoombtn.classList.add("hide");
+				return;
+			}
+
+			// set parameters for zoom state
+			var el = target.querySelector("rect");
+			if (el && el.attributes && el.attributes.y && el.attributes._orig_x) {
+				var params = get_params()
+				params.x = el.attributes._orig_x.value;
+				params.y = el.attributes.y.value;
+				history.replaceState(null, null, parse_params(params));
+			}
+		}
+		else if (e.target.id == "unzoom") clearzoom();
+		else if (e.target.id == "search") search_prompt();
+		else if (e.target.id == "ignorecase") toggle_ignorecase();
+	}, false)
+
+	// mouse-over for info
+	// show
+	window.addEventListener("mouseover", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = "Function: " + g_to_text(target);
+	}, false)
+
+	// clear
+	window.addEventListener("mouseout", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = ' ';
+	}, false)
+
+	// ctrl-F for search
+	// ctrl-I to toggle case-sensitive search
+	window.addEventListener("keydown",function (e) {
+		if (e.keyCode === 114 || (e.ctrlKey && e.keyCode === 70)) {
+			e.preventDefault();
+			search_prompt();
+		}
+		else if (e.ctrlKey && e.keyCode === 73) {
+			e.preventDefault();
+			toggle_ignorecase();
+		}
+	}, false)
+
+	// functions
+	function get_params() {
+		var params = {};
+		var paramsarr = window.location.search.substr(1).split('&');
+		for (var i = 0; i < paramsarr.length; ++i) {
+			var tmp = paramsarr[i].split("=");
+			if (!tmp[0] || !tmp[1]) continue;
+			params[tmp[0]]  = decodeURIComponent(tmp[1]);
+		}
+		return params;
+	}
+	function parse_params(params) {
+		var uri = "?";
+		for (var key in params) {
+			uri += key + '=' + encodeURIComponent(params[key]) + '&';
+		}
+		if (uri.slice(-1) == "&")
+			uri = uri.substring(0, uri.length - 1);
+		if (uri == '?')
+			uri = window.location.href.split('?')[0];
+		return uri;
+	}
+	function find_child(node, selector) {
+		var children = node.querySelectorAll(selector);
+		if (children.length) return children[0];
+	}
+	function find_group(node) {
+		var parent = node.parentElement;
+		if (!parent) return;
+		if (parent.id == "frames") return node;
+		return find_group(parent);
+	}
+	function orig_save(e, attr, val) {
+		if (e.attributes["_orig_" + attr] != undefined) return;
+		if (e.attributes[attr] == undefined) return;
+		if (val == undefined) val = e.attributes[attr].value;
+		e.setAttribute("_orig_" + attr, val);
+	}
+	function orig_load(e, attr) {
+		if (e.attributes["_orig_"+attr] == undefined) return;
+		e.attributes[attr].value = e.attributes["_orig_" + attr].value;
+		e.removeAttribute("_orig_"+attr);
+	}
+	function g_to_text(e) {
+		var text = find_child(e, "title").firstChild.nodeValue;
+		return (text)
+	}
+	function g_to_func(e) {
+		var func = g_to_text(e);
+		// if there's any manipulation we want to do to the function
+		// name before it's searched, do it here before returning.
+		return (func);
+	}
+	function update_text(e) {
+		var r = find_child(e, "rect");
+		var t = find_child(e, "text");
+		var w = parseFloat(r.attributes.width.value) -3;
+		var txt = find_child(e, "title").textContent.replace(/\([^(]*\)$/,"");
+		t.attributes.x.value = parseFloat(r.attributes.x.value) + 3;
+
+		// Smaller than this size won't fit anything
+		if (w < 2 * 12 * 0.59) {
+			t.textContent = "";
+			return;
+		}
+
+		t.textContent = txt;
+		var sl = t.getSubStringLength(0, txt.length);
+		// check if only whitespace or if we can fit the entire string into width w
+		if (/^ *$/.test(txt) || sl < w)
+			return;
+
+		// this isn't perfect, but gives a good starting point
+		// and avoids calling getSubStringLength too often
+		var start = Math.floor((w/sl) * txt.length);
+		for (var x = start; x > 0; x = x-2) {
+			if (t.getSubStringLength(0, x + 2) <= w) {
+				t.textContent = txt.substring(0, x) + "..";
+				return;
+			}
+		}
+		t.textContent = "";
+	}
+
+	// zoom
+	function zoom_reset(e) {
+		if (e.attributes != undefined) {
+			orig_load(e, "x");
+			orig_load(e, "width");
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_reset(c[i]);
+		}
+	}
+	function zoom_child(e, x, ratio) {
+		if (e.attributes != undefined) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = (parseFloat(e.attributes.x.value) - x - 10) * ratio + 10;
+				if (e.tagName == "text")
+					e.attributes.x.value = find_child(e.parentNode, "rect[x]").attributes.x.value + 3;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseFloat(e.attributes.width.value) * ratio;
+			}
+		}
+
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_child(c[i], x - 10, ratio);
+		}
+	}
+	function zoom_parent(e) {
+		if (e.attributes) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = 10;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseInt(svg.width.baseVal.value) - (10 * 2);
+			}
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_parent(c[i]);
+		}
+	}
+	function zoom(node) {
+		var attr = find_child(node, "rect").attributes;
+		var width = parseFloat(attr.width.value);
+		var xmin = parseFloat(attr.x.value);
+		var xmax = parseFloat(xmin + width);
+		var ymin = parseFloat(attr.y.value);
+		var ratio = (svg.width.baseVal.value - 2 * 10) / width;
+
+		// XXX: Workaround for JavaScript float issues (fix me)
+		var fudge = 0.0001;
+
+		unzoombtn.classList.remove("hide");
+
+		var el = document.getElementById("frames").children;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var a = find_child(e, "rect").attributes;
+			var ex = parseFloat(a.x.value);
+			var ew = parseFloat(a.width.value);
+			var upstack;
+			// Is it an ancestor
+			if (0 == 0) {
+				upstack = parseFloat(a.y.value) > ymin;
+			} else {
+				upstack = parseFloat(a.y.value) < ymin;
+			}
+			if (upstack) {
+				// Direct ancestor
+				if (ex <= xmin && (ex+ew+fudge) >= xmax) {
+					e.classList.add("parent");
+					zoom_parent(e);
+					update_text(e);
+				}
+				// not in current path
+				else
+					e.classList.add("hide");
+			}
+			// Children maybe
+			else {
+				// no common path
+				if (ex < xmin || ex + fudge >= xmax) {
+					e.classList.add("hide");
+				}
+				else {
+					zoom_child(e, xmin, ratio);
+					update_text(e);
+				}
+			}
+		}
+		search();
+	}
+	function unzoom(dont_update_text) {
+		unzoombtn.classList.add("hide");
+		var el = document.getElementById("frames").children;
+		for(var i = 0; i < el.length; i++) {
+			el[i].classList.remove("parent");
+			el[i].classList.remove("hide");
+			zoom_reset(el[i]);
+			if(!dont_update_text) update_text(el[i]);
+		}
+		search();
+	}
+	function clearzoom() {
+		unzoom();
+
+		// remove zoom state
+		var params = get_params();
+		if (params.x) delete params.x;
+		if (params.y) delete params.y;
+		history.replaceState(null, null, parse_params(params));
+	}
+
+	// search
+	function toggle_ignorecase() {
+		ignorecase = !ignorecase;
+		if (ignorecase) {
+			ignorecaseBtn.classList.add("show");
+		} else {
+			ignorecaseBtn.classList.remove("show");
+		}
+		reset_search();
+		search();
+	}
+	function reset_search() {
+		var el = document.querySelectorAll("#frames rect");
+		for (var i = 0; i < el.length; i++) {
+			orig_load(el[i], "fill")
+		}
+		var params = get_params();
+		delete params.s;
+		history.replaceState(null, null, parse_params(params));
+	}
+	function search_prompt() {
+		if (!searching) {
+			var term = prompt("Enter a search term (regexp " +
+			    "allowed, eg: ^ext4_)"
+			    + (ignorecase ? ", ignoring case" : "")
+			    + "\nPress Ctrl-i to toggle case sensitivity", "");
+			if (term != null) search(term);
+		} else {
+			reset_search();
+			searching = 0;
+			currentSearchTerm = null;
+			searchbtn.classList.remove("show");
+			searchbtn.firstChild.nodeValue = "Search"
+			matchedtxt.classList.add("hide");
+			matchedtxt.firstChild.nodeValue = ""
+		}
+	}
+	function search(term) {
+		if (term) currentSearchTerm = term;
+		if (currentSearchTerm === null) return;
+
+		var re = new RegExp(currentSearchTerm, ignorecase ? 'i' : '');
+		var el = document.getElementById("frames").children;
+		var matches = new Object();
+		var maxwidth = 0;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var func = g_to_func(e);
+			var rect = find_child(e, "rect");
+			if (func == null || rect == null)
+				continue;
+
+			// Save max width. Only works as we have a root frame
+			var w = parseFloat(rect.attributes.width.value);
+			if (w > maxwidth)
+				maxwidth = w;
+
+			if (func.match(re)) {
+				// highlight
+				var x = parseFloat(rect.attributes.x.value);
+				orig_save(rect, "fill");
+				rect.attributes.fill.value = "rgb(230,0,230)";
+
+				// remember matches
+				if (matches[x] == undefined) {
+					matches[x] = w;
+				} else {
+					if (w > matches[x]) {
+						// overwrite with parent
+						matches[x] = w;
+					}
+				}
+				searching = 1;
+			}
+		}
+		if (!searching)
+			return;
+		var params = get_params();
+		params.s = currentSearchTerm;
+		history.replaceState(null, null, parse_params(params));
+
+		searchbtn.classList.add("show");
+		searchbtn.firstChild.nodeValue = "Reset Search";
+
+		// calculate percent matched, excluding vertical overlap
+		var count = 0;
+		var lastx = -1;
+		var lastw = 0;
+		var keys = Array();
+		for (k in matches) {
+			if (matches.hasOwnProperty(k))
+				keys.push(k);
+		}
+		// sort the matched frames by their x location
+		// ascending, then width descending
+		keys.sort(function(a, b){
+			return a - b;
+		});
+		// Step through frames saving only the biggest bottom-up frames
+		// thanks to the sort order. This relies on the tree property
+		// where children are always smaller than their parents.
+		var fudge = 0.0001;	// JavaScript floating point
+		for (var k in keys) {
+			var x = parseFloat(keys[k]);
+			var w = matches[keys[k]];
+			if (x >= lastx + lastw - fudge) {
+				count += w;
+				lastx = x;
+				lastw = w;
+			}
+		}
+		// display matched percent
+		matchedtxt.classList.remove("hide");
+		var pct = 100 * count / maxwidth;
+		if (pct != 100) pct = pct.toFixed(1)
+		matchedtxt.firstChild.nodeValue = "Matched: " + pct + "%";
+	}
+]]>
+</script>
+<rect x="0.0" y="0" width="1200.0" height="534.0" fill="url(#background)"  />
+<text id="title" x="600.00" y="24" >dfs, 1000 nodes, allocations</text>
+<text id="details" x="10.00" y="517" > </text>
+<text id="unzoom" x="10.00" y="24" class="hide">Reset Zoom</text>
+<text id="search" x="1090.00" y="24" >Search</text>
+<text id="ignorecase" x="1174.00" y="24" >ic</text>
+<text id="matched" x="1090.00" y="517" > </text>
+<g id="frames">
+<g >
+<title>0x12b31011262072 (3,348 allocations, 0.08%)</title><rect x="17.7" y="469" width="1.0" height="15.0" fill="rgb(0,218,119)" rx="2" ry="2" />
+<text  x="20.74" y="479.5" ></text>
+</g>
+<g >
+<title>DFS::dfs(unsigned int) (DFS.cpp) (1,682,858 allocations, 41.93%)</title><rect x="425.2" y="469" width="494.8" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="428.21" y="479.5" >DFS::dfs(unsigned int) (DFS.cpp)</text>
+</g>
+<g >
+<title>0x2ab31011261fe2 (4,016 allocations, 0.10%)</title><rect x="75.2" y="469" width="1.2" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="78.19" y="479.5" ></text>
+</g>
+<g >
+<title>0x3bb31011261e8a (16,650 allocations, 0.41%)</title><rect x="161.2" y="469" width="4.9" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="164.21" y="479.5" ></text>
+</g>
+<g >
+<title>0x34b31011262072 (3,443 allocations, 0.09%)</title><rect x="124.4" y="469" width="1.0" height="15.0" fill="rgb(0,192,10)" rx="2" ry="2" />
+<text  x="127.41" y="479.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="149" width="425.3" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="432.11" y="159.5" >std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsig..</text>
+</g>
+<g >
+<title>0x6cb31011261eca (6,985 allocations, 0.17%)</title><rect x="1112.2" y="277" width="2.1" height="15.0" fill="rgb(0,195,24)" rx="2" ry="2" />
+<text  x="1115.20" y="287.5" ></text>
+</g>
+<g >
+<title>0x45b31011261eca (6,222 allocations, 0.16%)</title><rect x="1034.3" y="277" width="1.9" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="1037.35" y="287.5" ></text>
+</g>
+<g >
+<title>0x78b31011261fe2 (4,651 allocations, 0.12%)</title><rect x="377.5" y="469" width="1.4" height="15.0" fill="rgb(0,201,47)" rx="2" ry="2" />
+<text  x="380.49" y="479.5" ></text>
+</g>
+<g >
+<title>QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (999 allocations, 0.02%)</title><rect x="948.4" y="341" width="0.3" height="15.0" fill="rgb(0,193,12)" rx="2" ry="2" />
+<text  x="951.42" y="351.5" ></text>
+</g>
+<g >
+<title>0x3cb31011261e8a (18,116 allocations, 0.45%)</title><rect x="167.3" y="469" width="5.3" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="170.28" y="479.5" ></text>
+</g>
+<g >
+<title>0x70b31011261eca (8,455 allocations, 0.21%)</title><rect x="338.0" y="469" width="2.5" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="340.99" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="53" width="0.3" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="924.12" y="63.5" ></text>
+</g>
+<g >
+<title>0x2eb31011262072 (4,659 allocations, 0.12%)</title><rect x="103.0" y="469" width="1.4" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="106.00" y="479.5" ></text>
+</g>
+<g >
+<title>0x4eb31011261fe2 (3,717 allocations, 0.09%)</title><rect x="235.9" y="469" width="1.1" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="238.87" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="309" width="0.5" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="923.04" y="319.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="101" width="425.3" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="432.11" y="111.5" >std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operat..</text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="357" width="3.9" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="428.21" y="367.5" ></text>
+</g>
+<g >
+<title>0x7bb31011262072 (2,382 allocations, 0.06%)</title><rect x="390.6" y="469" width="0.7" height="15.0" fill="rgb(0,219,124)" rx="2" ry="2" />
+<text  x="393.58" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (13,221 allocations, 0.33%)</title><rect x="944.2" y="277" width="3.9" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="947.23" y="287.5" ></text>
+</g>
+<g >
+<title>0x43b31011261eca (6,589 allocations, 0.16%)</title><rect x="1032.4" y="277" width="1.9" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="1035.41" y="287.5" ></text>
+</g>
+<g >
+<title>all (4,013,037 allocations, 100%)</title><rect x="10.0" y="485" width="1180.0" height="15.0" fill="rgb(0,198,35)" rx="2" ry="2" />
+<text  x="13.00" y="495.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (13,221 allocations, 0.33%)</title><rect x="944.2" y="261" width="3.9" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="947.23" y="271.5" ></text>
+</g>
+<g >
+<title>0x29b31011261eca (6,866 allocations, 0.17%)</title><rect x="993.5" y="277" width="2.1" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="996.55" y="287.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt;::pair(std::pair&lt;&gt; const&amp;) (stl_pair.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="293" width="425.3" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="432.11" y="303.5" >std::pair&lt;&gt;::pair(std::pair&lt;&gt; const&amp;) (stl_pair.h)</text>
+</g>
+<g >
+<title>0x72b31011262072 (3,718 allocations, 0.09%)</title><rect x="350.4" y="469" width="1.1" height="15.0" fill="rgb(0,229,166)" rx="2" ry="2" />
+<text  x="353.43" y="479.5" ></text>
+</g>
+<g >
+<title>0x5db31011261eca (6,144 allocations, 0.15%)</title><rect x="1085.0" y="277" width="1.8" height="15.0" fill="rgb(0,195,24)" rx="2" ry="2" />
+<text  x="1088.03" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="53" width="22.8" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="924.37" y="63.5" >s..</text>
+</g>
+<g >
+<title>0x4bb31011262072 (4,418 allocations, 0.11%)</title><rect x="226.4" y="469" width="1.3" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="229.40" y="479.5" ></text>
+</g>
+<g >
+<title>0x5eb31011261eca (5,465 allocations, 0.14%)</title><rect x="1086.8" y="277" width="1.6" height="15.0" fill="rgb(0,239,207)" rx="2" ry="2" />
+<text  x="1089.84" y="287.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="389" width="0.3" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="952.59" y="399.5" ></text>
+</g>
+<g >
+<title>0x71b31011261fe2 (4,500 allocations, 0.11%)</title><rect x="346.9" y="469" width="1.4" height="15.0" fill="rgb(0,196,27)" rx="2" ry="2" />
+<text  x="349.94" y="479.5" ></text>
+</g>
+<g >
+<title>0x78b31011262072 (3,292 allocations, 0.08%)</title><rect x="378.9" y="469" width="0.9" height="15.0" fill="rgb(0,190,3)" rx="2" ry="2" />
+<text  x="381.85" y="479.5" ></text>
+</g>
+<g >
+<title>0x44b31011262072 (4,316 allocations, 0.11%)</title><rect x="203.7" y="469" width="1.2" height="15.0" fill="rgb(0,236,193)" rx="2" ry="2" />
+<text  x="206.65" y="479.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt;::pair(std::pair&lt;&gt; const&amp;) (stl_pair.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="405" width="210.8" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="954.48" y="415.5" >std::pair&lt;&gt;::pair(std::pair..</text>
+</g>
+<g >
+<title>0x1cb31011262072 (3,829 allocations, 0.10%)</title><rect x="48.2" y="469" width="1.1" height="15.0" fill="rgb(0,201,49)" rx="2" ry="2" />
+<text  x="51.21" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_iterator&lt;&gt; std::map&lt;&gt;::emplace_hint&lt;&gt;(std::_Rb_tree_const_iterator&lt;&gt;, unsigned int&amp;, Edge&amp;&amp;) (stl_map.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="437" width="0.9" height="15.0" fill="rgb(0,234,185)" rx="2" ry="2" />
+<text  x="951.71" y="447.5" ></text>
+</g>
+<g >
+<title>0x42b31011261fe2 (3,137 allocations, 0.08%)</title><rect x="197.5" y="469" width="0.9" height="15.0" fill="rgb(0,209,81)" rx="2" ry="2" />
+<text  x="200.49" y="479.5" ></text>
+</g>
+<g >
+<title>0x3ab31011262072 (4,313 allocations, 0.11%)</title><rect x="150.3" y="469" width="1.3" height="15.0" fill="rgb(0,201,49)" rx="2" ry="2" />
+<text  x="153.30" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (884 allocations, 0.02%)</title><rect x="948.2" y="277" width="0.2" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="951.15" y="287.5" ></text>
+</g>
+<g >
+<title>0x2db31011261eca (8,502 allocations, 0.21%)</title><rect x="1000.2" y="277" width="2.5" height="15.0" fill="rgb(0,215,105)" rx="2" ry="2" />
+<text  x="1003.22" y="287.5" ></text>
+</g>
+<g >
+<title>0x5bb31011262072 (3,572 allocations, 0.09%)</title><rect x="282.6" y="469" width="1.0" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="285.59" y="479.5" ></text>
+</g>
+<g >
+<title>0x26b31011261eca (9,737 allocations, 0.24%)</title><rect x="986.0" y="277" width="2.8" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="988.96" y="287.5" ></text>
+</g>
+<g >
+<title>DFS::execute(unsigned int, unsigned int) (DFS.cpp) (94,737 allocations, 2.36%)</title><rect x="920.6" y="453" width="27.8" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="923.56" y="463.5" >D..</text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="309" width="0.3" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="924.12" y="319.5" ></text>
+</g>
+<g >
+<title>0x62b31011261e8a (15,127 allocations, 0.38%)</title><rect x="298.6" y="469" width="4.5" height="15.0" fill="rgb(0,190,0)" rx="2" ry="2" />
+<text  x="301.62" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (2,074 allocations, 0.05%)</title><rect x="919.4" y="373" width="0.6" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="922.43" y="383.5" ></text>
+</g>
+<g >
+<title>0x3cb31011261eca (7,018 allocations, 0.17%)</title><rect x="1021.3" y="277" width="2.0" height="15.0" fill="rgb(0,215,105)" rx="2" ry="2" />
+<text  x="1024.28" y="287.5" ></text>
+</g>
+<g >
+<title>0x16b31011262072 (4,742 allocations, 0.12%)</title><rect x="30.0" y="469" width="1.4" height="15.0" fill="rgb(0,192,10)" rx="2" ry="2" />
+<text  x="33.02" y="479.5" ></text>
+</g>
+<g >
+<title>0x7bb31011261eca (8,463 allocations, 0.21%)</title><rect x="1130.4" y="277" width="2.4" height="15.0" fill="rgb(0,195,24)" rx="2" ry="2" />
+<text  x="1133.36" y="287.5" ></text>
+</g>
+<g >
+<title>0x4fb31011262072 (3,978 allocations, 0.10%)</title><rect x="242.1" y="469" width="1.1" height="15.0" fill="rgb(0,213,96)" rx="2" ry="2" />
+<text  x="245.08" y="479.5" ></text>
+</g>
+<g >
+<title>0x46b31011261e8a (15,690 allocations, 0.39%)</title><rect x="204.9" y="469" width="4.6" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="207.92" y="479.5" ></text>
+</g>
+<g >
+<title>0x5b31011262072 (3,707 allocations, 0.09%)</title><rect x="276.8" y="469" width="1.1" height="15.0" fill="rgb(0,215,107)" rx="2" ry="2" />
+<text  x="279.77" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,682,847 allocations, 41.93%)</title><rect x="425.2" y="421" width="494.8" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="428.21" y="431.5" >std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h)</text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Auto_node::_Auto_node&lt;&gt;(std::_Rb_tree&lt;&gt;&amp;, std::piecewise_construct_t const&amp;, std::tuple&lt;&gt;&amp;&amp;, std::tuple&lt;&gt;&amp;&amp;) (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="949.9" y="373" width="0.9" height="15.0" fill="rgb(0,227,155)" rx="2" ry="2" />
+<text  x="952.89" y="383.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="341" width="0.5" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="923.04" y="351.5" ></text>
+</g>
+<g >
+<title>0x13b31011261eca (5,429 allocations, 0.14%)</title><rect x="958.3" y="277" width="1.6" height="15.0" fill="rgb(0,238,202)" rx="2" ry="2" />
+<text  x="961.27" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="341" width="0.3" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="924.12" y="351.5" ></text>
+</g>
+<g >
+<title>DFS::execute(unsigned int, unsigned int) (DFS.cpp) (1,768 allocations, 0.04%)</title><rect x="920.0" y="469" width="0.6" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="923.04" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (718,388 allocations, 17.90%)</title><rect x="951.1" y="453" width="211.2" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="954.06" y="463.5" >std::_Rb_tree&lt;&gt;::_M_copy(st..</text>
+</g>
+<g >
+<title>0xbb31011261e8a (15,922 allocations, 0.40%)</title><rect x="414.7" y="469" width="4.7" height="15.0" fill="rgb(0,228,163)" rx="2" ry="2" />
+<text  x="417.69" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (884 allocations, 0.02%)</title><rect x="948.2" y="293" width="0.2" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="951.15" y="303.5" ></text>
+</g>
+<g >
+<title>0x1db31011261eca (7,393 allocations, 0.18%)</title><rect x="972.8" y="277" width="2.2" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="975.79" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="325" width="425.3" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="432.11" y="335.5" >std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tre..</text>
+</g>
+<g >
+<title>0x65b31011261eca (6,625 allocations, 0.17%)</title><rect x="1095.4" y="277" width="1.9" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="1098.37" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="949.9" y="405" width="0.9" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="952.89" y="415.5" ></text>
+</g>
+<g >
+<title>Graph::getAdjacencyList() const (Graph.cpp) (91,918 allocations, 2.29%)</title><rect x="921.1" y="357" width="27.1" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="924.12" y="367.5" >G..</text>
+</g>
+<g >
+<title>0x4db31011261fe2 (4,473 allocations, 0.11%)</title><rect x="233.3" y="469" width="1.3" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="236.28" y="479.5" ></text>
+</g>
+<g >
+<title>0x76b31011262072 (3,778 allocations, 0.09%)</title><rect x="371.3" y="469" width="1.1" height="15.0" fill="rgb(0,203,57)" rx="2" ry="2" />
+<text  x="374.26" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (718,388 allocations, 17.90%)</title><rect x="951.1" y="437" width="211.2" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="954.06" y="447.5" >std::_Rb_tree&lt;&gt;::_Rb_tree(s..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="229" width="425.3" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="432.11" y="239.5" >std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(st..</text>
+</g>
+<g >
+<title>QString::number(unsigned int, int) (999 allocations, 0.02%)</title><rect x="948.4" y="405" width="0.3" height="15.0" fill="rgb(0,197,33)" rx="2" ry="2" />
+<text  x="951.42" y="415.5" ></text>
+</g>
+<g >
+<title>0x1eb31011261eca (6,103 allocations, 0.15%)</title><rect x="51.3" y="469" width="1.8" height="15.0" fill="rgb(0,215,105)" rx="2" ry="2" />
+<text  x="54.27" y="479.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (884 allocations, 0.02%)</title><rect x="948.2" y="325" width="0.2" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="951.15" y="335.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="165" width="3.9" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="428.21" y="175.5" ></text>
+</g>
+<g >
+<title>0xcb31011262072 (3,707 allocations, 0.09%)</title><rect x="421.5" y="469" width="1.1" height="15.0" fill="rgb(0,218,119)" rx="2" ry="2" />
+<text  x="424.52" y="479.5" ></text>
+</g>
+<g >
+<title>0x7fb31011261eca (7,377 allocations, 0.18%)</title><rect x="399.5" y="469" width="2.2" height="15.0" fill="rgb(0,219,125)" rx="2" ry="2" />
+<text  x="402.49" y="479.5" ></text>
+</g>
+<g >
+<title>QString::number(unsigned long long, int) (999 allocations, 0.02%)</title><rect x="948.4" y="389" width="0.3" height="15.0" fill="rgb(0,198,34)" rx="2" ry="2" />
+<text  x="951.42" y="399.5" ></text>
+</g>
+<g >
+<title>0x5cb31011261fe2 (3,693 allocations, 0.09%)</title><rect x="287.9" y="469" width="1.1" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="290.89" y="479.5" ></text>
+</g>
+<g >
+<title>0x49b31011261fe2 (3,706 allocations, 0.09%)</title><rect x="218.8" y="469" width="1.1" height="15.0" fill="rgb(0,214,101)" rx="2" ry="2" />
+<text  x="221.78" y="479.5" ></text>
+</g>
+<g >
+<title>0x3b31011261e8a (17,317 allocations, 0.43%)</title><rect x="151.6" y="469" width="5.1" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="154.57" y="479.5" ></text>
+</g>
+<g >
+<title>0x3bb31011261eca (6,765 allocations, 0.17%)</title><rect x="1019.3" y="277" width="2.0" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="1022.29" y="287.5" ></text>
+</g>
+<g >
+<title>0x3b31011261fe2 (3,158 allocations, 0.08%)</title><rect x="159.4" y="469" width="0.9" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="162.37" y="479.5" ></text>
+</g>
+<g >
+<title>0x4bb31011261eca (9,297 allocations, 0.23%)</title><rect x="1048.7" y="277" width="2.8" height="15.0" fill="rgb(0,215,105)" rx="2" ry="2" />
+<text  x="1051.73" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="325" width="0.3" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="924.12" y="335.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="341" width="425.3" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="432.11" y="351.5" >std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (221,182 allocations, 5.51%)</title><rect x="854.4" y="261" width="65.0" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="857.39" y="271.5" >std::_R..</text>
+</g>
+<g >
+<title>Graph::addNode(unsigned int, double, double) (Graph.cpp) (999 allocations, 0.02%)</title><rect x="948.4" y="437" width="0.3" height="15.0" fill="rgb(0,197,31)" rx="2" ry="2" />
+<text  x="951.42" y="447.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,682,847 allocations, 41.93%)</title><rect x="425.2" y="437" width="494.8" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="428.21" y="447.5" >std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h)</text>
+</g>
+<g >
+<title>0x15b31011261eca (7,446 allocations, 0.19%)</title><rect x="26.5" y="469" width="2.2" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="29.51" y="479.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (8,680 allocations, 0.22%)</title><rect x="1187.4" y="437" width="2.6" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="1190.45" y="447.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (1,768 allocations, 0.04%)</title><rect x="920.0" y="389" width="0.6" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="923.04" y="399.5" ></text>
+</g>
+<g >
+<title>0x1bb31011262072 (3,953 allocations, 0.10%)</title><rect x="45.9" y="469" width="1.2" height="15.0" fill="rgb(0,208,76)" rx="2" ry="2" />
+<text  x="48.91" y="479.5" ></text>
+</g>
+<g >
+<title>0x2cb31011261fe2 (4,206 allocations, 0.10%)</title><rect x="91.7" y="469" width="1.2" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="94.69" y="479.5" ></text>
+</g>
+<g >
+<title>0x12b31011261eca (6,658 allocations, 0.17%)</title><rect x="956.3" y="277" width="2.0" height="15.0" fill="rgb(0,194,19)" rx="2" ry="2" />
+<text  x="959.31" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (8,680 allocations, 0.22%)</title><rect x="1187.4" y="389" width="2.6" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="1190.45" y="399.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="69" width="425.3" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="432.11" y="79.5" >std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::piecewise_construct_t const&amp;, std::tuple&lt;&gt;&amp;&amp;, std::tuple&lt;&gt;&amp;&amp;) (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="949.9" y="389" width="0.9" height="15.0" fill="rgb(0,214,104)" rx="2" ry="2" />
+<text  x="952.89" y="399.5" ></text>
+</g>
+<g >
+<title>0x58b31011262072 (4,948 allocations, 0.12%)</title><rect x="263.3" y="469" width="1.5" height="15.0" fill="rgb(0,203,57)" rx="2" ry="2" />
+<text  x="266.32" y="479.5" ></text>
+</g>
+<g >
+<title>0x29b31011261fe2 (5,136 allocations, 0.13%)</title><rect x="73.7" y="469" width="1.5" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="76.68" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="165" width="0.5" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="923.04" y="175.5" ></text>
+</g>
+<g >
+<title>0x2eb31011261e8a (14,100 allocations, 0.35%)</title><rect x="98.9" y="469" width="4.1" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="101.86" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::piecewise_construct_t const&amp;, std::tuple&lt;&gt;&amp;&amp;, std::tuple&lt;&gt;&amp;&amp;) (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="950.8" y="373" width="0.3" height="15.0" fill="rgb(0,214,104)" rx="2" ry="2" />
+<text  x="953.77" y="383.5" ></text>
+</g>
+<g >
+<title>0x2b31011262072 (4,433 allocations, 0.11%)</title><rect x="81.5" y="469" width="1.3" height="15.0" fill="rgb(0,234,188)" rx="2" ry="2" />
+<text  x="84.49" y="479.5" ></text>
+</g>
+<g >
+<title>0xdb31011262072 (3,736 allocations, 0.09%)</title><rect x="1184.1" y="453" width="1.1" height="15.0" fill="rgb(0,211,92)" rx="2" ry="2" />
+<text  x="1187.08" y="463.5" ></text>
+</g>
+<g >
+<title>void std::__new_allocator&lt;&gt;::construct&lt;&gt;(std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (new_allocator.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="261" width="0.5" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="923.04" y="271.5" ></text>
+</g>
+<g >
+<title>0x34b31011261eca (7,088 allocations, 0.18%)</title><rect x="121.1" y="469" width="2.1" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="124.08" y="479.5" ></text>
+</g>
+<g >
+<title>0x30b31011262072 (4,135 allocations, 0.10%)</title><rect x="111.4" y="469" width="1.2" height="15.0" fill="rgb(0,218,119)" rx="2" ry="2" />
+<text  x="114.40" y="479.5" ></text>
+</g>
+<g >
+<title>0xcb31011261fe2 (3,404 allocations, 0.08%)</title><rect x="420.5" y="469" width="1.0" height="15.0" fill="rgb(0,228,163)" rx="2" ry="2" />
+<text  x="423.52" y="479.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="133" width="0.5" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="923.04" y="143.5" ></text>
+</g>
+<g >
+<title>0x7db31011261fe2 (3,168 allocations, 0.08%)</title><rect x="392.9" y="469" width="0.9" height="15.0" fill="rgb(0,217,113)" rx="2" ry="2" />
+<text  x="395.90" y="479.5" ></text>
+</g>
+<g >
+<title>0xab31011262072 (4,419 allocations, 0.11%)</title><rect x="413.4" y="469" width="1.3" height="15.0" fill="rgb(0,231,173)" rx="2" ry="2" />
+<text  x="416.39" y="479.5" ></text>
+</g>
+<g >
+<title>void std::allocator_traits&lt;&gt;::construct&lt;&gt;(std::allocator&lt;&gt;&amp;, std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (alloc_traits.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="373" width="210.8" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="954.48" y="383.5" >void std::allocator_traits&lt;..</text>
+</g>
+<g >
+<title>0x7ab31011262072 (3,154 allocations, 0.08%)</title><rect x="1181.8" y="453" width="1.0" height="15.0" fill="rgb(0,225,151)" rx="2" ry="2" />
+<text  x="1184.85" y="463.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (13,221 allocations, 0.33%)</title><rect x="944.2" y="309" width="3.9" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="947.23" y="319.5" ></text>
+</g>
+<g >
+<title>0xfb31011261fe2 (4,064 allocations, 0.10%)</title><rect x="424.0" y="469" width="1.2" height="15.0" fill="rgb(0,209,81)" rx="2" ry="2" />
+<text  x="427.01" y="479.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt; std::map&lt;&gt;::emplace&lt;&gt;(unsigned int&amp;, Edge&amp;&amp;) (stl_map.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="421" width="0.9" height="15.0" fill="rgb(0,213,99)" rx="2" ry="2" />
+<text  x="951.71" y="431.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (23,359 allocations, 0.58%)</title><rect x="1155.4" y="229" width="6.9" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="1158.43" y="239.5" ></text>
+</g>
+<g >
+<title>0x58b31011261fe2 (3,846 allocations, 0.10%)</title><rect x="262.2" y="469" width="1.1" height="15.0" fill="rgb(0,214,101)" rx="2" ry="2" />
+<text  x="265.19" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="85" width="425.3" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="432.11" y="95.5" >std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std..</text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="101" width="22.8" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="924.37" y="111.5" >s..</text>
+</g>
+<g >
+<title>0x41b31011262072 (3,007 allocations, 0.07%)</title><rect x="196.6" y="469" width="0.9" height="15.0" fill="rgb(0,205,64)" rx="2" ry="2" />
+<text  x="199.61" y="479.5" ></text>
+</g>
+<g >
+<title>0x64b31011261eca (8,014 allocations, 0.20%)</title><rect x="308.0" y="469" width="2.4" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="311.01" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="213" width="0.3" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="924.12" y="223.5" ></text>
+</g>
+<g >
+<title>0x74b31011262072 (4,393 allocations, 0.11%)</title><rect x="357.6" y="469" width="1.3" height="15.0" fill="rgb(0,216,112)" rx="2" ry="2" />
+<text  x="360.65" y="479.5" ></text>
+</g>
+<g >
+<title>Graph::getAdjacencyList() const (Graph.cpp) (1,768 allocations, 0.04%)</title><rect x="920.0" y="373" width="0.6" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="923.04" y="383.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::operator[](unsigned int const&amp;) (stl_map.h) (1,000 allocations, 0.02%)</title><rect x="950.8" y="453" width="0.3" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="953.77" y="463.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="117" width="22.8" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="924.37" y="127.5" >s..</text>
+</g>
+<g >
+<title>0x47b31011261eca (10,172 allocations, 0.25%)</title><rect x="1038.6" y="277" width="3.0" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="1041.56" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (884 allocations, 0.02%)</title><rect x="948.2" y="357" width="0.2" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="951.15" y="367.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="373" width="0.3" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="952.59" y="383.5" ></text>
+</g>
+<g >
+<title>DFS::dfs(unsigned int) (DFS.cpp) (91,931 allocations, 2.29%)</title><rect x="921.1" y="437" width="27.1" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="924.12" y="447.5" >D..</text>
+</g>
+<g >
+<title>0x33b31011261eca (9,190 allocations, 0.23%)</title><rect x="1011.9" y="277" width="2.7" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="1014.89" y="287.5" ></text>
+</g>
+<g >
+<title>0x7eb31011261fe2 (4,806 allocations, 0.12%)</title><rect x="396.9" y="469" width="1.4" height="15.0" fill="rgb(0,210,86)" rx="2" ry="2" />
+<text  x="399.91" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="133" width="22.8" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="924.37" y="143.5" >s..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="85" width="0.5" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="923.04" y="95.5" ></text>
+</g>
+<g >
+<title>0x5b31011261eca (6,596 allocations, 0.16%)</title><rect x="273.5" y="469" width="1.9" height="15.0" fill="rgb(0,191,7)" rx="2" ry="2" />
+<text  x="276.48" y="479.5" ></text>
+</g>
+<g >
+<title>0x2bb31011261eca (6,954 allocations, 0.17%)</title><rect x="998.2" y="277" width="2.0" height="15.0" fill="rgb(0,228,159)" rx="2" ry="2" />
+<text  x="1001.18" y="287.5" ></text>
+</g>
+<g >
+<title>0x6db31011261eca (7,715 allocations, 0.19%)</title><rect x="1114.3" y="277" width="2.2" height="15.0" fill="rgb(0,239,207)" rx="2" ry="2" />
+<text  x="1117.25" y="287.5" ></text>
+</g>
+<g >
+<title>0x6cb31011262072 (4,593 allocations, 0.11%)</title><rect x="328.8" y="469" width="1.4" height="15.0" fill="rgb(0,219,124)" rx="2" ry="2" />
+<text  x="331.80" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,682,847 allocations, 41.93%)</title><rect x="425.2" y="453" width="494.8" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="428.21" y="463.5" >std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt;..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (8,680 allocations, 0.22%)</title><rect x="1187.4" y="405" width="2.6" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="1190.45" y="415.5" ></text>
+</g>
+<g >
+<title>0x40b31011261eca (8,325 allocations, 0.21%)</title><rect x="1025.3" y="277" width="2.5" height="15.0" fill="rgb(0,238,202)" rx="2" ry="2" />
+<text  x="1028.31" y="287.5" ></text>
+</g>
+<g >
+<title>0x7eb31011261eca (7,302 allocations, 0.18%)</title><rect x="394.8" y="469" width="2.1" height="15.0" fill="rgb(0,226,152)" rx="2" ry="2" />
+<text  x="397.76" y="479.5" ></text>
+</g>
+<g >
+<title>0x6db31011261fe2 (3,710 allocations, 0.09%)</title><rect x="330.2" y="469" width="1.0" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="333.15" y="479.5" ></text>
+</g>
+<g >
+<title>0xcb31011261eca (7,810 allocations, 0.19%)</title><rect x="1146.8" y="277" width="2.3" height="15.0" fill="rgb(0,194,19)" rx="2" ry="2" />
+<text  x="1149.80" y="287.5" ></text>
+</g>
+<g >
+<title>0x2db31011261e8a (15,325 allocations, 0.38%)</title><rect x="92.9" y="469" width="4.5" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="95.93" y="479.5" ></text>
+</g>
+<g >
+<title>0x62b31011262072 (3,838 allocations, 0.10%)</title><rect x="1176.0" y="453" width="1.1" height="15.0" fill="rgb(0,236,193)" rx="2" ry="2" />
+<text  x="1178.96" y="463.5" ></text>
+</g>
+<g >
+<title>0x51b31011262072 (3,316 allocations, 0.08%)</title><rect x="252.8" y="469" width="0.9" height="15.0" fill="rgb(0,198,37)" rx="2" ry="2" />
+<text  x="255.77" y="479.5" ></text>
+</g>
+<g >
+<title>0x6ab31011261fe2 (4,309 allocations, 0.11%)</title><rect x="323.0" y="469" width="1.2" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="325.95" y="479.5" ></text>
+</g>
+<g >
+<title>0x6b31011262072 (3,853 allocations, 0.10%)</title><rect x="326.6" y="469" width="1.1" height="15.0" fill="rgb(0,209,80)" rx="2" ry="2" />
+<text  x="329.55" y="479.5" ></text>
+</g>
+<g >
+<title>0x70b31011262072 (3,604 allocations, 0.09%)</title><rect x="1179.7" y="453" width="1.1" height="15.0" fill="rgb(0,192,10)" rx="2" ry="2" />
+<text  x="1182.71" y="463.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="197" width="3.9" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="428.21" y="207.5" ></text>
+</g>
+<g >
+<title>0x52b31011262072 (3,948 allocations, 0.10%)</title><rect x="255.3" y="469" width="1.2" height="15.0" fill="rgb(0,192,10)" rx="2" ry="2" />
+<text  x="258.34" y="479.5" ></text>
+</g>
+<g >
+<title>0x5fb31011261eca (7,764 allocations, 0.19%)</title><rect x="1088.4" y="277" width="2.3" height="15.0" fill="rgb(0,232,179)" rx="2" ry="2" />
+<text  x="1091.44" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (718,388 allocations, 17.90%)</title><rect x="951.1" y="469" width="211.2" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="954.06" y="479.5" >std::_Rb_tree_node_base* st..</text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="325" width="3.9" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="428.21" y="335.5" ></text>
+</g>
+<g >
+<title>0x67b31011261eca (10,666 allocations, 0.27%)</title><rect x="1097.3" y="277" width="3.2" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="1100.32" y="287.5" ></text>
+</g>
+<g >
+<title>0x1bb31011261eca (9,598 allocations, 0.24%)</title><rect x="42.0" y="469" width="2.8" height="15.0" fill="rgb(0,234,187)" rx="2" ry="2" />
+<text  x="44.97" y="479.5" ></text>
+</g>
+<g >
+<title>0x14b31011262072 (4,199 allocations, 0.10%)</title><rect x="20.6" y="469" width="1.2" height="15.0" fill="rgb(0,205,64)" rx="2" ry="2" />
+<text  x="23.58" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (884 allocations, 0.02%)</title><rect x="948.2" y="341" width="0.2" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="951.15" y="351.5" ></text>
+</g>
+<g >
+<title>0x6eb31011261eca (8,215 allocations, 0.20%)</title><rect x="331.2" y="469" width="2.5" height="15.0" fill="rgb(0,232,179)" rx="2" ry="2" />
+<text  x="334.25" y="479.5" ></text>
+</g>
+<g >
+<title>0x3db31011261e8a (15,420 allocations, 0.38%)</title><rect x="174.9" y="469" width="4.5" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="177.86" y="479.5" ></text>
+</g>
+<g >
+<title>0x1fb31011262072 (3,807 allocations, 0.09%)</title><rect x="58.2" y="469" width="1.1" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="61.21" y="479.5" ></text>
+</g>
+<g >
+<title>0x5ab31011261fe2 (3,845 allocations, 0.10%)</title><rect x="271.2" y="469" width="1.2" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="274.23" y="479.5" ></text>
+</g>
+<g >
+<title>0x5b31011261fe2 (4,563 allocations, 0.11%)</title><rect x="275.4" y="469" width="1.4" height="15.0" fill="rgb(0,225,151)" rx="2" ry="2" />
+<text  x="278.42" y="479.5" ></text>
+</g>
+<g >
+<title>0x4b31011261fe2 (4,047 allocations, 0.10%)</title><rect x="224.1" y="469" width="1.2" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="227.06" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="69" width="22.8" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="924.37" y="79.5" >s..</text>
+</g>
+<g >
+<title>0x25b31011262072 (4,661 allocations, 0.12%)</title><rect x="1163.4" y="453" width="1.4" height="15.0" fill="rgb(0,192,10)" rx="2" ry="2" />
+<text  x="1166.44" y="463.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="389" width="0.9" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="951.71" y="399.5" ></text>
+</g>
+<g >
+<title>0x69b31011262072 (3,462 allocations, 0.09%)</title><rect x="321.9" y="469" width="1.1" height="15.0" fill="rgb(0,190,3)" rx="2" ry="2" />
+<text  x="324.94" y="479.5" ></text>
+</g>
+<g >
+<title>0x50b31011261fe2 (3,979 allocations, 0.10%)</title><rect x="247.4" y="469" width="1.1" height="15.0" fill="rgb(0,215,108)" rx="2" ry="2" />
+<text  x="250.38" y="479.5" ></text>
+</g>
+<g >
+<title>0x12b31011261e8a (16,435 allocations, 0.41%)</title><rect x="11.9" y="469" width="4.9" height="15.0" fill="rgb(0,222,135)" rx="2" ry="2" />
+<text  x="14.94" y="479.5" ></text>
+</g>
+<g >
+<title>0x51b31011261eca (10,147 allocations, 0.25%)</title><rect x="1058.8" y="277" width="3.0" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="1061.83" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="133" width="425.3" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="432.11" y="143.5" >std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h)</text>
+</g>
+<g >
+<title>0x5bb31011261e8a (16,087 allocations, 0.40%)</title><rect x="277.9" y="469" width="4.7" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="280.86" y="479.5" ></text>
+</g>
+<g >
+<title>0x7fb31011261fe2 (3,758 allocations, 0.09%)</title><rect x="401.7" y="469" width="1.1" height="15.0" fill="rgb(0,204,59)" rx="2" ry="2" />
+<text  x="404.66" y="479.5" ></text>
+</g>
+<g >
+<title>0x1bb31011261fe2 (3,831 allocations, 0.10%)</title><rect x="44.8" y="469" width="1.1" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="47.79" y="479.5" ></text>
+</g>
+<g >
+<title>0x56b31011261eca (8,524 allocations, 0.21%)</title><rect x="1069.8" y="277" width="2.5" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="1072.77" y="287.5" ></text>
+</g>
+<g >
+<title>0x10b31011261fe2 (3,614 allocations, 0.09%)</title><rect x="10.0" y="469" width="1.1" height="15.0" fill="rgb(0,191,7)" rx="2" ry="2" />
+<text  x="13.00" y="479.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::operator[](unsigned int const&amp;) (stl_map.h) (3,000 allocations, 0.07%)</title><rect x="949.9" y="341" width="0.9" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="952.89" y="351.5" ></text>
+</g>
+<g >
+<title>0x1eb31011261fe2 (4,130 allocations, 0.10%)</title><rect x="53.1" y="469" width="1.2" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="56.06" y="479.5" ></text>
+</g>
+<g >
+<title>0x15b31011261e8a (15,972 allocations, 0.40%)</title><rect x="21.8" y="469" width="4.7" height="15.0" fill="rgb(0,202,54)" rx="2" ry="2" />
+<text  x="24.81" y="479.5" ></text>
+</g>
+<g >
+<title>0x7db31011261eca (6,683 allocations, 0.17%)</title><rect x="1134.8" y="277" width="2.0" height="15.0" fill="rgb(0,232,179)" rx="2" ry="2" />
+<text  x="1137.85" y="287.5" ></text>
+</g>
+<g >
+<title>makeGraph(unsigned int) (profile_algorithms.cpp) (7,999 allocations, 0.20%)</title><rect x="948.4" y="453" width="2.4" height="15.0" fill="rgb(0,195,24)" rx="2" ry="2" />
+<text  x="951.42" y="463.5" ></text>
+</g>
+<g >
+<title>0x10b31011261eca (8,710 allocations, 0.22%)</title><rect x="951.5" y="277" width="2.5" height="15.0" fill="rgb(0,207,73)" rx="2" ry="2" />
+<text  x="954.48" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="213" width="425.3" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="432.11" y="223.5" >std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operat..</text>
+</g>
+<g >
+<title>DFS::checkConditions(unsigned int) const (DFS.cpp) (1,912 allocations, 0.05%)</title><rect x="920.6" y="437" width="0.5" height="15.0" fill="rgb(0,206,69)" rx="2" ry="2" />
+<text  x="923.56" y="447.5" ></text>
+</g>
+<g >
+<title>0x4bb31011261fe2 (3,881 allocations, 0.10%)</title><rect x="225.3" y="469" width="1.1" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="228.25" y="479.5" ></text>
+</g>
+<g >
+<title>0xfb31011261eca (6,730 allocations, 0.17%)</title><rect x="1153.5" y="277" width="1.9" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="1156.45" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="293" width="22.8" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="924.37" y="303.5" >s..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="85" width="0.3" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="924.12" y="95.5" ></text>
+</g>
+<g >
+<title>0x67b31011261fe2 (4,301 allocations, 0.11%)</title><rect x="318.1" y="469" width="1.3" height="15.0" fill="rgb(0,214,101)" rx="2" ry="2" />
+<text  x="321.11" y="479.5" ></text>
+</g>
+<g >
+<title>0x1db31011261fe2 (3,245 allocations, 0.08%)</title><rect x="49.3" y="469" width="1.0" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="52.34" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,768 allocations, 0.04%)</title><rect x="920.0" y="405" width="0.6" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="923.04" y="415.5" ></text>
+</g>
+<g >
+<title>0x29b31011261e8a (15,440 allocations, 0.38%)</title><rect x="69.1" y="469" width="4.6" height="15.0" fill="rgb(0,220,128)" rx="2" ry="2" />
+<text  x="72.14" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (91,918 allocations, 2.29%)</title><rect x="921.1" y="389" width="27.1" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="924.12" y="399.5" >s..</text>
+</g>
+<g >
+<title>std::_Rb_tree_iterator&lt;&gt; std::_Rb_tree&lt;&gt;::_M_emplace_hint_unique&lt;&gt;(std::_Rb_tree_const_iterator&lt;&gt;, unsigned int&amp;, Edge&amp;&amp;) (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="309" width="0.9" height="15.0" fill="rgb(0,199,41)" rx="2" ry="2" />
+<text  x="951.71" y="319.5" ></text>
+</g>
+<g >
+<title>0x4db31011261e8a (15,459 allocations, 0.39%)</title><rect x="228.7" y="469" width="4.6" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="231.73" y="479.5" ></text>
+</g>
+<g >
+<title>0x61b31011261fe2 (4,530 allocations, 0.11%)</title><rect x="297.3" y="469" width="1.3" height="15.0" fill="rgb(0,202,54)" rx="2" ry="2" />
+<text  x="300.29" y="479.5" ></text>
+</g>
+<g >
+<title>0x69b31011261eca (8,145 allocations, 0.20%)</title><rect x="1102.8" y="277" width="2.4" height="15.0" fill="rgb(0,217,113)" rx="2" ry="2" />
+<text  x="1105.79" y="287.5" ></text>
+</g>
+<g >
+<title>0x71b31011261e8a (17,730 allocations, 0.44%)</title><rect x="341.7" y="469" width="5.2" height="15.0" fill="rgb(0,190,0)" rx="2" ry="2" />
+<text  x="344.73" y="479.5" ></text>
+</g>
+<g >
+<title>0x44b31011261fe2 (4,161 allocations, 0.10%)</title><rect x="202.4" y="469" width="1.3" height="15.0" fill="rgb(0,196,27)" rx="2" ry="2" />
+<text  x="205.43" y="479.5" ></text>
+</g>
+<g >
+<title>QString::QString(QChar const*, long long) (999 allocations, 0.02%)</title><rect x="948.4" y="357" width="0.3" height="15.0" fill="rgb(0,219,124)" rx="2" ry="2" />
+<text  x="951.42" y="367.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,667,498 allocations, 41.55%)</title><rect x="429.1" y="373" width="490.3" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="432.11" y="383.5" >std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_n..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="341" width="210.8" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="954.48" y="351.5" >std::_Rb_tree_node&lt;&gt;* std::..</text>
+</g>
+<g >
+<title>0x43b31011262072 (3,900 allocations, 0.10%)</title><rect x="1169.6" y="453" width="1.1" height="15.0" fill="rgb(0,192,10)" rx="2" ry="2" />
+<text  x="1172.60" y="463.5" ></text>
+</g>
+<g >
+<title>0x3ab31011261fe2 (3,786 allocations, 0.09%)</title><rect x="149.2" y="469" width="1.1" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="152.19" y="479.5" ></text>
+</g>
+<g >
+<title>0x65b31011262072 (3,249 allocations, 0.08%)</title><rect x="1177.1" y="453" width="0.9" height="15.0" fill="rgb(0,216,112)" rx="2" ry="2" />
+<text  x="1180.09" y="463.5" ></text>
+</g>
+<g >
+<title>0x14b31011261eca (7,922 allocations, 0.20%)</title><rect x="959.9" y="277" width="2.3" height="15.0" fill="rgb(0,231,175)" rx="2" ry="2" />
+<text  x="962.86" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (221,182 allocations, 5.51%)</title><rect x="854.4" y="309" width="65.0" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="857.39" y="319.5" >std::_R..</text>
+</g>
+<g >
+<title>void std::allocator_traits&lt;&gt;::construct&lt;&gt;(std::allocator&lt;&gt;&amp;, std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (alloc_traits.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="229" width="22.8" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="924.37" y="239.5" >v..</text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (718,388 allocations, 17.90%)</title><rect x="951.1" y="421" width="211.2" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="954.06" y="431.5" >std::map&lt;&gt;::map(std::map&lt;&gt; ..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (8,680 allocations, 0.22%)</title><rect x="1187.4" y="373" width="2.6" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="1190.45" y="383.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,768 allocations, 0.04%)</title><rect x="920.0" y="437" width="0.6" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="923.04" y="447.5" ></text>
+</g>
+<g >
+<title>0x39b31011261fe2 (4,352 allocations, 0.11%)</title><rect x="146.9" y="469" width="1.3" height="15.0" fill="rgb(0,220,128)" rx="2" ry="2" />
+<text  x="149.87" y="479.5" ></text>
+</g>
+<g >
+<title>0x18b31011261fe2 (3,182 allocations, 0.08%)</title><rect x="33.8" y="469" width="0.9" height="15.0" fill="rgb(0,190,0)" rx="2" ry="2" />
+<text  x="36.76" y="479.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (837 allocations, 0.02%)</title><rect x="921.1" y="293" width="0.3" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="924.12" y="303.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="261" width="0.5" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="923.56" y="271.5" ></text>
+</g>
+<g >
+<title>0x4ab31011261eca (7,910 allocations, 0.20%)</title><rect x="1046.4" y="277" width="2.3" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="1049.41" y="287.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (837 allocations, 0.02%)</title><rect x="921.1" y="149" width="0.3" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="924.12" y="159.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (2,074 allocations, 0.05%)</title><rect x="919.4" y="309" width="0.6" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="922.43" y="319.5" ></text>
+</g>
+<g >
+<title>0x54b31011261fe2 (3,383 allocations, 0.08%)</title><rect x="257.8" y="469" width="1.0" height="15.0" fill="rgb(0,190,0)" rx="2" ry="2" />
+<text  x="260.80" y="479.5" ></text>
+</g>
+<g >
+<title>0x38b31011261fe2 (4,377 allocations, 0.11%)</title><rect x="138.6" y="469" width="1.3" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="141.58" y="479.5" ></text>
+</g>
+<g >
+<title>0x2db31011261fe2 (4,846 allocations, 0.12%)</title><rect x="97.4" y="469" width="1.5" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="100.43" y="479.5" ></text>
+</g>
+<g >
+<title>0x34b31011261fe2 (4,240 allocations, 0.11%)</title><rect x="123.2" y="469" width="1.2" height="15.0" fill="rgb(0,202,54)" rx="2" ry="2" />
+<text  x="126.16" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (90,956 allocations, 2.27%)</title><rect x="921.4" y="341" width="26.7" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="924.37" y="351.5" >s..</text>
+</g>
+<g >
+<title>0x48b31011261eca (8,210 allocations, 0.20%)</title><rect x="1041.6" y="277" width="2.4" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="1044.56" y="287.5" ></text>
+</g>
+<g >
+<title>0xbb31011261fe2 (3,924 allocations, 0.10%)</title><rect x="419.4" y="469" width="1.1" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="422.37" y="479.5" ></text>
+</g>
+<g >
+<title>0x48b31011261fe2 (3,592 allocations, 0.09%)</title><rect x="213.0" y="469" width="1.1" height="15.0" fill="rgb(0,220,128)" rx="2" ry="2" />
+<text  x="216.02" y="479.5" ></text>
+</g>
+<g >
+<title>0x27b31011262072 (2,588 allocations, 0.06%)</title><rect x="66.1" y="469" width="0.7" height="15.0" fill="rgb(0,229,166)" rx="2" ry="2" />
+<text  x="69.06" y="479.5" ></text>
+</g>
+<g >
+<title>0x62b31011261eca (8,066 allocations, 0.20%)</title><rect x="303.1" y="469" width="2.3" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="306.07" y="479.5" ></text>
+</g>
+<g >
+<title>0x6eb31011262072 (3,212 allocations, 0.08%)</title><rect x="1178.8" y="453" width="0.9" height="15.0" fill="rgb(0,206,69)" rx="2" ry="2" />
+<text  x="1181.77" y="463.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="197" width="0.5" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="923.04" y="207.5" ></text>
+</g>
+<g >
+<title>0x2fb31011262072 (3,544 allocations, 0.09%)</title><rect x="1166.1" y="453" width="1.1" height="15.0" fill="rgb(0,225,151)" rx="2" ry="2" />
+<text  x="1169.11" y="463.5" ></text>
+</g>
+<g >
+<title>0x3db31011261eca (6,684 allocations, 0.17%)</title><rect x="1023.3" y="277" width="2.0" height="15.0" fill="rgb(0,208,78)" rx="2" ry="2" />
+<text  x="1026.34" y="287.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt;::pair(std::pair&lt;&gt; const&amp;) (stl_pair.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="309" width="3.9" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="428.21" y="319.5" ></text>
+</g>
+<g >
+<title>0x6b31011261fe2 (4,420 allocations, 0.11%)</title><rect x="325.3" y="469" width="1.3" height="15.0" fill="rgb(0,219,124)" rx="2" ry="2" />
+<text  x="328.25" y="479.5" ></text>
+</g>
+<g >
+<title>0x39b31011261eca (9,460 allocations, 0.24%)</title><rect x="144.1" y="469" width="2.8" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="147.09" y="479.5" ></text>
+</g>
+<g >
+<title>0x2b31011261eca (8,687 allocations, 0.22%)</title><rect x="77.8" y="469" width="2.6" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="80.80" y="479.5" ></text>
+</g>
+<g >
+<title>0x3ab31011261eca (7,745 allocations, 0.19%)</title><rect x="1017.0" y="277" width="2.3" height="15.0" fill="rgb(0,228,159)" rx="2" ry="2" />
+<text  x="1020.01" y="287.5" ></text>
+</g>
+<g >
+<title>0x9b31011262072 (4,456 allocations, 0.11%)</title><rect x="1182.8" y="453" width="1.3" height="15.0" fill="rgb(0,239,208)" rx="2" ry="2" />
+<text  x="1185.77" y="463.5" ></text>
+</g>
+<g >
+<title>void std::_Rb_tree&lt;&gt;::_M_construct_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::pair&lt;&gt; const&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="229" width="0.3" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="924.12" y="239.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="309" width="425.3" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="432.11" y="319.5" >std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h)</text>
+</g>
+<g >
+<title>0x72b31011261eca (7,362 allocations, 0.18%)</title><rect x="348.3" y="469" width="2.1" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="351.27" y="479.5" ></text>
+</g>
+<g >
+<title>0x74b31011261fe2 (4,859 allocations, 0.12%)</title><rect x="356.2" y="469" width="1.4" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="359.22" y="479.5" ></text>
+</g>
+<g >
+<title>0x1ab31011261eca (9,088 allocations, 0.23%)</title><rect x="966.0" y="277" width="2.7" height="15.0" fill="rgb(0,190,4)" rx="2" ry="2" />
+<text  x="969.01" y="287.5" ></text>
+</g>
+<g >
+<title>0x23b31011262072 (4,044 allocations, 0.10%)</title><rect x="63.9" y="469" width="1.2" height="15.0" fill="rgb(0,205,64)" rx="2" ry="2" />
+<text  x="66.92" y="479.5" ></text>
+</g>
+<g >
+<title>DFS::execute(unsigned int, unsigned int) (DFS.cpp) (1,000 allocations, 0.02%)</title><rect x="950.8" y="437" width="0.3" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="953.77" y="447.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (2,074 allocations, 0.05%)</title><rect x="919.4" y="293" width="0.6" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="922.43" y="303.5" ></text>
+</g>
+<g >
+<title>0x75b31011261e8a (15,738 allocations, 0.39%)</title><rect x="358.9" y="469" width="4.7" height="15.0" fill="rgb(0,214,101)" rx="2" ry="2" />
+<text  x="361.94" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (13,221 allocations, 0.33%)</title><rect x="944.2" y="293" width="3.9" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="947.23" y="303.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (884 allocations, 0.02%)</title><rect x="948.2" y="245" width="0.2" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="951.15" y="255.5" ></text>
+</g>
+<g >
+<title>0x37b31011261fe2 (4,381 allocations, 0.11%)</title><rect x="135.3" y="469" width="1.3" height="15.0" fill="rgb(0,233,183)" rx="2" ry="2" />
+<text  x="138.35" y="479.5" ></text>
+</g>
+<g >
+<title>0x8b31011261fe2 (3,181 allocations, 0.08%)</title><rect x="408.8" y="469" width="1.0" height="15.0" fill="rgb(0,206,69)" rx="2" ry="2" />
+<text  x="411.85" y="479.5" ></text>
+</g>
+<g >
+<title>void std::_Rb_tree&lt;&gt;::_M_construct_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::pair&lt;&gt; const&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="229" width="0.5" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="923.04" y="239.5" ></text>
+</g>
+<g >
+<title>0x2ab31011261eca (8,879 allocations, 0.22%)</title><rect x="995.6" y="277" width="2.6" height="15.0" fill="rgb(0,234,187)" rx="2" ry="2" />
+<text  x="998.57" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="213" width="0.5" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="923.04" y="223.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="181" width="425.3" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="432.11" y="191.5" >std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_..</text>
+</g>
+<g >
+<title>0x2fb31011261eca (7,988 allocations, 0.20%)</title><rect x="1004.8" y="277" width="2.4" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="1007.81" y="287.5" ></text>
+</g>
+<g >
+<title>void std::allocator_traits&lt;&gt;::construct&lt;&gt;(std::allocator&lt;&gt;&amp;, std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (alloc_traits.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="261" width="425.3" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="432.11" y="271.5" >void std::allocator_traits&lt;&gt;::construct&lt;&gt;(std::allocator&lt;&gt;..</text>
+</g>
+<g >
+<title>0x5ab31011261e8a (17,938 allocations, 0.45%)</title><rect x="266.0" y="469" width="5.2" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="268.95" y="479.5" ></text>
+</g>
+<g >
+<title>0x7eb31011262072 (3,976 allocations, 0.10%)</title><rect x="398.3" y="469" width="1.2" height="15.0" fill="rgb(0,200,42)" rx="2" ry="2" />
+<text  x="401.32" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="133" width="3.9" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="428.21" y="143.5" ></text>
+</g>
+<g >
+<title>0x23b31011261eca (5,681 allocations, 0.14%)</title><rect x="979.8" y="277" width="1.6" height="15.0" fill="rgb(0,231,175)" rx="2" ry="2" />
+<text  x="982.78" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,912 allocations, 0.05%)</title><rect x="920.6" y="389" width="0.5" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="923.56" y="399.5" ></text>
+</g>
+<g >
+<title>0x5ab31011262072 (3,835 allocations, 0.10%)</title><rect x="272.4" y="469" width="1.1" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="275.36" y="479.5" ></text>
+</g>
+<g >
+<title>0x47b31011262072 (3,883 allocations, 0.10%)</title><rect x="211.9" y="469" width="1.1" height="15.0" fill="rgb(0,216,112)" rx="2" ry="2" />
+<text  x="214.88" y="479.5" ></text>
+</g>
+<g >
+<title>0x55b31011261eca (9,584 allocations, 0.24%)</title><rect x="1066.9" y="277" width="2.9" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="1069.95" y="287.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (8,680 allocations, 0.22%)</title><rect x="1187.4" y="453" width="2.6" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="1190.45" y="463.5" ></text>
+</g>
+<g >
+<title>0x66b31011261eca (9,031 allocations, 0.23%)</title><rect x="314.4" y="469" width="2.7" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="317.42" y="479.5" ></text>
+</g>
+<g >
+<title>0xeb31011262072 (4,171 allocations, 0.10%)</title><rect x="1185.2" y="453" width="1.2" height="15.0" fill="rgb(0,205,64)" rx="2" ry="2" />
+<text  x="1188.18" y="463.5" ></text>
+</g>
+<g >
+<title>0x36b31011261eca (8,237 allocations, 0.21%)</title><rect x="1014.6" y="277" width="2.4" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="1017.59" y="287.5" ></text>
+</g>
+<g >
+<title>0x78b31011261e8a (14,280 allocations, 0.36%)</title><rect x="373.3" y="469" width="4.2" height="15.0" fill="rgb(0,194,20)" rx="2" ry="2" />
+<text  x="376.29" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (8,680 allocations, 0.22%)</title><rect x="1187.4" y="421" width="2.6" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="1190.45" y="431.5" ></text>
+</g>
+<g >
+<title>0x17b31011261eca (4,906 allocations, 0.12%)</title><rect x="962.2" y="277" width="1.4" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="965.19" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(unsigned int&amp;, Node&amp;&amp;) (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="341" width="0.3" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="952.59" y="351.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Auto_node::_Auto_node&lt;&gt;(std::_Rb_tree&lt;&gt;&amp;, unsigned int&amp;, Node&amp;&amp;) (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="325" width="0.3" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="952.59" y="335.5" ></text>
+</g>
+<g >
+<title>void std::__new_allocator&lt;&gt;::construct&lt;&gt;(std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (new_allocator.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="389" width="210.8" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="954.48" y="399.5" >void std::__new_allocator&lt;&gt;..</text>
+</g>
+<g >
+<title>0x44b31011261eca (7,335 allocations, 0.18%)</title><rect x="200.3" y="469" width="2.1" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="203.27" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="69" width="0.5" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="923.04" y="79.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="325" width="210.8" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="954.48" y="335.5" >std::_Rb_tree_node&lt;&gt;* std::..</text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (1,000 allocations, 0.02%)</title><rect x="950.8" y="405" width="0.3" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="953.77" y="415.5" ></text>
+</g>
+<g >
+<title>0x31b31011261eca (7,693 allocations, 0.19%)</title><rect x="1009.6" y="277" width="2.3" height="15.0" fill="rgb(0,238,202)" rx="2" ry="2" />
+<text  x="1012.63" y="287.5" ></text>
+</g>
+<g >
+<title>0x47b31011261fe2 (3,592 allocations, 0.09%)</title><rect x="210.8" y="469" width="1.1" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="213.82" y="479.5" ></text>
+</g>
+<g >
+<title>0x7b31011262072 (3,624 allocations, 0.09%)</title><rect x="389.5" y="469" width="1.1" height="15.0" fill="rgb(0,202,52)" rx="2" ry="2" />
+<text  x="392.51" y="479.5" ></text>
+</g>
+<g >
+<title>0x4cb31011262072 (3,226 allocations, 0.08%)</title><rect x="1173.9" y="453" width="0.9" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="1176.88" y="463.5" ></text>
+</g>
+<g >
+<title>void std::_Rb_tree&lt;&gt;::_M_construct_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::pair&lt;&gt; const&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="245" width="425.3" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="432.11" y="255.5" >void std::_Rb_tree&lt;&gt;::_M_construct_node&lt;&gt;(std::_Rb_tree_no..</text>
+</g>
+<g >
+<title>0x74b31011261eca (7,562 allocations, 0.19%)</title><rect x="1116.5" y="277" width="2.2" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="1119.52" y="287.5" ></text>
+</g>
+<g >
+<title>0x35b31011261eca (9,699 allocations, 0.24%)</title><rect x="125.4" y="469" width="2.9" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="128.42" y="479.5" ></text>
+</g>
+<g >
+<title>0x73b31011261fe2 (4,002 allocations, 0.10%)</title><rect x="353.9" y="469" width="1.1" height="15.0" fill="rgb(0,233,183)" rx="2" ry="2" />
+<text  x="356.87" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (221,182 allocations, 5.51%)</title><rect x="854.4" y="293" width="65.0" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="857.39" y="303.5" >std::_R..</text>
+</g>
+<g >
+<title>0xdb31011261eca (7,143 allocations, 0.18%)</title><rect x="1149.1" y="277" width="2.1" height="15.0" fill="rgb(0,238,202)" rx="2" ry="2" />
+<text  x="1152.10" y="287.5" ></text>
+</g>
+<g >
+<title>0x3eb31011261fe2 (3,108 allocations, 0.08%)</title><rect x="179.4" y="469" width="0.9" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="182.39" y="479.5" ></text>
+</g>
+<g >
+<title>0x5fb31011262072 (4,733 allocations, 0.12%)</title><rect x="293.4" y="469" width="1.4" height="15.0" fill="rgb(0,206,69)" rx="2" ry="2" />
+<text  x="296.39" y="479.5" ></text>
+</g>
+<g >
+<title>void std::__new_allocator&lt;&gt;::construct&lt;&gt;(std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (new_allocator.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="245" width="22.8" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="924.37" y="255.5" >v..</text>
+</g>
+<g >
+<title>0x17b31011261fe2 (3,768 allocations, 0.09%)</title><rect x="31.4" y="469" width="1.1" height="15.0" fill="rgb(0,196,27)" rx="2" ry="2" />
+<text  x="34.41" y="479.5" ></text>
+</g>
+<g >
+<title>0x59b31011261eca (7,823 allocations, 0.19%)</title><rect x="1075.6" y="277" width="2.3" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="1078.58" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (893 allocations, 0.02%)</title><rect x="948.2" y="405" width="0.2" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="951.15" y="415.5" ></text>
+</g>
+<g >
+<title>0x50b31011261eca (7,648 allocations, 0.19%)</title><rect x="1056.6" y="277" width="2.2" height="15.0" fill="rgb(0,231,175)" rx="2" ry="2" />
+<text  x="1059.58" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="373" width="3.9" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="428.21" y="383.5" ></text>
+</g>
+<g >
+<title>0x3b31011262072 (3,088 allocations, 0.08%)</title><rect x="160.3" y="469" width="0.9" height="15.0" fill="rgb(0,228,161)" rx="2" ry="2" />
+<text  x="163.30" y="479.5" ></text>
+</g>
+<g >
+<title>0x46b31011261eca (8,113 allocations, 0.20%)</title><rect x="1036.2" y="277" width="2.4" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="1039.18" y="287.5" ></text>
+</g>
+<g >
+<title>0x76b31011261eca (8,708 allocations, 0.22%)</title><rect x="367.9" y="469" width="2.5" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="370.86" y="479.5" ></text>
+</g>
+<g >
+<title>0x5ab31011261eca (9,866 allocations, 0.25%)</title><rect x="1077.9" y="277" width="2.9" height="15.0" fill="rgb(0,215,105)" rx="2" ry="2" />
+<text  x="1080.88" y="287.5" ></text>
+</g>
+<g >
+<title>0x6bb31011261fe2 (3,799 allocations, 0.09%)</title><rect x="327.7" y="469" width="1.1" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="330.69" y="479.5" ></text>
+</g>
+<g >
+<title>0x28b31011262072 (4,645 allocations, 0.12%)</title><rect x="67.8" y="469" width="1.3" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="70.78" y="479.5" ></text>
+</g>
+<g >
+<title>0x73b31011262072 (4,004 allocations, 0.10%)</title><rect x="355.0" y="469" width="1.2" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="358.04" y="479.5" ></text>
+</g>
+<g >
+<title>0x7db31011262072 (3,168 allocations, 0.08%)</title><rect x="393.8" y="469" width="1.0" height="15.0" fill="rgb(0,206,69)" rx="2" ry="2" />
+<text  x="396.83" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (23,359 allocations, 0.58%)</title><rect x="1155.4" y="181" width="6.9" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="1158.43" y="191.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="277" width="22.8" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="924.37" y="287.5" >s..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,912 allocations, 0.05%)</title><rect x="920.6" y="421" width="0.5" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="923.56" y="431.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (13,221 allocations, 0.33%)</title><rect x="944.2" y="325" width="3.9" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="947.23" y="335.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt;::pair(std::pair&lt;&gt; const&amp;) (stl_pair.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="277" width="0.5" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="923.04" y="287.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="165" width="425.3" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="432.11" y="175.5" >std::__new_allocator&lt;&gt;::allocate(unsigned long, void const..</text>
+</g>
+<g >
+<title>0x53b31011261eca (8,882 allocations, 0.22%)</title><rect x="1061.8" y="277" width="2.6" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="1064.82" y="287.5" ></text>
+</g>
+<g >
+<title>0x41b31011261fe2 (3,554 allocations, 0.09%)</title><rect x="195.6" y="469" width="1.0" height="15.0" fill="rgb(0,215,108)" rx="2" ry="2" />
+<text  x="198.56" y="479.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (3,000 allocations, 0.07%)</title><rect x="949.9" y="421" width="0.9" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="952.89" y="431.5" ></text>
+</g>
+<g >
+<title>0xdb310112621b2 (1,000 allocations, 0.02%)</title><rect x="423.7" y="469" width="0.3" height="15.0" fill="rgb(0,227,158)" rx="2" ry="2" />
+<text  x="426.72" y="479.5" ></text>
+</g>
+<g >
+<title>0x43b31011261fe2 (2,982 allocations, 0.07%)</title><rect x="199.4" y="469" width="0.9" height="15.0" fill="rgb(0,202,54)" rx="2" ry="2" />
+<text  x="202.39" y="479.5" ></text>
+</g>
+<g >
+<title>0x55b31011262072 (3,837 allocations, 0.10%)</title><rect x="1174.8" y="453" width="1.2" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="1177.83" y="463.5" ></text>
+</g>
+<g >
+<title>0x57b31011261fe2 (4,419 allocations, 0.11%)</title><rect x="260.9" y="469" width="1.3" height="15.0" fill="rgb(0,220,128)" rx="2" ry="2" />
+<text  x="263.89" y="479.5" ></text>
+</g>
+<g >
+<title>0x22b31011261eca (9,151 allocations, 0.23%)</title><rect x="977.1" y="277" width="2.7" height="15.0" fill="rgb(0,238,202)" rx="2" ry="2" />
+<text  x="980.09" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="149" width="3.9" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="428.21" y="159.5" ></text>
+</g>
+<g >
+<title>0x8b31011261e8a (16,092 allocations, 0.40%)</title><rect x="404.1" y="469" width="4.7" height="15.0" fill="rgb(0,200,42)" rx="2" ry="2" />
+<text  x="407.12" y="479.5" ></text>
+</g>
+<g >
+<title>DFS::dfs(unsigned int) (DFS.cpp) (1,768 allocations, 0.04%)</title><rect x="920.0" y="453" width="0.6" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="923.04" y="463.5" ></text>
+</g>
+<g >
+<title>0x5fb31011261fe2 (3,689 allocations, 0.09%)</title><rect x="292.3" y="469" width="1.1" height="15.0" fill="rgb(0,217,113)" rx="2" ry="2" />
+<text  x="295.30" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="69" width="0.3" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="924.12" y="79.5" ></text>
+</g>
+<g >
+<title>0x31b31011262072 (4,003 allocations, 0.10%)</title><rect x="1167.2" y="453" width="1.1" height="15.0" fill="rgb(0,211,92)" rx="2" ry="2" />
+<text  x="1170.15" y="463.5" ></text>
+</g>
+<g >
+<title>0xdb31011261fe2 (3,765 allocations, 0.09%)</title><rect x="422.6" y="469" width="1.1" height="15.0" fill="rgb(0,222,135)" rx="2" ry="2" />
+<text  x="425.61" y="479.5" ></text>
+</g>
+<g >
+<title>0xbb31011261eca (9,209 allocations, 0.23%)</title><rect x="1144.1" y="277" width="2.7" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="1147.10" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="213" width="3.9" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="428.21" y="223.5" ></text>
+</g>
+<g >
+<title>0x46b31011262072 (3,514 allocations, 0.09%)</title><rect x="1170.7" y="453" width="1.1" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="1173.75" y="463.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="309" width="0.5" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="923.56" y="319.5" ></text>
+</g>
+<g >
+<title>0x68b31011262072 (3,776 allocations, 0.09%)</title><rect x="319.4" y="469" width="1.1" height="15.0" fill="rgb(0,197,30)" rx="2" ry="2" />
+<text  x="322.38" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Rb_tree(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="341" width="3.9" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="428.21" y="351.5" ></text>
+</g>
+<g >
+<title>0x1b31011261fe2 (4,023 allocations, 0.10%)</title><rect x="39.8" y="469" width="1.2" height="15.0" fill="rgb(0,201,49)" rx="2" ry="2" />
+<text  x="42.82" y="479.5" ></text>
+</g>
+<g >
+<title>0x9b31011261fe2 (3,346 allocations, 0.08%)</title><rect x="411.0" y="469" width="1.0" height="15.0" fill="rgb(0,200,42)" rx="2" ry="2" />
+<text  x="414.00" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (23,359 allocations, 0.58%)</title><rect x="1155.4" y="245" width="6.9" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="1158.43" y="255.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="101" width="0.5" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="923.04" y="111.5" ></text>
+</g>
+<g >
+<title>0x70b31011261fe2 (4,254 allocations, 0.11%)</title><rect x="340.5" y="469" width="1.2" height="15.0" fill="rgb(0,202,54)" rx="2" ry="2" />
+<text  x="343.48" y="479.5" ></text>
+</g>
+<g >
+<title>0x8b31011262072 (4,148 allocations, 0.10%)</title><rect x="409.8" y="469" width="1.2" height="15.0" fill="rgb(0,196,25)" rx="2" ry="2" />
+<text  x="412.78" y="479.5" ></text>
+</g>
+<g >
+<title>0x54b31011261eca (8,574 allocations, 0.21%)</title><rect x="1064.4" y="277" width="2.5" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="1067.43" y="287.5" ></text>
+</g>
+<g >
+<title>0x20b31011261eca (7,232 allocations, 0.18%)</title><rect x="975.0" y="277" width="2.1" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="977.96" y="287.5" ></text>
+</g>
+<g >
+<title>0x79b31011262072 (4,049 allocations, 0.10%)</title><rect x="381.0" y="469" width="1.2" height="15.0" fill="rgb(0,234,186)" rx="2" ry="2" />
+<text  x="383.97" y="479.5" ></text>
+</g>
+<g >
+<title>0xeb31011261eca (7,661 allocations, 0.19%)</title><rect x="1151.2" y="277" width="2.3" height="15.0" fill="rgb(0,231,175)" rx="2" ry="2" />
+<text  x="1154.20" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="357" width="0.3" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="952.59" y="367.5" ></text>
+</g>
+<g >
+<title>0x42b31011261eca (7,550 allocations, 0.19%)</title><rect x="1030.2" y="277" width="2.2" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="1033.19" y="287.5" ></text>
+</g>
+<g >
+<title>0x27b31011261eca (9,110 allocations, 0.23%)</title><rect x="988.8" y="277" width="2.7" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="991.82" y="287.5" ></text>
+</g>
+<g >
+<title>0x6ab31011262072 (3,512 allocations, 0.09%)</title><rect x="324.2" y="469" width="1.1" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="327.22" y="479.5" ></text>
+</g>
+<g >
+<title>0x3fb31011261eca (7,469 allocations, 0.19%)</title><rect x="184.7" y="469" width="2.2" height="15.0" fill="rgb(0,195,24)" rx="2" ry="2" />
+<text  x="187.69" y="479.5" ></text>
+</g>
+<g >
+<title>0x6fb31011261eca (6,969 allocations, 0.17%)</title><rect x="334.9" y="469" width="2.0" height="15.0" fill="rgb(0,226,152)" rx="2" ry="2" />
+<text  x="337.86" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="229" width="3.9" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="428.21" y="239.5" ></text>
+</g>
+<g >
+<title>void std::allocator_traits&lt;&gt;::construct&lt;&gt;(std::allocator&lt;&gt;&amp;, std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (alloc_traits.h) (837 allocations, 0.02%)</title><rect x="921.1" y="245" width="0.3" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="924.12" y="255.5" ></text>
+</g>
+<g >
+<title>0x60b31011261fe2 (4,451 allocations, 0.11%)</title><rect x="294.8" y="469" width="1.3" height="15.0" fill="rgb(0,209,81)" rx="2" ry="2" />
+<text  x="297.78" y="479.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="293" width="0.5" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="923.04" y="303.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt;::pair(std::pair&lt;&gt; const&amp;) (stl_pair.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="261" width="22.8" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="924.37" y="271.5" >s..</text>
+</g>
+<g >
+<title>0x4cb31011261eca (8,818 allocations, 0.22%)</title><rect x="1051.5" y="277" width="2.6" height="15.0" fill="rgb(0,208,78)" rx="2" ry="2" />
+<text  x="1054.46" y="287.5" ></text>
+</g>
+<g >
+<title>0x64b31011261fe2 (4,801 allocations, 0.12%)</title><rect x="310.4" y="469" width="1.4" height="15.0" fill="rgb(0,233,183)" rx="2" ry="2" />
+<text  x="313.37" y="479.5" ></text>
+</g>
+<g >
+<title>0x30b31011261eca (8,402 allocations, 0.21%)</title><rect x="1007.2" y="277" width="2.4" height="15.0" fill="rgb(0,194,19)" rx="2" ry="2" />
+<text  x="1010.16" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="181" width="0.5" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="923.04" y="191.5" ></text>
+</g>
+<g >
+<title>0x7cb31011261eca (6,811 allocations, 0.17%)</title><rect x="1132.8" y="277" width="2.0" height="15.0" fill="rgb(0,239,207)" rx="2" ry="2" />
+<text  x="1135.85" y="287.5" ></text>
+</g>
+<g >
+<title>0x6fb31011261fe2 (3,690 allocations, 0.09%)</title><rect x="336.9" y="469" width="1.1" height="15.0" fill="rgb(0,210,86)" rx="2" ry="2" />
+<text  x="339.91" y="479.5" ></text>
+</g>
+<g >
+<title>0x38b31011261eca (6,618 allocations, 0.16%)</title><rect x="136.6" y="469" width="2.0" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="139.64" y="479.5" ></text>
+</g>
+<g >
+<title>0x36b31011262072 (4,207 allocations, 0.10%)</title><rect x="131.6" y="469" width="1.2" height="15.0" fill="rgb(0,229,166)" rx="2" ry="2" />
+<text  x="134.61" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,768 allocations, 0.04%)</title><rect x="920.0" y="421" width="0.6" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="923.04" y="431.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="53" width="0.5" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="923.04" y="63.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="357" width="425.3" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="432.11" y="367.5" >std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_..</text>
+</g>
+<g >
+<title>0x2b31011261fe2 (3,849 allocations, 0.10%)</title><rect x="80.4" y="469" width="1.1" height="15.0" fill="rgb(0,195,22)" rx="2" ry="2" />
+<text  x="83.36" y="479.5" ></text>
+</g>
+<g >
+<title>0x20b31011262072 (3,774 allocations, 0.09%)</title><rect x="59.3" y="469" width="1.1" height="15.0" fill="rgb(0,224,146)" rx="2" ry="2" />
+<text  x="62.33" y="479.5" ></text>
+</g>
+<g >
+<title>0x7ab31011261e8a (16,226 allocations, 0.40%)</title><rect x="382.2" y="469" width="4.7" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="385.16" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="325" width="22.8" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="924.37" y="335.5" >s..</text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (221,182 allocations, 5.51%)</title><rect x="854.4" y="325" width="65.0" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="857.39" y="335.5" >std::_R..</text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (893 allocations, 0.02%)</title><rect x="948.2" y="421" width="0.2" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="951.15" y="431.5" ></text>
+</g>
+<g >
+<title>0x1db31011262072 (3,324 allocations, 0.08%)</title><rect x="50.3" y="469" width="1.0" height="15.0" fill="rgb(0,195,22)" rx="2" ry="2" />
+<text  x="53.29" y="479.5" ></text>
+</g>
+<g >
+<title>0x29b31011262072 (4,423 allocations, 0.11%)</title><rect x="1164.8" y="453" width="1.3" height="15.0" fill="rgb(0,216,112)" rx="2" ry="2" />
+<text  x="1167.81" y="463.5" ></text>
+</g>
+<g >
+<title>0x4b31011262072 (3,609 allocations, 0.09%)</title><rect x="1172.8" y="453" width="1.1" height="15.0" fill="rgb(0,221,134)" rx="2" ry="2" />
+<text  x="1175.82" y="463.5" ></text>
+</g>
+<g >
+<title>0x5cb31011262072 (3,117 allocations, 0.08%)</title><rect x="289.0" y="469" width="0.9" height="15.0" fill="rgb(0,225,151)" rx="2" ry="2" />
+<text  x="291.98" y="479.5" ></text>
+</g>
+<g >
+<title>0x65b31011261fe2 (4,351 allocations, 0.11%)</title><rect x="313.1" y="469" width="1.3" height="15.0" fill="rgb(0,227,156)" rx="2" ry="2" />
+<text  x="316.14" y="479.5" ></text>
+</g>
+<g >
+<title>0x68b31011261eca (7,950 allocations, 0.20%)</title><rect x="1100.5" y="277" width="2.3" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="1103.45" y="287.5" ></text>
+</g>
+<g >
+<title>0x73b31011261eca (7,965 allocations, 0.20%)</title><rect x="351.5" y="469" width="2.4" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="354.52" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="325" width="0.5" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="923.04" y="335.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="117" width="0.5" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="923.04" y="127.5" ></text>
+</g>
+<g >
+<title>0x7cb31011261fe2 (5,500 allocations, 0.14%)</title><rect x="391.3" y="469" width="1.6" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="394.28" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="293" width="0.5" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="923.56" y="303.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="197" width="22.8" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="924.37" y="207.5" >s..</text>
+</g>
+<g >
+<title>0x60b31011261eca (8,822 allocations, 0.22%)</title><rect x="1090.7" y="277" width="2.6" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="1093.73" y="287.5" ></text>
+</g>
+<g >
+<title>0x60b31011262072 (4,072 allocations, 0.10%)</title><rect x="296.1" y="469" width="1.2" height="15.0" fill="rgb(0,198,37)" rx="2" ry="2" />
+<text  x="299.09" y="479.5" ></text>
+</g>
+<g >
+<title>0x35b31011261fe2 (3,733 allocations, 0.09%)</title><rect x="128.3" y="469" width="1.1" height="15.0" fill="rgb(0,196,27)" rx="2" ry="2" />
+<text  x="131.27" y="479.5" ></text>
+</g>
+<g >
+<title>0x24b31011261eca (8,454 allocations, 0.21%)</title><rect x="981.4" y="277" width="2.5" height="15.0" fill="rgb(0,225,147)" rx="2" ry="2" />
+<text  x="984.45" y="287.5" ></text>
+</g>
+<g >
+<title>0x4fb31011261eca (8,968 allocations, 0.22%)</title><rect x="238.3" y="469" width="2.6" height="15.0" fill="rgb(0,239,207)" rx="2" ry="2" />
+<text  x="241.26" y="479.5" ></text>
+</g>
+<g >
+<title>0x56b31011262072 (4,168 allocations, 0.10%)</title><rect x="259.7" y="469" width="1.2" height="15.0" fill="rgb(0,216,112)" rx="2" ry="2" />
+<text  x="262.67" y="479.5" ></text>
+</g>
+<g >
+<title>Graph::getAdjacencyList() const (Graph.cpp) (1,682,847 allocations, 41.93%)</title><rect x="425.2" y="389" width="494.8" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="428.21" y="399.5" >Graph::getAdjacencyList() const (Graph.cpp)</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (23,359 allocations, 0.58%)</title><rect x="1155.4" y="213" width="6.9" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="1158.43" y="223.5" ></text>
+</g>
+<g >
+<title>0x7b31011261eca (8,223 allocations, 0.20%)</title><rect x="1127.9" y="277" width="2.5" height="15.0" fill="rgb(0,228,163)" rx="2" ry="2" />
+<text  x="1130.94" y="287.5" ></text>
+</g>
+<g >
+<title>main (profile_algorithms.cpp) (103,737 allocations, 2.58%)</title><rect x="920.6" y="469" width="30.5" height="15.0" fill="rgb(0,197,32)" rx="2" ry="2" />
+<text  x="923.56" y="479.5" >ma..</text>
+</g>
+<g >
+<title>0x75b31011261eca (7,039 allocations, 0.18%)</title><rect x="363.6" y="469" width="2.0" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="366.57" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (91,918 allocations, 2.29%)</title><rect x="921.1" y="421" width="27.1" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="924.12" y="431.5" >s..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(unsigned int&amp;, Edge&amp;&amp;) (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="341" width="0.9" height="15.0" fill="rgb(0,198,36)" rx="2" ry="2" />
+<text  x="951.71" y="351.5" ></text>
+</g>
+<g >
+<title>0x75b31011262072 (3,610 allocations, 0.09%)</title><rect x="366.8" y="469" width="1.1" height="15.0" fill="rgb(0,210,84)" rx="2" ry="2" />
+<text  x="369.80" y="479.5" ></text>
+</g>
+<g >
+<title>0x19b31011262072 (4,113 allocations, 0.10%)</title><rect x="38.6" y="469" width="1.2" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="41.61" y="479.5" ></text>
+</g>
+<g >
+<title>0x6bb31011261eca (8,905 allocations, 0.22%)</title><rect x="1109.6" y="277" width="2.6" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="1112.58" y="287.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (221,182 allocations, 5.51%)</title><rect x="854.4" y="341" width="65.0" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="857.39" y="351.5" >std::al..</text>
+</g>
+<g >
+<title>0x4db31011261eca (8,590 allocations, 0.21%)</title><rect x="1054.1" y="277" width="2.5" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="1057.06" y="287.5" ></text>
+</g>
+<g >
+<title>0x59b31011262072 (3,997 allocations, 0.10%)</title><rect x="264.8" y="469" width="1.2" height="15.0" fill="rgb(0,197,30)" rx="2" ry="2" />
+<text  x="267.78" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (2,074 allocations, 0.05%)</title><rect x="919.4" y="277" width="0.6" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="922.43" y="287.5" ></text>
+</g>
+<g >
+<title>0x8b31011261eca (8,594 allocations, 0.21%)</title><rect x="1136.8" y="277" width="2.5" height="15.0" fill="rgb(0,222,135)" rx="2" ry="2" />
+<text  x="1139.81" y="287.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="149" width="0.5" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="923.04" y="159.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="101" width="3.9" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="428.21" y="111.5" ></text>
+</g>
+<g >
+<title>0x1fb31011261eca (9,141 allocations, 0.23%)</title><rect x="55.5" y="469" width="2.7" height="15.0" fill="rgb(0,208,78)" rx="2" ry="2" />
+<text  x="58.52" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="245" width="0.5" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="923.56" y="255.5" ></text>
+</g>
+<g >
+<title>0x24b31011261fe2 (3,216 allocations, 0.08%)</title><rect x="65.1" y="469" width="1.0" height="15.0" fill="rgb(0,209,81)" rx="2" ry="2" />
+<text  x="68.11" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="245" width="3.9" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="428.21" y="255.5" ></text>
+</g>
+<g >
+<title>0x1cb31011261eca (6,393 allocations, 0.16%)</title><rect x="970.9" y="277" width="1.9" height="15.0" fill="rgb(0,228,159)" rx="2" ry="2" />
+<text  x="973.91" y="287.5" ></text>
+</g>
+<g >
+<title>0x28b31011261eca (6,961 allocations, 0.17%)</title><rect x="991.5" y="277" width="2.0" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="994.50" y="287.5" ></text>
+</g>
+<g >
+<title>0x17b31011262072 (4,198 allocations, 0.10%)</title><rect x="32.5" y="469" width="1.3" height="15.0" fill="rgb(0,236,193)" rx="2" ry="2" />
+<text  x="35.52" y="479.5" ></text>
+</g>
+<g >
+<title>Graph::addNode(unsigned int, double, double) (Graph.cpp) (1,000 allocations, 0.02%)</title><rect x="949.6" y="405" width="0.3" height="15.0" fill="rgb(0,197,31)" rx="2" ry="2" />
+<text  x="952.59" y="415.5" ></text>
+</g>
+<g >
+<title>0x30b31011261fe2 (3,587 allocations, 0.09%)</title><rect x="110.3" y="469" width="1.1" height="15.0" fill="rgb(0,228,163)" rx="2" ry="2" />
+<text  x="113.34" y="479.5" ></text>
+</g>
+<g >
+<title>0x40b31011261fe2 (3,436 allocations, 0.09%)</title><rect x="188.1" y="469" width="1.0" height="15.0" fill="rgb(0,222,135)" rx="2" ry="2" />
+<text  x="191.09" y="479.5" ></text>
+</g>
+<g >
+<title>0x21b31011261fe2 (4,490 allocations, 0.11%)</title><rect x="60.4" y="469" width="1.4" height="15.0" fill="rgb(0,228,163)" rx="2" ry="2" />
+<text  x="63.44" y="479.5" ></text>
+</g>
+<g >
+<title>0x4fb31011261fe2 (4,017 allocations, 0.10%)</title><rect x="240.9" y="469" width="1.2" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="243.90" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (3,000 allocations, 0.07%)</title><rect x="949.9" y="437" width="0.9" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="952.89" y="447.5" ></text>
+</g>
+<g >
+<title>0xe6777009976b (999 allocations, 0.02%)</title><rect x="948.4" y="373" width="0.3" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="951.42" y="383.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="117" width="3.9" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="428.21" y="127.5" ></text>
+</g>
+<g >
+<title>0x18b31011262072 (2,986 allocations, 0.07%)</title><rect x="34.7" y="469" width="0.9" height="15.0" fill="rgb(0,229,166)" rx="2" ry="2" />
+<text  x="37.69" y="479.5" ></text>
+</g>
+<g >
+<title>0x52b31011261eca (5,425 allocations, 0.14%)</title><rect x="253.7" y="469" width="1.6" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="256.75" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="309" width="210.8" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="954.48" y="319.5" >std::_Rb_tree_node&lt;&gt;* std::..</text>
+</g>
+<g >
+<title>0x49b31011261eca (8,285 allocations, 0.21%)</title><rect x="1044.0" y="277" width="2.4" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="1046.97" y="287.5" ></text>
+</g>
+<g >
+<title>0x41b31011261eca (8,281 allocations, 0.21%)</title><rect x="1027.8" y="277" width="2.4" height="15.0" fill="rgb(0,231,175)" rx="2" ry="2" />
+<text  x="1030.76" y="287.5" ></text>
+</g>
+<g >
+<title>0x4eb31011262072 (4,417 allocations, 0.11%)</title><rect x="237.0" y="469" width="1.3" height="15.0" fill="rgb(0,219,124)" rx="2" ry="2" />
+<text  x="239.96" y="479.5" ></text>
+</g>
+<g >
+<title>0x6db31011262072 (2,422 allocations, 0.06%)</title><rect x="1178.1" y="453" width="0.7" height="15.0" fill="rgb(0,213,96)" rx="2" ry="2" />
+<text  x="1181.06" y="463.5" ></text>
+</g>
+<g >
+<title>0x77b31011261fe2 (3,109 allocations, 0.08%)</title><rect x="372.4" y="469" width="0.9" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="375.37" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="357" width="0.9" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="951.71" y="367.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="165" width="0.3" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="924.12" y="175.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="197" width="425.3" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="432.11" y="207.5" >std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std..</text>
+</g>
+<g >
+<title>0x14b31011261fe2 (3,553 allocations, 0.09%)</title><rect x="19.5" y="469" width="1.1" height="15.0" fill="rgb(0,215,108)" rx="2" ry="2" />
+<text  x="22.53" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="117" width="425.3" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="432.11" y="127.5" >std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(st..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,750 allocations, 0.04%)</title><rect x="920.0" y="357" width="0.6" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="923.04" y="367.5" ></text>
+</g>
+<g >
+<title>0x5cb31011261e8a (14,467 allocations, 0.36%)</title><rect x="283.6" y="469" width="4.3" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="286.64" y="479.5" ></text>
+</g>
+<g >
+<title>0x57b31011261eca (6,563 allocations, 0.16%)</title><rect x="1072.3" y="277" width="1.9" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="1075.27" y="287.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt; std::map&lt;&gt;::emplace&lt;&gt;(unsigned int&amp;, Node&amp;&amp;) (stl_map.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="421" width="0.3" height="15.0" fill="rgb(0,203,58)" rx="2" ry="2" />
+<text  x="952.59" y="431.5" ></text>
+</g>
+<g >
+<title>0x50b31011261e8a (14,046 allocations, 0.35%)</title><rect x="243.2" y="469" width="4.2" height="15.0" fill="rgb(0,209,81)" rx="2" ry="2" />
+<text  x="246.25" y="479.5" ></text>
+</g>
+<g >
+<title>Graph::getNodes() const (Graph.cpp) (1,912 allocations, 0.05%)</title><rect x="920.6" y="357" width="0.5" height="15.0" fill="rgb(0,232,179)" rx="2" ry="2" />
+<text  x="923.56" y="367.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="101" width="0.3" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="924.12" y="111.5" ></text>
+</g>
+<g >
+<title>0x40b31011262072 (3,772 allocations, 0.09%)</title><rect x="189.1" y="469" width="1.1" height="15.0" fill="rgb(0,211,92)" rx="2" ry="2" />
+<text  x="192.10" y="479.5" ></text>
+</g>
+<g >
+<title>0x2bb31011262072 (4,942 allocations, 0.12%)</title><rect x="87.2" y="469" width="1.4" height="15.0" fill="rgb(0,201,49)" rx="2" ry="2" />
+<text  x="90.18" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Auto_node::_Auto_node&lt;&gt;(std::_Rb_tree&lt;&gt;&amp;, std::piecewise_construct_t const&amp;, std::tuple&lt;&gt;&amp;&amp;, std::tuple&lt;&gt;&amp;&amp;) (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="950.8" y="357" width="0.3" height="15.0" fill="rgb(0,227,155)" rx="2" ry="2" />
+<text  x="953.77" y="367.5" ></text>
+</g>
+<g >
+<title>0x5cb31011261eca (6,768 allocations, 0.17%)</title><rect x="1083.0" y="277" width="2.0" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="1086.04" y="287.5" ></text>
+</g>
+<g >
+<title>0x7fb31011262072 (4,595 allocations, 0.11%)</title><rect x="402.8" y="469" width="1.3" height="15.0" fill="rgb(0,193,15)" rx="2" ry="2" />
+<text  x="405.76" y="479.5" ></text>
+</g>
+<g >
+<title>void std::__new_allocator&lt;&gt;::construct&lt;&gt;(std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (new_allocator.h) (1,446,316 allocations, 36.04%)</title><rect x="429.1" y="277" width="425.3" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="432.11" y="287.5" >void std::__new_allocator&lt;&gt;::construct&lt;&gt;(std::pair&lt;&gt;*, std..</text>
+</g>
+<g >
+<title>0xfb31011262072 (3,532 allocations, 0.09%)</title><rect x="1186.4" y="453" width="1.0" height="15.0" fill="rgb(0,198,37)" rx="2" ry="2" />
+<text  x="1189.41" y="463.5" ></text>
+</g>
+<g >
+<title>Graph::getAdjacencyList() const (Graph.cpp) (1,407 allocations, 0.04%)</title><rect x="951.1" y="405" width="0.4" height="15.0" fill="rgb(0,232,178)" rx="2" ry="2" />
+<text  x="954.06" y="415.5" ></text>
+</g>
+<g >
+<title>0x75b31011261fe2 (3,953 allocations, 0.10%)</title><rect x="365.6" y="469" width="1.2" height="15.0" fill="rgb(0,220,128)" rx="2" ry="2" />
+<text  x="368.64" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (221,182 allocations, 5.51%)</title><rect x="854.4" y="357" width="65.0" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="857.39" y="367.5" >std::__..</text>
+</g>
+<g >
+<title>0x10b31011262072 (2,977 allocations, 0.07%)</title><rect x="11.1" y="469" width="0.8" height="15.0" fill="rgb(0,231,173)" rx="2" ry="2" />
+<text  x="14.06" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="117" width="0.3" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="924.12" y="127.5" ></text>
+</g>
+<g >
+<title>0x71b31011262072 (3,636 allocations, 0.09%)</title><rect x="1180.8" y="453" width="1.0" height="15.0" fill="rgb(0,236,193)" rx="2" ry="2" />
+<text  x="1183.77" y="463.5" ></text>
+</g>
+<g >
+<title>0x22b31011261fe2 (3,453 allocations, 0.09%)</title><rect x="62.9" y="469" width="1.0" height="15.0" fill="rgb(0,222,135)" rx="2" ry="2" />
+<text  x="65.91" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_iterator&lt;&gt; std::_Rb_tree&lt;&gt;::_M_emplace_hint_unique&lt;&gt;(std::_Rb_tree_const_iterator&lt;&gt;, unsigned int&amp;, Node&amp;&amp;) (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="309" width="0.3" height="15.0" fill="rgb(0,190,0)" rx="2" ry="2" />
+<text  x="952.59" y="319.5" ></text>
+</g>
+<g >
+<title>0x2bb31011261e8a (14,926 allocations, 0.37%)</title><rect x="82.8" y="469" width="4.4" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="85.79" y="479.5" ></text>
+</g>
+<g >
+<title>0x76b31011261fe2 (2,855 allocations, 0.07%)</title><rect x="370.4" y="469" width="0.9" height="15.0" fill="rgb(0,214,101)" rx="2" ry="2" />
+<text  x="373.42" y="479.5" ></text>
+</g>
+<g >
+<title>0x31b31011261fe2 (3,085 allocations, 0.08%)</title><rect x="116.7" y="469" width="0.9" height="15.0" fill="rgb(0,222,135)" rx="2" ry="2" />
+<text  x="119.73" y="479.5" ></text>
+</g>
+<g >
+<title>0x1b31011261eca (7,573 allocations, 0.19%)</title><rect x="968.7" y="277" width="2.2" height="15.0" fill="rgb(0,217,115)" rx="2" ry="2" />
+<text  x="971.68" y="287.5" ></text>
+</g>
+<g >
+<title>0x61b31011261eca (6,974 allocations, 0.17%)</title><rect x="1093.3" y="277" width="2.1" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="1096.32" y="287.5" ></text>
+</g>
+<g >
+<title>0x51b31011261e8a (14,369 allocations, 0.36%)</title><rect x="248.5" y="469" width="4.3" height="15.0" fill="rgb(0,202,54)" rx="2" ry="2" />
+<text  x="251.55" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_iterator&lt;&gt; std::_Rb_tree&lt;&gt;::_M_emplace_hint_unique&lt;&gt;(std::_Rb_tree_const_iterator&lt;&gt;, std::piecewise_construct_t const&amp;, std::tuple&lt;&gt;&amp;&amp;, std::tuple&lt;&gt;&amp;&amp;) (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="949.9" y="357" width="0.9" height="15.0" fill="rgb(0,215,109)" rx="2" ry="2" />
+<text  x="952.89" y="367.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="293" width="210.8" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="954.48" y="303.5" >std::_Rb_tree_node_base* st..</text>
+</g>
+<g >
+<title>0x4cb31011261fe2 (3,527 allocations, 0.09%)</title><rect x="227.7" y="469" width="1.0" height="15.0" fill="rgb(0,192,12)" rx="2" ry="2" />
+<text  x="230.69" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="165" width="22.8" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="924.37" y="175.5" >s..</text>
+</g>
+<g >
+<title>0x7ab31011261fe2 (4,848 allocations, 0.12%)</title><rect x="386.9" y="469" width="1.5" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="389.94" y="479.5" ></text>
+</g>
+<g >
+<title>0x79b31011261eca (8,590 allocations, 0.21%)</title><rect x="1123.5" y="277" width="2.5" height="15.0" fill="rgb(0,210,86)" rx="2" ry="2" />
+<text  x="1126.51" y="287.5" ></text>
+</g>
+<g >
+<title>0xab31011261eca (8,818 allocations, 0.22%)</title><rect x="1141.5" y="277" width="2.6" height="15.0" fill="rgb(0,207,73)" rx="2" ry="2" />
+<text  x="1144.50" y="287.5" ></text>
+</g>
+<g >
+<title>0x25b31011261eca (6,879 allocations, 0.17%)</title><rect x="983.9" y="277" width="2.1" height="15.0" fill="rgb(0,218,120)" rx="2" ry="2" />
+<text  x="986.94" y="287.5" ></text>
+</g>
+<g >
+<title>void std::__new_allocator&lt;&gt;::construct&lt;&gt;(std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (new_allocator.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="293" width="3.9" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="428.21" y="303.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="277" width="0.5" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="923.56" y="287.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (23,359 allocations, 0.58%)</title><rect x="1155.4" y="261" width="6.9" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="1158.43" y="271.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="373" width="0.9" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="951.71" y="383.5" ></text>
+</g>
+<g >
+<title>0x7ab31011261eca (6,461 allocations, 0.16%)</title><rect x="1126.0" y="277" width="1.9" height="15.0" fill="rgb(0,202,51)" rx="2" ry="2" />
+<text  x="1129.04" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (2,074 allocations, 0.05%)</title><rect x="919.4" y="341" width="0.6" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="922.43" y="351.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (94,204 allocations, 2.35%)</title><rect x="1162.3" y="469" width="27.7" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="1165.30" y="479.5" >s..</text>
+</g>
+<g >
+<title>0x2ab31011262072 (4,858 allocations, 0.12%)</title><rect x="76.4" y="469" width="1.4" height="15.0" fill="rgb(0,208,76)" rx="2" ry="2" />
+<text  x="79.37" y="479.5" ></text>
+</g>
+<g >
+<title>0x3bb31011261fe2 (4,013 allocations, 0.10%)</title><rect x="166.1" y="469" width="1.2" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="169.10" y="479.5" ></text>
+</g>
+<g >
+<title>void std::allocator_traits&lt;&gt;::construct&lt;&gt;(std::allocator&lt;&gt;&amp;, std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (alloc_traits.h) (1,431 allocations, 0.04%)</title><rect x="920.0" y="245" width="0.5" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="923.04" y="255.5" ></text>
+</g>
+<g >
+<title>0x9b31011261eca (7,352 allocations, 0.18%)</title><rect x="1139.3" y="277" width="2.2" height="15.0" fill="rgb(0,215,108)" rx="2" ry="2" />
+<text  x="1142.34" y="287.5" ></text>
+</g>
+<g >
+<title>0x12b31011261fe2 (3,313 allocations, 0.08%)</title><rect x="16.8" y="469" width="0.9" height="15.0" fill="rgb(0,228,163)" rx="2" ry="2" />
+<text  x="19.77" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="85" width="3.9" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="428.21" y="95.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="341" width="0.5" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="923.56" y="351.5" ></text>
+</g>
+<g >
+<title>0x3b31011261eca (9,211 allocations, 0.23%)</title><rect x="156.7" y="469" width="2.7" height="15.0" fill="rgb(0,204,61)" rx="2" ry="2" />
+<text  x="159.66" y="479.5" ></text>
+</g>
+<g >
+<title>Graph::getNodes() const (Graph.cpp) (893 allocations, 0.02%)</title><rect x="948.2" y="373" width="0.2" height="15.0" fill="rgb(0,232,179)" rx="2" ry="2" />
+<text  x="951.15" y="383.5" ></text>
+</g>
+<g >
+<title>0x31b31011261e8a (13,982 allocations, 0.35%)</title><rect x="112.6" y="469" width="4.1" height="15.0" fill="rgb(0,215,108)" rx="2" ry="2" />
+<text  x="115.61" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="197" width="0.3" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="924.12" y="207.5" ></text>
+</g>
+<g >
+<title>0x53b31011262072 (4,411 allocations, 0.11%)</title><rect x="256.5" y="469" width="1.3" height="15.0" fill="rgb(0,236,193)" rx="2" ry="2" />
+<text  x="259.51" y="479.5" ></text>
+</g>
+<g >
+<title>WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int) (WeightedDirectedGraph.cpp) (3,000 allocations, 0.07%)</title><rect x="949.9" y="325" width="0.9" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="952.89" y="335.5" ></text>
+</g>
+<g >
+<title>0x79b31011261fe2 (3,919 allocations, 0.10%)</title><rect x="379.8" y="469" width="1.2" height="15.0" fill="rgb(0,194,20)" rx="2" ry="2" />
+<text  x="382.82" y="479.5" ></text>
+</g>
+<g >
+<title>0x3fb31011261e8a (14,904 allocations, 0.37%)</title><rect x="180.3" y="469" width="4.4" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="183.31" y="479.5" ></text>
+</g>
+<g >
+<title>0x64b31011262072 (4,643 allocations, 0.12%)</title><rect x="311.8" y="469" width="1.3" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="314.78" y="479.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (2,074 allocations, 0.05%)</title><rect x="919.4" y="357" width="0.6" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="922.43" y="367.5" ></text>
+</g>
+<g >
+<title>0x63b31011261eca (8,743 allocations, 0.22%)</title><rect x="305.4" y="469" width="2.6" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="308.44" y="479.5" ></text>
+</g>
+<g >
+<title>0x55b31011261fe2 (2,953 allocations, 0.07%)</title><rect x="258.8" y="469" width="0.9" height="15.0" fill="rgb(0,233,183)" rx="2" ry="2" />
+<text  x="261.80" y="479.5" ></text>
+</g>
+<g >
+<title>0x58b31011261eca (4,690 allocations, 0.12%)</title><rect x="1074.2" y="277" width="1.4" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="1077.20" y="287.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (1,912 allocations, 0.05%)</title><rect x="920.6" y="373" width="0.5" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="923.56" y="383.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (1,682,847 allocations, 41.93%)</title><rect x="425.2" y="405" width="494.8" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="428.21" y="415.5" >std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h)</text>
+</g>
+<g >
+<title>0x28b31011261fe2 (3,265 allocations, 0.08%)</title><rect x="66.8" y="469" width="1.0" height="15.0" fill="rgb(0,233,183)" rx="2" ry="2" />
+<text  x="69.82" y="479.5" ></text>
+</g>
+<g >
+<title>0x1eb31011262072 (4,235 allocations, 0.11%)</title><rect x="54.3" y="469" width="1.2" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="57.28" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (13,221 allocations, 0.33%)</title><rect x="944.2" y="245" width="3.9" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="947.23" y="255.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="309" width="22.8" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="924.37" y="319.5" >s..</text>
+</g>
+<g >
+<title>0x35b31011262072 (3,150 allocations, 0.08%)</title><rect x="129.4" y="469" width="0.9" height="15.0" fill="rgb(0,236,193)" rx="2" ry="2" />
+<text  x="132.37" y="479.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (91,918 allocations, 2.29%)</title><rect x="921.1" y="373" width="27.1" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="924.12" y="383.5" >s..</text>
+</g>
+<g >
+<title>0x5db31011261fe2 (4,216 allocations, 0.11%)</title><rect x="289.9" y="469" width="1.2" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="292.89" y="479.5" ></text>
+</g>
+<g >
+<title>std::allocator_traits&lt;&gt;::allocate(std::allocator&lt;&gt;&amp;, unsigned long) (alloc_traits.h) (837 allocations, 0.02%)</title><rect x="921.1" y="133" width="0.3" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="924.12" y="143.5" ></text>
+</g>
+<g >
+<title>0x49b31011261e8a (15,987 allocations, 0.40%)</title><rect x="214.1" y="469" width="4.7" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="217.08" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (837 allocations, 0.02%)</title><rect x="921.1" y="181" width="0.3" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="924.12" y="191.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="149" width="22.8" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="924.37" y="159.5" >s..</text>
+</g>
+<g >
+<title>0x46b31011261fe2 (4,380 allocations, 0.11%)</title><rect x="209.5" y="469" width="1.3" height="15.0" fill="rgb(0,233,183)" rx="2" ry="2" />
+<text  x="212.53" y="479.5" ></text>
+</g>
+<g >
+<title>0x3cb31011262072 (4,026 allocations, 0.10%)</title><rect x="173.7" y="469" width="1.2" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="176.67" y="479.5" ></text>
+</g>
+<g >
+<title>Node::Node(unsigned int, double, double) (Node.cpp) (999 allocations, 0.02%)</title><rect x="948.4" y="421" width="0.3" height="15.0" fill="rgb(0,211,89)" rx="2" ry="2" />
+<text  x="951.42" y="431.5" ></text>
+</g>
+<g >
+<title>0x13b31011261fe2 (2,730 allocations, 0.07%)</title><rect x="18.7" y="469" width="0.8" height="15.0" fill="rgb(0,222,135)" rx="2" ry="2" />
+<text  x="21.73" y="479.5" ></text>
+</g>
+<g >
+<title>0x3fb31011262072 (4,112 allocations, 0.10%)</title><rect x="186.9" y="469" width="1.2" height="15.0" fill="rgb(0,219,124)" rx="2" ry="2" />
+<text  x="189.88" y="479.5" ></text>
+</g>
+<g >
+<title>0x13b31011262072 (3,848 allocations, 0.10%)</title><rect x="1162.3" y="453" width="1.1" height="15.0" fill="rgb(0,211,92)" rx="2" ry="2" />
+<text  x="1165.31" y="463.5" ></text>
+</g>
+<g >
+<title>0x69b31011261fe2 (4,929 allocations, 0.12%)</title><rect x="320.5" y="469" width="1.4" height="15.0" fill="rgb(0,201,47)" rx="2" ry="2" />
+<text  x="323.49" y="479.5" ></text>
+</g>
+<g >
+<title>void std::_Rb_tree&lt;&gt;::_M_construct_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::pair&lt;&gt; const&amp;) (stl_tree.h) (716,981 allocations, 17.87%)</title><rect x="951.5" y="357" width="210.8" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="954.48" y="367.5" >void std::_Rb_tree&lt;&gt;::_M_co..</text>
+</g>
+<g >
+<title>0x37b31011261eca (8,515 allocations, 0.21%)</title><rect x="132.8" y="469" width="2.5" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="135.84" y="479.5" ></text>
+</g>
+<g >
+<title>0x1cb31011261fe2 (3,854 allocations, 0.10%)</title><rect x="47.1" y="469" width="1.1" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="50.08" y="479.5" ></text>
+</g>
+<g >
+<title>0x78b31011261eca (7,469 allocations, 0.19%)</title><rect x="1121.3" y="277" width="2.2" height="15.0" fill="rgb(0,217,113)" rx="2" ry="2" />
+<text  x="1124.32" y="287.5" ></text>
+</g>
+<g >
+<title>0x4db31011262072 (4,342 allocations, 0.11%)</title><rect x="234.6" y="469" width="1.3" height="15.0" fill="rgb(0,225,151)" rx="2" ry="2" />
+<text  x="237.59" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="325" width="0.5" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="923.56" y="335.5" ></text>
+</g>
+<g >
+<title>0x39b31011262072 (3,532 allocations, 0.09%)</title><rect x="148.2" y="469" width="1.0" height="15.0" fill="rgb(0,210,84)" rx="2" ry="2" />
+<text  x="151.15" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (221,182 allocations, 5.51%)</title><rect x="854.4" y="277" width="65.0" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="857.39" y="287.5" >std::_R..</text>
+</g>
+<g >
+<title>void std::_Rb_tree&lt;&gt;::_M_construct_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::pair&lt;&gt; const&amp;) (stl_tree.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="261" width="3.9" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="428.21" y="271.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (884 allocations, 0.02%)</title><rect x="948.2" y="261" width="0.2" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="951.15" y="271.5" ></text>
+</g>
+<g >
+<title>std::pair&lt;&gt;::pair(std::pair&lt;&gt; const&amp;) (stl_pair.h) (837 allocations, 0.02%)</title><rect x="921.1" y="277" width="0.3" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="924.12" y="287.5" ></text>
+</g>
+<g >
+<title>0x1b31011262072 (3,262 allocations, 0.08%)</title><rect x="41.0" y="469" width="1.0" height="15.0" fill="rgb(0,191,5)" rx="2" ry="2" />
+<text  x="44.01" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_iterator&lt;&gt; std::_Rb_tree&lt;&gt;::_M_emplace_hint_unique&lt;&gt;(std::_Rb_tree_const_iterator&lt;&gt;, std::piecewise_construct_t const&amp;, std::tuple&lt;&gt;&amp;&amp;, std::tuple&lt;&gt;&amp;&amp;) (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="950.8" y="341" width="0.3" height="15.0" fill="rgb(0,215,109)" rx="2" ry="2" />
+<text  x="953.77" y="351.5" ></text>
+</g>
+<g >
+<title>WeightedDirectedGraph::addEdge(unsigned int, unsigned int, int) (WeightedDirectedGraph.cpp) (3,000 allocations, 0.07%)</title><rect x="948.7" y="405" width="0.9" height="15.0" fill="rgb(0,223,139)" rx="2" ry="2" />
+<text  x="951.71" y="415.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (884 allocations, 0.02%)</title><rect x="948.2" y="309" width="0.2" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="951.15" y="319.5" ></text>
+</g>
+<g >
+<title>0xab31011261fe2 (4,761 allocations, 0.12%)</title><rect x="412.0" y="469" width="1.4" height="15.0" fill="rgb(0,191,7)" rx="2" ry="2" />
+<text  x="414.99" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (23,359 allocations, 0.58%)</title><rect x="1155.4" y="277" width="6.9" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="1158.43" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (1,912 allocations, 0.05%)</title><rect x="920.6" y="405" width="0.5" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="923.56" y="415.5" ></text>
+</g>
+<g >
+<title>void std::__new_allocator&lt;&gt;::construct&lt;&gt;(std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (new_allocator.h) (837 allocations, 0.02%)</title><rect x="921.1" y="261" width="0.3" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="924.12" y="271.5" ></text>
+</g>
+<g >
+<title>0x19b31011261fe2 (3,300 allocations, 0.08%)</title><rect x="37.6" y="469" width="1.0" height="15.0" fill="rgb(0,233,183)" rx="2" ry="2" />
+<text  x="40.64" y="479.5" ></text>
+</g>
+<g >
+<title>0x5eb31011261fe2 (3,987 allocations, 0.10%)</title><rect x="291.1" y="469" width="1.2" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="294.13" y="479.5" ></text>
+</g>
+<g >
+<title>0x2fb31011261e8a (16,074 allocations, 0.40%)</title><rect x="104.4" y="469" width="4.7" height="15.0" fill="rgb(0,230,168)" rx="2" ry="2" />
+<text  x="107.37" y="479.5" ></text>
+</g>
+<g >
+<title>0x2cb31011261eca (10,395 allocations, 0.26%)</title><rect x="88.6" y="469" width="3.1" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="91.63" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_Auto_node::_Auto_node&lt;&gt;(std::_Rb_tree&lt;&gt;&amp;, unsigned int&amp;, Edge&amp;&amp;) (stl_tree.h) (3,000 allocations, 0.07%)</title><rect x="948.7" y="325" width="0.9" height="15.0" fill="rgb(0,210,88)" rx="2" ry="2" />
+<text  x="951.71" y="335.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_Alloc_node::operator()&lt;&gt;(std::pair&lt;&gt; const&amp;) const (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="181" width="22.8" height="15.0" fill="rgb(0,238,205)" rx="2" ry="2" />
+<text  x="924.37" y="191.5" >s..</text>
+</g>
+<g >
+<title>0x21b31011262072 (3,904 allocations, 0.10%)</title><rect x="61.8" y="469" width="1.1" height="15.0" fill="rgb(0,218,119)" rx="2" ry="2" />
+<text  x="64.76" y="479.5" ></text>
+</g>
+<g >
+<title>0x2fb31011261fe2 (4,224 allocations, 0.11%)</title><rect x="109.1" y="469" width="1.2" height="15.0" fill="rgb(0,236,195)" rx="2" ry="2" />
+<text  x="112.10" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="85" width="22.8" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="924.37" y="95.5" >s..</text>
+</g>
+<g >
+<title>0x32b31011262072 (4,234 allocations, 0.11%)</title><rect x="1168.3" y="453" width="1.3" height="15.0" fill="rgb(0,205,64)" rx="2" ry="2" />
+<text  x="1171.33" y="463.5" ></text>
+</g>
+<g >
+<title>0x7b31011261fe2 (3,922 allocations, 0.10%)</title><rect x="388.4" y="469" width="1.1" height="15.0" fill="rgb(0,213,96)" rx="2" ry="2" />
+<text  x="391.36" y="479.5" ></text>
+</g>
+<g >
+<title>0x6b31011261eca (6,091 allocations, 0.15%)</title><rect x="1107.8" y="277" width="1.8" height="15.0" fill="rgb(0,235,190)" rx="2" ry="2" />
+<text  x="1110.79" y="287.5" ></text>
+</g>
+<g >
+<title>0x77b31011261eca (8,750 allocations, 0.22%)</title><rect x="1118.7" y="277" width="2.6" height="15.0" fill="rgb(0,223,140)" rx="2" ry="2" />
+<text  x="1121.74" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (8,680 allocations, 0.22%)</title><rect x="1187.4" y="357" width="2.6" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="1190.45" y="367.5" ></text>
+</g>
+<g >
+<title>0x2eb31011261eca (7,097 allocations, 0.18%)</title><rect x="1002.7" y="277" width="2.1" height="15.0" fill="rgb(0,208,78)" rx="2" ry="2" />
+<text  x="1005.72" y="287.5" ></text>
+</g>
+<g >
+<title>0x66b31011262072 (3,520 allocations, 0.09%)</title><rect x="317.1" y="469" width="1.0" height="15.0" fill="rgb(0,210,84)" rx="2" ry="2" />
+<text  x="320.08" y="479.5" ></text>
+</g>
+<g >
+<title>std::map&lt;&gt;::map(std::map&lt;&gt; const&amp;) (stl_map.h) (893 allocations, 0.02%)</title><rect x="948.2" y="389" width="0.2" height="15.0" fill="rgb(0,193,14)" rx="2" ry="2" />
+<text  x="951.15" y="399.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (1,894 allocations, 0.05%)</title><rect x="920.6" y="229" width="0.5" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="923.56" y="239.5" ></text>
+</g>
+<g >
+<title>void std::allocator_traits&lt;&gt;::construct&lt;&gt;(std::allocator&lt;&gt;&amp;, std::pair&lt;&gt;*, std::pair&lt;&gt; const&amp;) (alloc_traits.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="277" width="3.9" height="15.0" fill="rgb(0,207,74)" rx="2" ry="2" />
+<text  x="428.21" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (13,221 allocations, 0.33%)</title><rect x="944.2" y="229" width="3.9" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="947.23" y="239.5" ></text>
+</g>
+<g >
+<title>0x18b31011261eca (8,068 allocations, 0.20%)</title><rect x="963.6" y="277" width="2.4" height="15.0" fill="rgb(0,205,66)" rx="2" ry="2" />
+<text  x="966.64" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree&lt;&gt; const&amp;, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (893 allocations, 0.02%)</title><rect x="948.2" y="437" width="0.2" height="15.0" fill="rgb(0,211,88)" rx="2" ry="2" />
+<text  x="951.15" y="447.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_copy(std::_Rb_tree&lt;&gt; const&amp;) (stl_tree.h) (91,918 allocations, 2.29%)</title><rect x="921.1" y="405" width="27.1" height="15.0" fill="rgb(0,221,132)" rx="2" ry="2" />
+<text  x="924.12" y="415.5" >s..</text>
+</g>
+<g >
+<title>0x6eb31011261fe2 (4,071 allocations, 0.10%)</title><rect x="333.7" y="469" width="1.2" height="15.0" fill="rgb(0,217,113)" rx="2" ry="2" />
+<text  x="336.66" y="479.5" ></text>
+</g>
+<g >
+<title>0x33b31011261fe2 (3,002 allocations, 0.07%)</title><rect x="120.2" y="469" width="0.9" height="15.0" fill="rgb(0,209,81)" rx="2" ry="2" />
+<text  x="123.20" y="479.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node_base* std::_Rb_tree&lt;&gt;::_M_copy&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree_node_base*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="37" width="22.8" height="15.0" fill="rgb(0,222,136)" rx="2" ry="2" />
+<text  x="924.37" y="47.5" >s..</text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt;(std::pair&lt;&gt; const&amp;) (stl_tree.h) (2,074 allocations, 0.05%)</title><rect x="919.4" y="325" width="0.6" height="15.0" fill="rgb(0,190,1)" rx="2" ry="2" />
+<text  x="922.43" y="335.5" ></text>
+</g>
+<g >
+<title>0x11b31011261eca (7,725 allocations, 0.19%)</title><rect x="954.0" y="277" width="2.3" height="15.0" fill="rgb(0,201,46)" rx="2" ry="2" />
+<text  x="957.04" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree&lt;&gt;::_M_get_node() (stl_tree.h) (1,000 allocations, 0.02%)</title><rect x="950.8" y="389" width="0.3" height="15.0" fill="rgb(0,194,18)" rx="2" ry="2" />
+<text  x="953.77" y="399.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (1,000 allocations, 0.02%)</title><rect x="950.8" y="421" width="0.3" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="953.77" y="431.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_node&lt;&gt;* std::_Rb_tree&lt;&gt;::_M_clone_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::_Rb_tree&lt;&gt;::_Alloc_node&amp;) (stl_tree.h) (23,359 allocations, 0.58%)</title><rect x="1155.4" y="197" width="6.9" height="15.0" fill="rgb(0,196,28)" rx="2" ry="2" />
+<text  x="1158.43" y="207.5" ></text>
+</g>
+<g >
+<title>0x5bb31011261eca (7,671 allocations, 0.19%)</title><rect x="1080.8" y="277" width="2.2" height="15.0" fill="rgb(0,208,78)" rx="2" ry="2" />
+<text  x="1083.78" y="287.5" ></text>
+</g>
+<g >
+<title>std::_Rb_tree_iterator&lt;&gt; std::map&lt;&gt;::emplace_hint&lt;&gt;(std::_Rb_tree_const_iterator&lt;&gt;, unsigned int&amp;, Node&amp;&amp;) (stl_map.h) (1,000 allocations, 0.02%)</title><rect x="949.6" y="437" width="0.3" height="15.0" fill="rgb(0,224,144)" rx="2" ry="2" />
+<text  x="952.59" y="447.5" ></text>
+</g>
+<g >
+<title>0x3cb31011261fe2 (3,619 allocations, 0.09%)</title><rect x="172.6" y="469" width="1.1" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="175.61" y="479.5" ></text>
+</g>
+<g >
+<title>0x4b31011261e8a (14,276 allocations, 0.36%)</title><rect x="219.9" y="469" width="4.2" height="15.0" fill="rgb(0,225,151)" rx="2" ry="2" />
+<text  x="222.87" y="479.5" ></text>
+</g>
+<g >
+<title>0x41b31011261e8a (18,192 allocations, 0.45%)</title><rect x="190.2" y="469" width="5.4" height="15.0" fill="rgb(0,209,81)" rx="2" ry="2" />
+<text  x="193.21" y="479.5" ></text>
+</g>
+<g >
+<title>std::__new_allocator&lt;&gt;::allocate(unsigned long, void const*) (new_allocator.h) (13,275 allocations, 0.33%)</title><rect x="425.2" y="181" width="3.9" height="15.0" fill="rgb(0,218,121)" rx="2" ry="2" />
+<text  x="428.21" y="191.5" ></text>
+</g>
+<g >
+<title>void std::_Rb_tree&lt;&gt;::_M_construct_node&lt;&gt;(std::_Rb_tree_node&lt;&gt;*, std::pair&lt;&gt; const&amp;) (stl_tree.h) (77,735 allocations, 1.94%)</title><rect x="921.4" y="213" width="22.8" height="15.0" fill="rgb(0,212,93)" rx="2" ry="2" />
+<text  x="924.37" y="223.5" >v..</text>
+</g>
+<g >
+<title>0x36b31011261fe2 (4,457 allocations, 0.11%)</title><rect x="130.3" y="469" width="1.3" height="15.0" fill="rgb(0,190,0)" rx="2" ry="2" />
+<text  x="133.30" y="479.5" ></text>
+</g>
+<g >
+<title>0x19b31011261eca (7,053 allocations, 0.18%)</title><rect x="35.6" y="469" width="2.0" height="15.0" fill="rgb(0,199,39)" rx="2" ry="2" />
+<text  x="38.57" y="479.5" ></text>
+</g>
+<g >
+<title>0x48b31011262072 (3,520 allocations, 0.09%)</title><rect x="1171.8" y="453" width="1.0" height="15.0" fill="rgb(0,210,84)" rx="2" ry="2" />
+<text  x="1174.78" y="463.5" ></text>
+</g>
+<g >
+<title>0x39b31011261e8a (14,351 allocations, 0.36%)</title><rect x="139.9" y="469" width="4.2" height="15.0" fill="rgb(0,214,101)" rx="2" ry="2" />
+<text  x="142.87" y="479.5" ></text>
+</g>
+<g >
+<title>0x6ab31011261eca (8,850 allocations, 0.22%)</title><rect x="1105.2" y="277" width="2.6" height="15.0" fill="rgb(0,208,78)" rx="2" ry="2" />
+<text  x="1108.19" y="287.5" ></text>
+</g>
+<g >
+<title>0x15b31011262072 (4,496 allocations, 0.11%)</title><rect x="28.7" y="469" width="1.3" height="15.0" fill="rgb(0,198,37)" rx="2" ry="2" />
+<text  x="31.70" y="479.5" ></text>
+</g>
+<g >
+<title>0x42b31011262072 (3,334 allocations, 0.08%)</title><rect x="198.4" y="469" width="1.0" height="15.0" fill="rgb(0,198,37)" rx="2" ry="2" />
+<text  x="201.41" y="479.5" ></text>
+</g>
+<g >
+<title>0x32b31011261eca (8,716 allocations, 0.22%)</title><rect x="117.6" y="469" width="2.6" height="15.0" fill="rgb(0,231,175)" rx="2" ry="2" />
+<text  x="120.63" y="479.5" ></text>
+</g>
+</g>
+</svg>

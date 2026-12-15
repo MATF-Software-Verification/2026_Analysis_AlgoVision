@@ -1,0 +1,13 @@
+heaptrack output will be written to "/home/david/vs-algovision/build-heaptrack/dfs-1000.zst"
+starting application, this might take some time...
+NOTE: heaptrack detected DEBUGINFOD_URLS but will disable it to prevent 
+unintended network delays during recording
+If you really want to use DEBUGINFOD, export HEAPTRACK_ENABLE_DEBUGINFOD=1
+dfs: 1000 nodes, 3000 edges, 5000 steps
+heaptrack stats:
+	allocations:          	4013037
+	leaked allocations:   	10
+	temporary allocations:	0
+Heaptrack finished! Now run the following to investigate the data:
+
+  heaptrack --analyze "/home/david/vs-algovision/build-heaptrack/dfs-1000.zst"
