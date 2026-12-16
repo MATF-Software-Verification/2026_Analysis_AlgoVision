@@ -1,0 +1,1481 @@
+Running clang-tidy for 38 files out of 161 in compilation database ...
+[ 1/38][11.4s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditTab.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/GraphEditTab.h:13:7: error: class 'GraphEditTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class GraphEditTab : public QWidget {
+      |       ^
+47951 warnings generated.
+
+[ 2/38][13.0s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/DirectedEdgeItem.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/DirectedEdgeItem.cpp:17:20: error: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses,-warnings-as-errors]
+   17 |     qreal offset = AppConstants::BaseEdgeWidth * AppConstants::NodeScale + m_shapeStroke;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                    (                                                    )
+51802 warnings generated.
+
+[ 3/38][14.6s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphScene.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphScene.cpp:3:1: error: constructor does not initialize these fields: m_previousState [cppcoreguidelines-pro-type-member-init,hicpp-member-init,-warnings-as-errors]
+    3 | GraphScene::GraphScene(QObject* parent) : QGraphicsScene(parent) {
+      | ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphScene.cpp:108:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  108 |     NodeItem* nodeItem = new NodeItem(nodeModel);
+      |     ^~~~~~~~
+      |     auto
+56601 warnings generated.
+
+[ 4/38][21.1s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/UnweightedUndirectedGraph.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedUndirectedGraph.h:6:7: error: class 'UnweightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+48526 warnings generated.
+97052 warnings generated.
+
+[ 5/38][17.5s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h:21:7: error: class 'AlgorithmController' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   21 | class AlgorithmController : public QObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedDirectedGraph.h:6:7: error: class 'UnweightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedUndirectedGraph.h:6:7: error: class 'UnweightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedDirectedGraph.h:6:7: error: class 'WeightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedUndirectedGraph.h:6:7: error: class 'WeightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/MainWindow.h:44:7: error: class 'MainWindow' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   44 | class MainWindow : public QMainWindow {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/MainWindow.h:48:12: error: constructor does not initialize these fields: m_editor, m_isModified, m_isImageModified [cppcoreguidelines-pro-type-member-init,hicpp-member-init,-warnings-as-errors]
+   48 |     struct TabInfo {
+      |            ^
+   49 |         GraphEditor* m_editor;
+      |                              
+      |                              {}
+   50 |         QString      m_filePath;
+   51 |         bool         m_isModified;
+      |                                  
+      |                                  {}
+   52 |         QString      m_imagePath;
+   53 |         bool         m_isImageModified;
+      |                                       
+      |                                       {}
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializer.h:11:7: error: class 'Serializer' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   11 | class Serializer {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AlgorithmTab.h:30:7: error: class 'AlgorithmTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   30 | class AlgorithmTab : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/GraphEditTab.h:13:7: error: class 'GraphEditTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class GraphEditTab : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/GraphEditor.h:25:7: error: class 'GraphEditor' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   25 | class GraphEditor : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/MenuToolBar.h:10:7: error: class 'MenuToolBar' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class MenuToolBar : public QToolBar {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:10:5: error: 'm_tabWidget' should be initialized in a member initializer of the constructor [cppcoreguidelines-prefer-member-initializer,-warnings-as-errors]
+    5 |     : QMainWindow(parent), m_ui(new Ui::MainWindow), m_themeManager(new ThemeManager()) {
+      |                                                                                        , m_tabWidget(new QTabWidget(this))
+    6 |     m_ui->setupUi(this);
+    7 | 
+    8 |     m_serializer = std::make_unique<Serializer>();
+    9 | 
+   10 |     m_tabWidget = new QTabWidget(this);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:28:19: error: do not use 'else' after 'return' [readability-else-after-return,-warnings-as-errors]
+   28 |                 } else if(reply == QMessageBox::Yes) {
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   29 |                     onSaveGraphTriggered();
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~
+   30 |                 }
+      |                 ~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:119:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  119 |     QVBoxLayout* mainLayout = new QVBoxLayout(&dialog);
+      |     ^~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:121:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  121 |     QGroupBox*    typeGroup     = new QGroupBox("Graph Type", &dialog);
+      |     ^~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:122:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  122 |     QVBoxLayout*  typeLayout    = new QVBoxLayout(typeGroup);
+      |     ^~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:123:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  123 |     QRadioButton* directedBtn   = new QRadioButton("Directed", typeGroup);
+      |     ^~~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:124:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  124 |     QRadioButton* undirectedBtn = new QRadioButton("Undirected", typeGroup);
+      |     ^~~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:130:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  130 |     QGroupBox*    weightGroup   = new QGroupBox("Weight", &dialog);
+      |     ^~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:131:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  131 |     QVBoxLayout*  weightLayout  = new QVBoxLayout(weightGroup);
+      |     ^~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:132:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  132 |     QRadioButton* weightedBtn   = new QRadioButton("Weighted", weightGroup);
+      |     ^~~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:133:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  133 |     QRadioButton* unweightedBtn = new QRadioButton("Unweighted", weightGroup);
+      |     ^~~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/MainWindow.cpp:139:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  139 |     QDialogButtonBox* buttons = new QDialogButtonBox(
+      |     ^~~~~~~~~~~~~~~~
+      |     auto
+62846 warnings generated.
+
+[ 6/38][25.7s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/FloydWarshall.cpp:3:59: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | FloydWarshall::FloydWarshall(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                                           ^
+      |                                                          &
+51410 warnings generated.
+102820 warnings generated.
+
+[ 7/38][26.6s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Prim.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Prim.cpp:3:41: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | Prim::Prim(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                         ^
+      |                                        &
+53029 warnings generated.
+106058 warnings generated.
+
+[ 8/38][20.5s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Algorithm.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Algorithm.cpp:3:51: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | Algorithm::Algorithm(const std::shared_ptr<Graph> g) : m_graph(g) {
+      |                                                   ^
+      |                                                  &
+50947 warnings generated.
+101894 warnings generated.
+
+[ 9/38][11.0s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/ThemeManager.cpp
+53473 warnings generated.
+
+[10/38][20.9s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedUndirectedGraph.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedUndirectedGraph.h:6:7: error: class 'WeightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+48526 warnings generated.
+97052 warnings generated.
+
+[11/38][11.1s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Serialization/Serializer.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializer.h:11:7: error: class 'Serializer' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   11 | class Serializer {
+      |       ^
+53072 warnings generated.
+
+[12/38][12.0s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphView.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphView.cpp:3:1: error: constructor does not initialize these fields: m_oldState [cppcoreguidelines-pro-type-member-init,hicpp-member-init,-warnings-as-errors]
+    3 | GraphView::GraphView(QWidget* parent) : QGraphicsView(parent) {
+      | ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/GraphView.cpp:7:1: error: constructor does not initialize these fields: m_oldState [cppcoreguidelines-pro-type-member-init,hicpp-member-init,-warnings-as-errors]
+    7 | GraphView::GraphView(QGraphicsScene* scene, QWidget* parent) : QGraphicsView(scene, parent) {
+      | ^
+48808 warnings generated.
+
+[13/38][16.3s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h:21:7: error: class 'AlgorithmController' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   21 | class AlgorithmController : public QObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedDirectedGraph.h:6:7: error: class 'UnweightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedUndirectedGraph.h:6:7: error: class 'UnweightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedDirectedGraph.h:6:7: error: class 'WeightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedUndirectedGraph.h:6:7: error: class 'WeightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AlgorithmTab.h:30:7: error: class 'AlgorithmTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   30 | class AlgorithmTab : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/GraphEditTab.h:13:7: error: class 'GraphEditTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class GraphEditTab : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/GraphEditor.h:25:7: error: class 'GraphEditor' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   25 | class GraphEditor : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:43:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+   43 |     QSplitter* splitter = new QSplitter(Qt::Horizontal, this);
+      |     ^~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:49:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+   49 |     QTabWidget* rightTabs = new QTabWidget(splitter);
+      |     ^~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:67:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+   67 |     QHBoxLayout* layout = new QHBoxLayout(this);
+      |     ^~~~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:72:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+   72 |     QShortcut* panShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_P), this);
+      |     ^~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:76:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+   76 |     QShortcut* zoomInShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Plus), this);
+      |     ^~~~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/GraphEditor.cpp:80:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+   80 |     QShortcut* zoomOutShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Minus), this);
+      |     ^~~~~~~~~
+      |     auto
+60630 warnings generated.
+
+[14/38][13.2s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Threads/AlgorithmWorker.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h:21:7: error: class 'AlgorithmController' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   21 | class AlgorithmController : public QObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedDirectedGraph.h:6:7: error: class 'UnweightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedUndirectedGraph.h:6:7: error: class 'UnweightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedDirectedGraph.h:6:7: error: class 'WeightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedUndirectedGraph.h:6:7: error: class 'WeightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Threads/AlgorithmWorker.cpp:3:34: error: pass by value and use std::move [modernize-pass-by-value,-warnings-as-errors]
+    2 | 
+    3 | AlgorithmWorker::AlgorithmWorker(const QString& algorithm, const std::shared_ptr<Graph> graph,
+      |                                  ^~~~~~~~~~~~~~
+      |                                  QString 
+    4 |                                  unsigned start, unsigned end)
+    5 |     : m_algorithm(algorithm), m_graph(graph), m_start(start), m_end(end) {
+      |                            
+      |                   std::move( )
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Threads/AlgorithmWorker.cpp:3:89: error: the const qualified parameter 'graph' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | AlgorithmWorker::AlgorithmWorker(const QString& algorithm, const std::shared_ptr<Graph> graph,
+      |                                                                                         ^
+      |                                                                                        &
+52193 warnings generated.
+
+[15/38][16.7s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/main.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h:21:7: error: class 'AlgorithmController' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   21 | class AlgorithmController : public QObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedDirectedGraph.h:6:7: error: class 'UnweightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedUndirectedGraph.h:6:7: error: class 'UnweightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedDirectedGraph.h:6:7: error: class 'WeightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedUndirectedGraph.h:6:7: error: class 'WeightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/MainWindow.h:44:7: error: class 'MainWindow' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   44 | class MainWindow : public QMainWindow {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializer.h:11:7: error: class 'Serializer' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   11 | class Serializer {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AlgorithmTab.h:30:7: error: class 'AlgorithmTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   30 | class AlgorithmTab : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/GraphEditTab.h:13:7: error: class 'GraphEditTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class GraphEditTab : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/GraphEditor.h:25:7: error: class 'GraphEditor' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   25 | class GraphEditor : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/MenuToolBar.h:10:7: error: class 'MenuToolBar' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class MenuToolBar : public QToolBar {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/main.cpp:11:12: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+   11 |     return a.exec();
+      |            ^~
+      |            QApplication::
+60801 warnings generated.
+
+[16/38][6.0s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Edge.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+26807 warnings generated.
+53614 warnings generated.
+
+[17/38][26.2s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/DFS.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/DFS.cpp:3:39: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | DFS::DFS(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                       ^
+      |                                      &
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/DFS.cpp:41:23: error: narrowing conversion from 'unsigned int' to signed type 'value_type' (aka 'int') is implementation-defined [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions,-warnings-as-errors]
+   41 |     m_order.push_back(nodeId);
+      |                       ^
+51319 warnings generated.
+102638 warnings generated.
+
+[18/38][11.7s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Threads/LoadFileWorker.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializer.h:11:7: error: class 'Serializer' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   11 | class Serializer {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Threads/LoadFileWorker.cpp:3:56: error: pass by value and use std::move [modernize-pass-by-value,-warnings-as-errors]
+    2 | 
+    3 | LoadFileWorker::LoadFileWorker(Serializer* serializer, const QString& filePath, QObject* parent)
+      |                                                        ^~~~~~~~~~~~~~
+      |                                                        QString 
+    4 |     : QThread(parent), m_serializer(serializer), m_filePath(filePath) {
+      |                                                                     
+      |                                                             std::move( )
+54739 warnings generated.
+
+[19/38][14.3s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Node.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+40935 warnings generated.
+81870 warnings generated.
+
+[20/38][27.2s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Tarjan.cpp:3:45: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | Tarjan::Tarjan(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                             ^
+      |                                            &
+52752 warnings generated.
+105504 warnings generated.
+
+[21/38][11.9s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EditableTextItem.cpp
+48920 warnings generated.
+
+[22/38][20.9s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/WeightedDirectedGraph.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedDirectedGraph.h:6:7: error: class 'WeightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+48526 warnings generated.
+97052 warnings generated.
+
+[23/38][21.0s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h:21:7: error: class 'AlgorithmController' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   21 | class AlgorithmController : public QObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedDirectedGraph.h:6:7: error: class 'UnweightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedUndirectedGraph.h:6:7: error: class 'UnweightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedDirectedGraph.h:6:7: error: class 'WeightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedUndirectedGraph.h:6:7: error: class 'WeightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AlgorithmTab.h:30:7: error: class 'AlgorithmTab' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   30 | class AlgorithmTab : public QWidget {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:3:28: error: pass by value and use std::move [modernize-pass-by-value,-warnings-as-errors]
+    2 | 
+    3 | AlgorithmTab::AlgorithmTab(std::shared_ptr<GraphController> graphController, QWidget* parent)
+      |                            ^
+    4 |     : QWidget(parent), m_algorithmCombo(new QComboBox(this)), m_startRow(new QWidget(this)),
+    5 |       m_startLabel(new QLabel("start node:", this)), m_startNodeEdit(new QLineEdit(this)),
+    6 |       m_endRow(new QWidget(this)), m_endLabel(new QLabel("goal node:", this)),
+    7 |       m_endNodeEdit(new QLineEdit(this)), m_noInputLabel(new QLabel(this)),
+    8 |       m_helpBtn(new QPushButton("graph type help", this)), m_prevBtn(new QToolButton(this)),
+    9 |       m_playBtn(new QToolButton(this)), m_pauseBtn(new QToolButton(this)),
+   10 |       m_nextBtn(new QToolButton(this)), m_restartBtn(new QToolButton(this)),
+   11 |       m_graphController(graphController), m_applier(m_graphController->graph()),
+      |                                        
+      |                         std::move(     )
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:11:25: error: parameter 'graphController' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param,-warnings-as-errors]
+    2 | 
+    3 | AlgorithmTab::AlgorithmTab(std::shared_ptr<GraphController> graphController, QWidget* parent)
+    4 |     : QWidget(parent), m_algorithmCombo(new QComboBox(this)), m_startRow(new QWidget(this)),
+    5 |       m_startLabel(new QLabel("start node:", this)), m_startNodeEdit(new QLineEdit(this)),
+    6 |       m_endRow(new QWidget(this)), m_endLabel(new QLabel("goal node:", this)),
+    7 |       m_endNodeEdit(new QLineEdit(this)), m_noInputLabel(new QLabel(this)),
+    8 |       m_helpBtn(new QPushButton("graph type help", this)), m_prevBtn(new QToolButton(this)),
+    9 |       m_playBtn(new QToolButton(this)), m_pauseBtn(new QToolButton(this)),
+   10 |       m_nextBtn(new QToolButton(this)), m_restartBtn(new QToolButton(this)),
+   11 |       m_graphController(graphController), m_applier(m_graphController->graph()),
+      |                         ^              
+      |                         std::move(     )
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:14:5: error: 'm_legendContainer' should be initialized in a member initializer of the constructor [cppcoreguidelines-prefer-member-initializer,-warnings-as-errors]
+    8 |       m_helpBtn(new QPushButton("graph type help", this)), m_prevBtn(new QToolButton(this)),
+      |       m_legendContainer(new QWidget), 
+    9 |       m_playBtn(new QToolButton(this)), m_pauseBtn(new QToolButton(this)),
+   10 |       m_nextBtn(new QToolButton(this)), m_restartBtn(new QToolButton(this)),
+   11 |       m_graphController(graphController), m_applier(m_graphController->graph()),
+   12 |       m_algorithmController(m_applier) {
+   13 | 
+   14 |     m_legendContainer = new QWidget;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:18:5: error: 'm_legendScroll' should be initialized in a member initializer of the constructor [cppcoreguidelines-prefer-member-initializer,-warnings-as-errors]
+    8 |       m_helpBtn(new QPushButton("graph type help", this)), m_prevBtn(new QToolButton(this)),
+      |       m_legendScroll(new QScrollArea(this)), 
+    9 |       m_playBtn(new QToolButton(this)), m_pauseBtn(new QToolButton(this)),
+   10 |       m_nextBtn(new QToolButton(this)), m_restartBtn(new QToolButton(this)),
+   11 |       m_graphController(graphController), m_applier(m_graphController->graph()),
+   12 |       m_algorithmController(m_applier) {
+   13 | 
+   14 |     m_legendContainer = new QWidget;
+   15 |     m_legendLayout    = new QVBoxLayout(m_legendContainer);
+   16 |     m_legendLayout->setAlignment(Qt::AlignTop);
+   17 | 
+   18 |     m_legendScroll = new QScrollArea(this);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:254:35: error: implicit conversion 'Int' (aka 'unsigned int') -> 'bool' [readability-implicit-bool-conversion,-warnings-as-errors]
+  254 |             if(item != nullptr && (item->flags() & Qt::ItemIsEnabled)) {
+      |                                   ^                                  
+      |                                   (                                   != 0u)
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:332:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  332 |     QWidget* row    = new QWidget(this);
+      |     ^~~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:336:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  336 |     QLabel* box = new QLabel;
+      |     ^~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:340:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  340 |     QLabel* label = new QLabel(text);
+      |     ^~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:356:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  356 |     QLabel* title = new QLabel("<b>Legend</b>");
+      |     ^~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:574:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  574 |     QLabel* mainText = new QLabel(QString::fromStdString(error.m_message));
+      |     ^~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:581:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  581 |     QLabel* detailsText = new QLabel(userHint);
+      |     ^~~~~~
+      |     auto
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/AlgorithmTab.cpp:589:5: error: use auto when initializing with new to avoid duplicating the type name [hicpp-use-auto,modernize-use-auto,-warnings-as-errors]
+  589 |     QPushButton* okBtn = new QPushButton("OK");
+      |     ^~~~~~~~~~~
+      |     auto
+61225 warnings generated.
+
+[24/38][10.5s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Controllers/AlgorithmController.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Controllers/AlgorithmController.h:21:7: error: class 'AlgorithmController' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   21 | class AlgorithmController : public QObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+48660 warnings generated.
+
+[25/38][13.3s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/NodeItem.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/NodeItem.cpp:10:5: error: 'm_label' should be initialized in a member initializer of the constructor [cppcoreguidelines-prefer-member-initializer,-warnings-as-errors]
+    3 | NodeItem::NodeItem(Node* modelNode) : m_modelNode(modelNode) {
+      |                                                             , m_label(new EditableTextItem(this))
+    4 |     setFlags(ItemIsMovable | ItemIsSelectable | ItemSendsGeometryChanges);
+    5 |     setAcceptedMouseButtons(Qt::LeftButton);
+    6 |     setZValue(-1);
+    7 |     updateNodePosition();
+    8 | 
+    9 |     // node name
+   10 |     m_label = new EditableTextItem(this);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/NodeItem.cpp:42:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+   42 |     return QRectF(-m_radius - m_borderWidth, -m_radius - m_borderWidth,
+      |            ^~~~~~~
+      |            {
+   43 |                   2 * (m_radius + m_borderWidth), 2 * (m_radius + m_borderWidth));
+      |                                                                                 ~
+      |                                                                                 }
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/NodeItem.cpp:201:1: error: return type 'const QColor' is 'const'-qualified at the top level, which may reduce code readability without improving const correctness [readability-const-return-type,-warnings-as-errors]
+  201 | const QColor NodeItem::calculateColor() const {
+      | ^~~~~
+52039 warnings generated.
+
+[26/38][15.8s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedDirectedGraph.h:6:7: error: class 'UnweightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedUndirectedGraph.h:6:7: error: class 'UnweightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedDirectedGraph.h:6:7: error: class 'WeightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/WeightedUndirectedGraph.h:6:7: error: class 'WeightedUndirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class WeightedUndirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:377:5: error: 'm_undoStack' should be initialized in a member initializer of the constructor [cppcoreguidelines-prefer-member-initializer,-warnings-as-errors]
+  376 | GraphController::GraphController(QObject* parent) : QObject(parent) {
+      |                                                                    , m_undoStack(new QUndoStack(this))
+  377 |     m_undoStack = new QUndoStack(this);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:573:19: error: local copy 'afterName' of the variable 'name' is never modified; consider avoiding the copy [performance-unnecessary-copy-initialization,-warnings-as-errors]
+  573 |     const QString afterName  = name;
+      |                   ^
+      |                  &
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Controllers/GraphController.cpp:613:19: error: local copy 'afterText' of the variable 'weight' is never modified; consider avoiding the copy [performance-unnecessary-copy-initialization,-warnings-as-errors]
+  613 |     const QString afterText = weight;
+      |                   ^
+      |                  &
+56875 warnings generated.
+
+[27/38][11.6s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Threads/SaveFileWorker.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializer.h:11:7: error: class 'Serializer' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   11 | class Serializer {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Threads/SaveFileWorker.cpp:4:32: error: pass by value and use std::move [modernize-pass-by-value,-warnings-as-errors]
+    2 | 
+    3 | SaveFileWorker::SaveFileWorker(Serializer* serializer, Serializable* serializable,
+    4 |                                const QString& filePath, bool isWeighted, bool isDirected,
+      |                                ^~~~~~~~~~~~~~
+      |                                QString 
+    5 |                                QObject* parent)
+    6 |     : QThread(parent), m_serializer(serializer), m_filePath(filePath), m_serializable(serializable),
+      |                                                                     
+      |                                                             std::move( )
+54587 warnings generated.
+
+[28/38][28.6s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:78:5: error: use `std::max` instead of `>` [readability-use-std-min-max,-warnings-as-errors]
+    2 |     if(edgeId > m_numOfEdges) {
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |     m_numOfEdges = std::max(edgeId, m_numOfEdges);
+    3 |         m_numOfEdges = edgeId;
+      |         ~~~~~~~~~~~~~~~~~~~~~~
+    4 |     }
+      |     ~
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:189:9: error: 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation,-warnings-as-errors]
+  188 |     for(auto& [_, node]: m_nodes) {
+  189 |         nodes.push_back(&node);
+      |         ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/Graph.cpp:231:9: error: 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation,-warnings-as-errors]
+  230 |     for(auto& [_, edge]: m_edges) {
+  231 |         edges.push_back(&edge);
+      |         ^
+48822 warnings generated.
+97644 warnings generated.
+
+[29/38][25.5s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BellmanFord.cpp:3:55: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | BellmanFord::BellmanFord(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                                       ^
+      |                                                      &
+51613 warnings generated.
+103226 warnings generated.
+
+[30/38][20.7s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AlgorithmStepApplier.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AlgorithmStepApplier.cpp:3:73: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | AlgorithmStepApplier::AlgorithmStepApplier(const std::shared_ptr<Graph> g) : m_graph(g) {
+      |                                                                         ^
+      |                                                                        &
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AlgorithmStepApplier.cpp:16:49: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   16 |         Node* node           = m_graph->getNode(step.m_node.value());
+      |                                                 ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AlgorithmStepApplier.cpp:24:49: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   24 |         Edge* edge           = m_graph->getEdge(step.m_from.value(), step.m_to.value());
+      |                                                 ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AlgorithmStepApplier.cpp:24:70: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+   24 |         Edge* edge           = m_graph->getEdge(step.m_from.value(), step.m_to.value());
+      |                                                                      ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AlgorithmStepApplier.cpp:84:15: error: parameter 'graph' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param,-warnings-as-errors]
+    2 |     m_graph = graph;
+      |               ^    
+      |               std::move( )
+51013 warnings generated.
+102026 warnings generated.
+
+[31/38][27.0s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp:3:43: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | AStar::AStar(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                           ^
+      |                                          &
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp:110:13: error: this loop is infinite; none of its condition variables (start) are updated in the loop body [bugprone-infinite-loop,-warnings-as-errors]
+  110 |             while(current != start) {
+      |             ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp:191:43: error: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses,-warnings-as-errors]
+  191 |         return static_cast<int>(std::sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)));
+      |                                           ^~~~~~~~~~~~~~~~~~~~~
+      |                                           (                    )
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/AStar.cpp:191:67: error: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses,-warnings-as-errors]
+  191 |         return static_cast<int>(std::sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)));
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                                   (                    )
+53022 warnings generated.
+106044 warnings generated.
+
+[32/38][10.9s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/UI/MenuToolBar.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/MenuToolBar.h:10:7: error: class 'MenuToolBar' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class MenuToolBar : public QToolBar {
+      |       ^
+47751 warnings generated.
+
+[33/38][27.0s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Dijkstra.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Dijkstra.cpp:3:49: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | Dijkstra::Dijkstra(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                                 ^
+      |                                                &
+53184 warnings generated.
+106368 warnings generated.
+
+[34/38][13.1s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/NodeItem.h:18:7: error: class 'NodeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   18 | class NodeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:39:40: error: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses,-warnings-as-errors]
+   39 |     qreal r = m_sourceNode->radius() + AppConstants::EdgePadding * AppConstants::NodeScale;
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                        (                                                  )
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:182:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  182 |     return QPointF(center.x() - offset * normal.x(), center.y() - offset * normal.y());
+      |            ^~~~~~~~                                                                  ~
+      |            {                                                                         }
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:182:33: error: '*' has higher precedence than '-'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses,-warnings-as-errors]
+  182 |     return QPointF(center.x() - offset * normal.x(), center.y() - offset * normal.y());
+      |                                 ^~~~~~~~~~~~~~~~~~~~
+      |                                 (                  )
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:182:67: error: '*' has higher precedence than '-'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses,-warnings-as-errors]
+  182 |     return QPointF(center.x() - offset * normal.x(), center.y() - offset * normal.y());
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~
+      |                                                                   (                  )
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/EdgeItem.cpp:190:1: error: return type 'const QColor' is 'const'-qualified at the top level, which may reduce code readability without improving const correctness [readability-const-return-type,-warnings-as-errors]
+  190 | const QColor EdgeItem::calculateColor() const {
+      | ^~~~~
+51966 warnings generated.
+
+[35/38][22.6s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Kahn.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/Kahn.cpp:3:41: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | Kahn::Kahn(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                         ^
+      |                                        &
+52840 warnings generated.
+105680 warnings generated.
+
+[36/38][20.8s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Graph/UnweightedDirectedGraph.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/UnweightedDirectedGraph.h:6:7: error: class 'UnweightedDirectedGraph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class UnweightedDirectedGraph : public Graph {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+48526 warnings generated.
+97052 warnings generated.
+
+[37/38][22.4s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BFS.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Algorithm/Algorithm.h:12:7: error: class 'Algorithm' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   12 | class Algorithm {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Graph.h:17:7: error: class 'Graph' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   17 | class Graph : public Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Node.h:19:7: error: class 'Node' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   19 | class Node : public Observable<Node> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Serialization/Serializable.h:6:7: error: class 'Serializable' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+    6 | class Serializable {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BFS.cpp:3:39: error: the const qualified parameter 'g' is copied for each invocation; consider making it a reference [performance-unnecessary-value-param,-warnings-as-errors]
+    3 | BFS::BFS(const std::shared_ptr<Graph> g) : Algorithm(g) {
+      |                                       ^
+      |                                      &
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BFS.cpp:49:27: error: narrowing conversion from 'unsigned int' to signed type 'value_type' (aka 'int') is implementation-defined [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions,-warnings-as-errors]
+   49 |         m_order.push_back(current);
+      |                           ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/Algorithm/BFS.cpp:92:29: error: statement should be inside braces [hicpp-braces-around-statements,readability-braces-around-statements,-warnings-as-errors]
+   92 |     for(unsigned v: m_order)
+      |                             ^
+      |                              {
+   93 |         res += QString::number(v) + " ";
+      |                                         
+52857 warnings generated.
+105714 warnings generated.
+
+[38/38][12.3s] clang-tidy-20 -p=build-clang-tidy -quiet /home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/UndirectedEdgeItem.cpp
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Edge.h:10:7: error: class 'Edge' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   10 | class Edge : public Observable<Edge> {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/Graph/Observable.h:19:29: error: the implicit default constructor of the CRTP is publicly accessible; consider making it private and declaring the derived class as friend [bugprone-crtp-constructor-accessibility,-warnings-as-errors]
+   19 | template <typename T> class Observable {
+      |                             ^           
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: variable 'NodeScale' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:27:19: error: invalid case style for variable 'NodeScale' [readability-identifier-naming,-warnings-as-errors]
+   27 |     inline double NodeScale = 1.0;
+      |                   ^~~~~~~~~
+      |                   nodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:29:22: error: invalid case style for variable 'MinNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   29 |     constexpr double MinNodeScale = 0.4;
+      |                      ^~~~~~~~~~~~
+      |                      minNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:30:22: error: invalid case style for variable 'MaxNodeScale' [readability-identifier-naming,-warnings-as-errors]
+   30 |     constexpr double MaxNodeScale = 3.0;
+      |                      ^~~~~~~~~~~~
+      |                      maxNodeScale
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:32:22: error: invalid case style for variable 'EdgePadding' [readability-identifier-naming,-warnings-as-errors]
+   32 |     constexpr double EdgePadding   = 6.0;
+      |                      ^~~~~~~~~~~
+      |                      edgePadding
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:33:22: error: invalid case style for variable 'BaseEdgeWidth' [readability-identifier-naming,-warnings-as-errors]
+   33 |     constexpr double BaseEdgeWidth = 2.0;
+      |                      ^~~~~~~~~~~~~
+      |                      baseEdgeWidth
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/UI/AppConstants.h:35:29: error: invalid case style for variable 'BaseFontSize' [readability-identifier-naming,-warnings-as-errors]
+   35 |     static constexpr double BaseFontSize = 10.0;
+      |                             ^~~~~~~~~~~~
+      |                             baseFontSize
+/home/david/vs-algovision/AlgoVision/AlgoVision/Headers/View/EdgeItem.h:13:7: error: class 'EdgeItem' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,hicpp-special-member-functions,-warnings-as-errors]
+   13 | class EdgeItem : public QGraphicsObject {
+      |       ^
+/home/david/vs-algovision/AlgoVision/AlgoVision/Source/View/UndirectedEdgeItem.cpp:22:20: error: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses,-warnings-as-errors]
+   22 |     qreal offset = AppConstants::BaseEdgeWidth * AppConstants::NodeScale + m_shapeStroke;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                    (                                                    )
+51802 warnings generated.
+
