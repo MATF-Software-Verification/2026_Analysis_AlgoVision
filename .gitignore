@@ -1,2 +1,3 @@
 build*/
 build-heaptrack/
+build-clang-tidy/
