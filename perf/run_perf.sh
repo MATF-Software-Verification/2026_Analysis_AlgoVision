@@ -21,8 +21,8 @@ profile() {
     data="$BUILD/$name.data"
     perf stat -o "$OUT/$name-stat.txt" "$BUILD/profile_algorithms" "$name" "$nodes" > /dev/null
     perf record -F 999 -g -o "$data" "$BUILD/profile_algorithms" "$name" "$nodes" > /dev/null 2>&1
-    perf report -i "$data" -n --stdio --no-children -g none --max-stack 4096 > "$OUT/$name-self.txt" 2> /dev/null
-    perf report -i "$data" -n --stdio --children -g none --max-stack 4096 > "$OUT/$name-children.txt" 2> /dev/null
+    perf report -i "$data" -n --stdio --no-children -g none --max-stack 4096 > "$OUT/$name-exclusive.txt" 2> /dev/null
+    perf report -i "$data" -n --stdio --children -g none --max-stack 4096 > "$OUT/$name-inclusive.txt" 2> /dev/null
     perf script -i "$data" --max-stack 4096 2> /dev/null | "$FLAMEGRAPH/stackcollapse-perf.pl" | "$FLAMEGRAPH/stackcollapse-recursive.pl" > "$OUT/$name.folded"
     "$FLAMEGRAPH/flamegraph.pl" --title "$name, $nodes nodes" "$OUT/$name.folded" > "$OUT/$name.svg"
     echo "$name ($nodes nodes): $(grep task-clock "$OUT/$name-stat.txt" | awk '{print $1}') ns, $(grep page-faults "$OUT/$name-stat.txt" | awk '{print $1}') page faults"
